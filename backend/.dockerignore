@@ -5,3 +5,5 @@ __pycache__
 .coverage
 htmlcov
 .env
+# A kiértékelés eszközei (dolgozat, M4) nem kellenek az éles image-be.
+evaluation

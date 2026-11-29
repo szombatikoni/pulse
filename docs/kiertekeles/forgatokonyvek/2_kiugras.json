@@ -1,0 +1,384 @@
+{
+  "forgatokonyv": 2,
+  "kulcs": "kiugras",
+  "nev": "Egyszeri kiugrás",
+  "leiras": "A 10. napon egyetlen 152/94 Hgmm-es mérés, előtte és utána a háttér. Kezdőpont: a kiugró mérés ideje (10. nap 07:30).",
+  "kezdopont": "2026-09-10T07:30:00+02:00",
+  "alapvonal": {
+    "jelzesek_szama": 1,
+    "ertesitesek_szama": 1,
+    "elso_jelzes": "2026-09-10T07:32:00+02:00",
+    "kesleltetes_ora": 0.03,
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": false,
+    "jelzesek": [
+      {
+        "adat": "m10",
+        "ido": "2026-09-10T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 152,
+          "diastolic": 94
+        }
+      }
+    ],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 2,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 3,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 4,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 5,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 6,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 7,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 8,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 9,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 10,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 11,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 12,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 13,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 14,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 15,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 16,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 17,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 18,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 19,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 20,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 21,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 22,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 23,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 24,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 25,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 26,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 27,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 28,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 29,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 30,
+        "statusz": "nincs_jelzes"
+      }
+    ],
+    "meres_hatarok": {
+      "systolic": {
+        "max": 140
+      },
+      "diastolic": {
+        "max": 90
+      }
+    },
+    "pontszamhatar": 6
+  },
+  "szabalymotor": {
+    "riasztasok_szama": 0,
+    "ismetelt_aktivalodasok_szama": 0,
+    "javitas_esemenyek_szama": 0,
+    "email_ertesitesek_szama": 0,
+    "elmulasztott_alkalmak_szama": 0,
+    "elso_riasztas": null,
+    "kesleltetes_ora": null,
+    "elso_nem_rendben_statusz_nap": null,
+    "adathiany_statusz_napjai": [],
+    "elmulasztott_alkalom_ok_napjai": [],
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": false,
+    "riasztasok": [],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 2,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 3,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 4,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 5,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 6,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 7,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 8,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 9,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 10,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 11,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 12,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 13,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 14,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 15,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 16,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 17,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 18,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 19,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 20,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 21,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 22,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 23,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 24,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 25,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 26,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 27,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 28,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 29,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 30,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      }
+    ],
+    "elmulasztott_alkalmak": []
+  }
+}

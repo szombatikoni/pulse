@@ -1,0 +1,549 @@
+{
+  "forgatokonyv": 4,
+  "kulcs": "adathiany",
+  "nev": "Adathiányos időszak",
+  "leiras": "A 13. és a 19. nap között (7 nap) nincs mérés, és a 14. napi kitöltés is elmarad; a 20. naptól a mérések folytatódnak. Kezdőpont: az első elmaradt mérés határideje (13. nap 10:00).",
+  "kezdopont": "2026-09-13T10:00:00+02:00",
+  "alapvonal": {
+    "jelzesek_szama": 0,
+    "ertesitesek_szama": 0,
+    "elso_jelzes": null,
+    "kesleltetes_ora": null,
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": false,
+    "jelzesek": [],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 2,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 3,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 4,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 5,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 6,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 7,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 8,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 9,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 10,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 11,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 12,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 13,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 14,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 15,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 16,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 17,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 18,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 19,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 20,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 21,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 22,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 23,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 24,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 25,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 26,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 27,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 28,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 29,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 30,
+        "statusz": "nincs_jelzes"
+      }
+    ],
+    "meres_hatarok": {
+      "systolic": {
+        "max": 140
+      },
+      "diastolic": {
+        "max": 90
+      }
+    },
+    "pontszamhatar": 6
+  },
+  "szabalymotor": {
+    "riasztasok_szama": 1,
+    "ismetelt_aktivalodasok_szama": 3,
+    "javitas_esemenyek_szama": 0,
+    "email_ertesitesek_szama": 1,
+    "elmulasztott_alkalmak_szama": 8,
+    "elso_riasztas": "2026-09-17T00:00:00+02:00",
+    "kesleltetes_ora": 86.0,
+    "elso_nem_rendben_statusz_nap": 13,
+    "adathiany_statusz_napjai": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "elmulasztott_alkalom_ok_napjai": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "adathiany_felismerve": true,
+    "kerdoiv_trend_felismerve": false,
+    "riasztasok": [
+      {
+        "szabaly": 6,
+        "szabaly_nev": "elmaradt vérnyomás 2 egymást követő alkalommal (közepes)",
+        "szabaly_tipus": "missing_data",
+        "keletkezett": "2026-09-17T00:00:00+02:00",
+        "nap": 17,
+        "sulyossag": "moderate",
+        "allapot": "new",
+        "felulvizsgalando": false,
+        "esemenyek": [
+          {
+            "esemeny": "created",
+            "ido": "2026-09-17T00:00:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "missing_data",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "measurement_type": "blood_pressure",
+                "consecutive_missed": 2
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "alkalom m13",
+                "hatarido": "2026-09-13T10:00:00+02:00",
+                "allapot": "missed"
+              },
+              {
+                "adat": "alkalom m14",
+                "hatarido": "2026-09-14T10:00:00+02:00",
+                "allapot": "missed"
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-18T00:00:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "missing_data",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "measurement_type": "blood_pressure",
+                "consecutive_missed": 2
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "alkalom m14",
+                "hatarido": "2026-09-14T10:00:00+02:00",
+                "allapot": "missed"
+              },
+              {
+                "adat": "alkalom m15",
+                "hatarido": "2026-09-15T10:00:00+02:00",
+                "allapot": "missed"
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-19T00:00:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "missing_data",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "measurement_type": "blood_pressure",
+                "consecutive_missed": 2
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "alkalom m15",
+                "hatarido": "2026-09-15T10:00:00+02:00",
+                "allapot": "missed"
+              },
+              {
+                "adat": "alkalom m16",
+                "hatarido": "2026-09-16T10:00:00+02:00",
+                "allapot": "missed"
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-20T00:00:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "missing_data",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "measurement_type": "blood_pressure",
+                "consecutive_missed": 2
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "alkalom m16",
+                "hatarido": "2026-09-16T10:00:00+02:00",
+                "allapot": "missed"
+              },
+              {
+                "adat": "alkalom m17",
+                "hatarido": "2026-09-17T10:00:00+02:00",
+                "allapot": "missed"
+              }
+            ],
+            "feltetel_teljesul": null
+          }
+        ]
+      }
+    ],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 2,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 3,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 4,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 5,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 6,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 7,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 8,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 9,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 10,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 11,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 12,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 13,
+        "statusz": "no_data",
+        "okok": [
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 14,
+        "statusz": "no_data",
+        "okok": [
+          "missed_occurrence",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 15,
+        "statusz": "no_data",
+        "okok": [
+          "missed_occurrence",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 16,
+        "statusz": "no_data",
+        "okok": [
+          "missed_occurrence",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 17,
+        "statusz": "attention",
+        "okok": [
+          "open_alert",
+          "missed_occurrence",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 18,
+        "statusz": "attention",
+        "okok": [
+          "open_alert",
+          "missed_occurrence",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 19,
+        "statusz": "attention",
+        "okok": [
+          "open_alert",
+          "missed_occurrence",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 20,
+        "statusz": "attention",
+        "okok": [
+          "open_alert",
+          "missed_occurrence"
+        ]
+      },
+      {
+        "nap": 21,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 22,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 23,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 24,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 25,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 26,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 27,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 28,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 29,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 30,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      }
+    ],
+    "elmulasztott_alkalmak": [
+      {
+        "adat": "alkalom m13",
+        "lezarva": "2026-09-16T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom m14",
+        "lezarva": "2026-09-17T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom k14",
+        "lezarva": "2026-09-15T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom m15",
+        "lezarva": "2026-09-18T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom m16",
+        "lezarva": "2026-09-19T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom m17",
+        "lezarva": "2026-09-20T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom m18",
+        "lezarva": "2026-09-21T00:00:00+02:00"
+      },
+      {
+        "adat": "alkalom m19",
+        "lezarva": "2026-09-22T00:00:00+02:00"
+      }
+    ]
+  }
+}

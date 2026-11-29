@@ -1,0 +1,22 @@
+forgatokonyv,riasztas,szabaly,szabaly_nev,esemeny,ido,szabalyverzio,kivalto_adatok
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),created,2026-09-18T07:32:00+02:00,1,m16 m17 m18
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-19T07:32:00+02:00,1,m16 m17 m18 m19
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-20T07:32:00+02:00,1,m16 m17 m18 m19 m20
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-21T07:32:00+02:00,1,m16 m17 m18 m19 m20 m21
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-22T07:32:00+02:00,1,m16 m17 m18 m19 m20 m21 m22
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-23T07:32:00+02:00,1,m16 m17 m18 m19 m20 m21 m22 m23
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-24T07:32:00+02:00,1,m17 m18 m19 m20 m21 m22 m23 m24
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-25T07:32:00+02:00,1,m18 m19 m20 m21 m22 m23 m24 m25
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-26T07:32:00+02:00,1,m19 m20 m21 m22 m23 m24 m25 m26
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-27T07:32:00+02:00,1,m20 m21 m22 m23 m24 m25 m26 m27
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-28T07:32:00+02:00,1,m21 m22 m23 m24 m25 m26 m27 m28
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-29T07:32:00+02:00,1,m22 m23 m24 m25 m26 m27 m28 m29
+3,1,2,időablak 3x >140/90 7 napon belül (közepes),re_triggered,2026-09-30T07:32:00+02:00,1,m23 m24 m25 m26 m27 m28 m29 m30
+4,1,6,elmaradt vérnyomás 2 egymást követő alkalommal (közepes),created,2026-09-17T00:00:00+02:00,1,alkalom m13 alkalom m14
+4,1,6,elmaradt vérnyomás 2 egymást követő alkalommal (közepes),re_triggered,2026-09-18T00:00:00+02:00,1,alkalom m14 alkalom m15
+4,1,6,elmaradt vérnyomás 2 egymást követő alkalommal (közepes),re_triggered,2026-09-19T00:00:00+02:00,1,alkalom m15 alkalom m16
+4,1,6,elmaradt vérnyomás 2 egymást követő alkalommal (közepes),re_triggered,2026-09-20T00:00:00+02:00,1,alkalom m16 alkalom m17
+5,1,5,kérdőív romló trend 3 kitöltésen át (közepes),created,2026-09-21T19:00:00+02:00,1,k07 k14 k21
+5,1,5,kérdőív romló trend 3 kitöltésen át (közepes),re_triggered,2026-09-28T19:00:00+02:00,1,k14 k21 k28
+6,1,1,küszöb >180 (súlyos),created,2026-09-12T07:32:00+02:00,1,m12
+6,1,1,küszöb >180 (súlyos),trigger_corrected,2026-09-13T08:00:00+02:00,1,m12 m12j

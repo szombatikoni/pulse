@@ -1,0 +1,89 @@
+{
+  "kod": "munkapéldány",
+  "kulso_app_mappa": false,
+  "kornyezet": {
+    "commit": "e375f00",
+    "munkapeldany_modositott": true
+  },
+  "ismetles": 10,
+  "riasztas": {
+    "p10": {
+      "riasztasok": 5,
+      "utasitas": 12,
+      "valasz_sha256": "a36e90226ed1ed41",
+      "valasz_sha256_id_szerint": "2a75863504599abf",
+      "ido": {
+        "n": 10,
+        "median_ms": 17.39,
+        "p95_ms": 17.96,
+        "min_ms": 17.01,
+        "max_ms": 17.96
+      }
+    },
+    "p100": {
+      "riasztasok": 44,
+      "utasitas": 12,
+      "valasz_sha256": "ead582d9828e797f",
+      "valasz_sha256_id_szerint": "3c90b4632a620785",
+      "ido": {
+        "n": 10,
+        "median_ms": 25.82,
+        "p95_ms": 46.2,
+        "min_ms": 25.05,
+        "max_ms": 46.2
+      }
+    },
+    "p1000": {
+      "riasztasok": 434,
+      "utasitas": 16,
+      "valasz_sha256": "78686c3e83e55c97",
+      "valasz_sha256_id_szerint": "d875b1454550f2fc",
+      "ido": {
+        "n": 10,
+        "median_ms": 157.16,
+        "p95_ms": 204.27,
+        "min_ms": 142.05,
+        "max_ms": 204.27
+      }
+    },
+    "v10": {
+      "riasztasok": 4,
+      "utasitas": 12,
+      "valasz_sha256": "7a010c7b96007d77",
+      "valasz_sha256_id_szerint": "ac3ff3672a92bdb2",
+      "ido": {
+        "n": 10,
+        "median_ms": 16.6,
+        "p95_ms": 39.08,
+        "min_ms": 16.0,
+        "max_ms": 39.08
+      }
+    },
+    "v100": {
+      "riasztasok": 37,
+      "utasitas": 12,
+      "valasz_sha256": "c571721fe630b33e",
+      "valasz_sha256_id_szerint": "7c37d0183310523f",
+      "ido": {
+        "n": 10,
+        "median_ms": 24.69,
+        "p95_ms": 46.02,
+        "min_ms": 24.15,
+        "max_ms": 46.02
+      }
+    },
+    "v1000": {
+      "riasztasok": 367,
+      "utasitas": 14,
+      "valasz_sha256": "481b0030f0e83f02",
+      "valasz_sha256_id_szerint": "1283263913aeed6a",
+      "ido": {
+        "n": 10,
+        "median_ms": 134.9,
+        "p95_ms": 142.61,
+        "min_ms": 125.66,
+        "max_ms": 142.61
+      }
+    }
+  }
+}

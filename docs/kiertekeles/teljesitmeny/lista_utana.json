@@ -1,0 +1,207 @@
+{
+  "kod": "munkapéldány",
+  "kulso_app_mappa": false,
+  "kornyezet": {
+    "commit": "e375f00",
+    "munkapeldany_modositott": true
+  },
+  "ismetles": 10,
+  "lista": {
+    "p10": {
+      "betegek": 10,
+      "statuszok": {
+        "severe": 1,
+        "attention": 3,
+        "ok": 6
+      },
+      "okok": {
+        "open_alert": 4,
+        "fresh_data": 6
+      },
+      "utasitas_elso_hivas": 26,
+      "utasitas_masodik_hivas": 26,
+      "ismetlodo_utasitasok": {
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 2,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 2,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 2
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 32.17,
+        "p95_ms": 36.27,
+        "min_ms": 30.08,
+        "max_ms": 36.27
+      }
+    },
+    "p100": {
+      "betegek": 100,
+      "statuszok": {
+        "severe": 10,
+        "attention": 30,
+        "ok": 60
+      },
+      "okok": {
+        "open_alert": 40,
+        "fresh_data": 60
+      },
+      "utasitas_elso_hivas": 26,
+      "utasitas_masodik_hivas": 26,
+      "ismetlodo_utasitasok": {
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 2,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 2,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 2
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 78.26,
+        "p95_ms": 92.99,
+        "min_ms": 69.4,
+        "max_ms": 92.99
+      }
+    },
+    "p1000": {
+      "betegek": 1000,
+      "statuszok": {
+        "severe": 100,
+        "attention": 300,
+        "ok": 600
+      },
+      "okok": {
+        "open_alert": 400,
+        "fresh_data": 600
+      },
+      "utasitas_elso_hivas": 31,
+      "utasitas_masodik_hivas": 31,
+      "ismetlodo_utasitasok": {
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 2,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 3,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 3,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 2,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 3
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 620.74,
+        "p95_ms": 673.78,
+        "min_ms": 602.66,
+        "max_ms": 673.78
+      }
+    },
+    "v10": {
+      "betegek": 10,
+      "statuszok": {
+        "severe": 1,
+        "attention": 2,
+        "no_data": 2,
+        "handled": 2,
+        "ok": 3
+      },
+      "okok": {
+        "open_alert": 3,
+        "missed_occurrence": 2,
+        "closed_awaiting_data": 2,
+        "fresh_data": 3
+      },
+      "utasitas_elso_hivas": 35,
+      "utasitas_masodik_hivas": 35,
+      "ismetlodo_utasitasok": {
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 2,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 3,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 4,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 3
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 43.39,
+        "p95_ms": 49.01,
+        "min_ms": 38.42,
+        "max_ms": 49.01
+      }
+    },
+    "v100": {
+      "betegek": 100,
+      "statuszok": {
+        "severe": 10,
+        "attention": 23,
+        "no_data": 14,
+        "handled": 20,
+        "ok": 33
+      },
+      "okok": {
+        "open_alert": 33,
+        "missed_occurrence": 14,
+        "closed_awaiting_data": 20,
+        "fresh_data": 33
+      },
+      "utasitas_elso_hivas": 53,
+      "utasitas_masodik_hivas": 53,
+      "ismetlodo_utasitasok": {
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 2,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 3,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 22,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 3
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 111.94,
+        "p95_ms": 140.35,
+        "min_ms": 103.0,
+        "max_ms": 140.35
+      }
+    },
+    "v1000": {
+      "betegek": 1000,
+      "statuszok": {
+        "severe": 100,
+        "attention": 233,
+        "no_data": 134,
+        "handled": 200,
+        "ok": 333
+      },
+      "okok": {
+        "open_alert": 333,
+        "missed_occurrence": 134,
+        "closed_awaiting_data": 200,
+        "fresh_data": 333
+      },
+      "utasitas_elso_hivas": 238,
+      "utasitas_masodik_hivas": 238,
+      "ismetlodo_utasitasok": {
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 2,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 3,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 3,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 3,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 202,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 4
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 989.64,
+        "p95_ms": 1109.18,
+        "min_ms": 964.27,
+        "max_ms": 1109.18
+      }
+    }
+  }
+}

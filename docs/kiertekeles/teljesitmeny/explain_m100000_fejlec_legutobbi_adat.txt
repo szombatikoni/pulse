@@ -1,0 +1,25 @@
+-- m100000, fejlec_legutobbi_adat; commit e375f00, munkapéldány módosított: True
+-- SQL:
+SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 
+FROM measurements 
+WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * 
+FROM measurements AS measurements_1 
+WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id
+
+GroupAggregate  (cost=5.21..762.08 rows=1 width=24) (actual time=40.678..40.678 rows=1 loops=1)
+  Buffers: shared hit=201218
+  ->  Nested Loop Anti Join  (cost=5.21..761.87 rows=80 width=24) (actual time=0.940..37.935 rows=100000 loops=1)
+        Buffers: shared hit=201218
+        ->  Bitmap Heap Scan on measurements  (cost=4.91..275.15 rows=80 width=40) (actual time=0.936..5.003 rows=100000 loops=1)
+              Recheck Cond: (patient_id = '78333637-f263-4b0f-ae9e-bee89f68ee7e'::uuid)
+              Heap Blocks: exact=1138
+              Buffers: shared hit=1218
+              ->  Bitmap Index Scan on ix_measurements_patient_id  (cost=0.00..4.89 rows=80 width=0) (actual time=0.866..0.866 rows=100000 loops=1)
+                    Index Cond: (patient_id = '78333637-f263-4b0f-ae9e-bee89f68ee7e'::uuid)
+                    Buffers: shared hit=80
+        ->  Index Only Scan using uq_measurements_corrected_from on measurements measurements_1  (cost=0.29..6.01 rows=1 width=16) (actual time=0.000..0.000 rows=0 loops=100000)
+              Index Cond: (corrected_from = measurements.id)
+              Heap Fetches: 0
+              Buffers: shared hit=200000
+Planning Time: 0.103 ms
+Execution Time: 40.691 ms

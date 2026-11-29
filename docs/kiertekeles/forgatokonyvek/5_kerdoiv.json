@@ -1,0 +1,450 @@
+{
+  "forgatokonyv": 5,
+  "kulcs": "kerdoiv",
+  "nev": "Romló kérdőív stabil mérések mellett",
+  "leiras": "A mérések a háttér szerint stabilak; a heti kitöltések pontszáma 2, 3, 4, 5 (mind a rendben sávban, 0 és 5 között). Kezdőpont: az első romló kitöltés (14. nap 19:00, 2 pont után 3).",
+  "kezdopont": "2026-09-14T19:00:00+02:00",
+  "alapvonal": {
+    "jelzesek_szama": 0,
+    "ertesitesek_szama": 0,
+    "elso_jelzes": null,
+    "kesleltetes_ora": null,
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": false,
+    "jelzesek": [],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 2,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 3,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 4,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 5,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 6,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 7,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 8,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 9,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 10,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 11,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 12,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 13,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 14,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 15,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 16,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 17,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 18,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 19,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 20,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 21,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 22,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 23,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 24,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 25,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 26,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 27,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 28,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 29,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 30,
+        "statusz": "nincs_jelzes"
+      }
+    ],
+    "meres_hatarok": {
+      "systolic": {
+        "max": 140
+      },
+      "diastolic": {
+        "max": 90
+      }
+    },
+    "pontszamhatar": 6
+  },
+  "szabalymotor": {
+    "riasztasok_szama": 1,
+    "ismetelt_aktivalodasok_szama": 1,
+    "javitas_esemenyek_szama": 0,
+    "email_ertesitesek_szama": 1,
+    "elmulasztott_alkalmak_szama": 0,
+    "elso_riasztas": "2026-09-21T19:00:00+02:00",
+    "kesleltetes_ora": 168.0,
+    "elso_nem_rendben_statusz_nap": 21,
+    "adathiany_statusz_napjai": [],
+    "elmulasztott_alkalom_ok_napjai": [],
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": true,
+    "riasztasok": [
+      {
+        "szabaly": 5,
+        "szabaly_nev": "kérdőív romló trend 3 kitöltésen át (közepes)",
+        "szabaly_tipus": "questionnaire",
+        "keletkezett": "2026-09-21T19:00:00+02:00",
+        "nap": 21,
+        "sulyossag": "moderate",
+        "allapot": "new",
+        "felulvizsgalando": false,
+        "esemenyek": [
+          {
+            "esemeny": "created",
+            "ido": "2026-09-21T19:00:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "questionnaire",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "trend_count": 3,
+                "questionnaire": "wellbeing"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "k07",
+                "pontszam": 2,
+                "sav": "normal"
+              },
+              {
+                "adat": "k14",
+                "pontszam": 3,
+                "sav": "normal"
+              },
+              {
+                "adat": "k21",
+                "pontszam": 4,
+                "sav": "normal"
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-28T19:00:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "questionnaire",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "trend_count": 3,
+                "questionnaire": "wellbeing"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "k14",
+                "pontszam": 3,
+                "sav": "normal"
+              },
+              {
+                "adat": "k21",
+                "pontszam": 4,
+                "sav": "normal"
+              },
+              {
+                "adat": "k28",
+                "pontszam": 5,
+                "sav": "normal"
+              }
+            ],
+            "feltetel_teljesul": null
+          }
+        ]
+      }
+    ],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 2,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 3,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 4,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 5,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 6,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 7,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 8,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 9,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 10,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 11,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 12,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 13,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 14,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 15,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 16,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 17,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 18,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 19,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 20,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 21,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 22,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 23,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 24,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 25,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 26,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 27,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 28,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 29,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 30,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      }
+    ],
+    "elmulasztott_alkalmak": []
+  }
+}
