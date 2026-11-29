@@ -215,7 +215,15 @@ def get_measurements(db: Session, ids: list[uuid.UUID]) -> list[Measurement]:
     query = (
         select(Measurement)
         .where(Measurement.id.in_(ids))
-        .options(*_with_details())
+        .options(
+            *_with_details(),
+            # Ha a javítás maga is a kért mérések közt van (a „kiváltó adat javítva"
+            # esemény [eredeti, javított]), a correction-ön át frissített példány
+            # értékei is kellenek; különben javításonként külön lekérdezés menne.
+            selectinload(Measurement.correction)
+            .selectinload(Measurement.values)
+            .selectinload(MeasurementValue.component),
+        )
         .order_by(Measurement.measured_at, Measurement.recorded_at, Measurement.id)
         .execution_options(populate_existing=True)
     )

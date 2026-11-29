@@ -215,6 +215,29 @@ def explain_alert(db: Session, alert: Alert) -> list[EventExplanation]:
     return [explain_event(db, event) for event in alert.events]
 
 
+def explain_alerts(db: Session, alerts: list[Alert]) -> dict[uuid.UUID, list[EventExplanation]]:
+    """Az explain_alert több riasztásra, a riasztások számától független számú
+    lekérdezéssel (a Riasztások oldalhoz): az összes esemény szabályverziója és
+    kiváltó adata fajtánként egy-egy lekérdezéssel jön (_load_trigger_data), a
+    magyarázat ugyanabból a közös _explanation-ből, így az eredmény riasztásonként
+    ugyanaz, mint az explain_alert-é."""
+    events = [event for alert in alerts for event in alert.events]
+    if not events:
+        return {alert.id: [] for alert in alerts}
+    versions, data = _load_trigger_data(db, events)
+    return {
+        alert.id: [
+            _explanation(
+                event,
+                versions.get(event.rule_version_id) if event.rule_version_id else None,
+                data,
+            )
+            for event in alert.events
+        ]
+        for alert in alerts
+    }
+
+
 def _evaluations(alert: Alert) -> list[AlertEvent]:
     """A riasztás kiértékelés-eseményei kiváltó adattal, a legújabb elöl. A
     „kiváltó adat javítva" esemény nem kiértékelés, ezért kimarad (A7)."""
@@ -257,31 +280,55 @@ def latest_triggers(db: Session, alerts: list[Alert]) -> dict[uuid.UUID, Trigger
 def _load_trigger_data(
     db: Session, events: list[AlertEvent]
 ) -> tuple[dict[uuid.UUID, RuleVersion], _TriggerData]:
-    """Az események szabályverziói és kiváltó adatai fajtánként egy-egy lekérdezéssel."""
-    version_ids = {e.rule_version_id for e in events if e.rule_version_id}
+    """Az események szabályverziói és kiváltó adatai fajtánként egy-egy lekérdezéssel
+    (sok azonosítónál ID_CHUNK méretű darabokban, lásd _chunks)."""
+    version_ids = list({e.rule_version_id for e in events if e.rule_version_id})
     versions = {
-        v.id: v for v in db.scalars(select(RuleVersion).where(RuleVersion.id.in_(version_ids)))
+        v.id: v
+        for chunk in _chunks(version_ids)
+        for v in db.scalars(select(RuleVersion).where(RuleVersion.id.in_(chunk)))
     }
-    submission_ids: list[uuid.UUID] = []
-    occurrence_ids: list[uuid.UUID] = []
-    measurement_ids: list[uuid.UUID] = []
+    # Az ismétlődő azonosítók (pl. az időablakos riasztás eseményei ugyanarra a
+    # mérésre mutatnak) egyszer kerülnek a lekérdezésbe; a sorrend az első előfordulásé.
+    submission_ids: dict[uuid.UUID, None] = {}
+    occurrence_ids: dict[uuid.UUID, None] = {}
+    measurement_ids: dict[uuid.UUID, None] = {}
     for event in events:
         version = versions.get(event.rule_version_id) if event.rule_version_id else None
         rule_type = version.rule_type if version is not None else None
         if rule_type is RuleType.QUESTIONNAIRE:
-            submission_ids += _trigger_ids(event)
+            target = submission_ids
         elif rule_type is RuleType.MISSING_DATA:
-            occurrence_ids += _trigger_ids(event)
+            target = occurrence_ids
         else:
-            measurement_ids += _trigger_ids(event)
+            target = measurement_ids
+        target.update(dict.fromkeys(_trigger_ids(event)))
     data = _TriggerData()
     if submission_ids:
-        data.submissions = get_submissions(db, submission_ids)
+        submissions = [s for c in _chunks(list(submission_ids)) for s in get_submissions(db, c)]
+        # A get_submissions sorrendje (kitöltési idő szerint), darabok között is.
+        data.submissions = sorted(submissions, key=lambda s: s.submitted_at)
     if occurrence_ids:
-        data.occurrences = {o.occurrence.id: o for o in occurrence_triggers(db, occurrence_ids)}
+        data.occurrences = {
+            o.occurrence.id: o
+            for c in _chunks(list(occurrence_ids))
+            for o in occurrence_triggers(db, c)
+        }
     if measurement_ids:
-        data.measurements = {m.id: m for m in get_measurements(db, measurement_ids)}
+        data.measurements = {
+            m.id: m for c in _chunks(list(measurement_ids)) for m in get_measurements(db, c)
+        }
     return versions, data
+
+
+# Egy IN-feltételbe ennyi azonosító kerül legfeljebb: a PostgreSQL-kapcsolat
+# (psycopg) egy utasításban legfeljebb 65 535 paramétert enged, és nagyon hosszú
+# IN-listánál a tervezés is lassul. A tesztek kisebbre állítják.
+ID_CHUNK = 5000
+
+
+def _chunks(ids: list[uuid.UUID]) -> list[list[uuid.UUID]]:
+    return [ids[i : i + ID_CHUNK] for i in range(0, len(ids), ID_CHUNK)]
 
 
 def user_names(db: Session, ids: set[uuid.UUID | None]) -> dict[uuid.UUID, str]:
@@ -450,5 +497,7 @@ def list_doctor_alerts(
     if status is not None:
         query = query.where(Alert.status == status)
     alerts = list(db.scalars(query))
-    alerts.sort(key=lambda a: (SEVERITY_RANK[a.severity], a.created_at), reverse=True)
+    # Azonos súlyosság és keletkezési idő esetén az azonosító dönt (mint az
+    # alerts_by_patient-ben), így a sorrend nem függ az adatbázis sorrendjétől.
+    alerts.sort(key=lambda a: (SEVERITY_RANK[a.severity], a.created_at, a.id), reverse=True)
     return alerts
