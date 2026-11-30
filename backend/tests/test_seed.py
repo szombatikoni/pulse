@@ -1,10 +1,12 @@
 """A seed (mesterséges demóadat, M2-leadandó) gépi ellenőrzése."""
 
+from contextlib import nullcontext
 from datetime import UTC, datetime, time, timedelta
 
 import pytest
 from sqlalchemy import func, select
 
+import seed.__main__ as seed_main
 from app.core.config import settings
 from app.models import (
     Alert,
@@ -371,3 +373,65 @@ def test_seeded_plan_order_is_stable(db):
     seed_demo_data(db, now=datetime(2026, 11, 20, 12, 0, tzinfo=UTC))
     toth = get_user_by_email(db, "toth.maria@pulse.example").patient_profile
     assert [e.name for e in list_plan(db, toth.id)] == ["Pulzus", "Vérnyomás", "Közérzet"]
+
+
+# --- Az admin jelszava a környezetből (DEMO_ADMIN_PASSWORD) -------------------------
+
+ADMIN_EMAIL = "admin@pulse.example"
+OWN_ADMIN_PASSWORD = "kulon-admin-jelszo-2026"
+
+
+def login_status(client, email, password):
+    response = client.post("/api/auth/login", json={"email": email, "password": password})
+    return response.status_code
+
+
+def test_seed_admin_password_from_argument(client, db):
+    # A nyilvános demóban az admin jelszava nem a közzétett közös jelszó; az
+    # orvos- és betegfiókok továbbra is azzal lépnek be.
+    seed_demo_data(db, admin_password=OWN_ADMIN_PASSWORD)
+    assert login_status(client, ADMIN_EMAIL, OWN_ADMIN_PASSWORD) == 200
+    assert login_status(client, ADMIN_EMAIL, DEMO_PASSWORD) == 401
+    assert login_status(client, "dr.kovacs@pulse.example", DEMO_PASSWORD) == 200
+    assert login_status(client, "varga.bela@pulse.example", DEMO_PASSWORD) == 200
+
+
+def test_seed_empty_admin_password_means_the_shared_one(client, db):
+    seed_demo_data(db, admin_password="")
+    assert login_status(client, ADMIN_EMAIL, DEMO_PASSWORD) == 200
+
+
+def test_seed_keeps_the_existing_admin_password(client, db):
+    # Meglévő fiók jelszavát a seed nem írja át (csak létrehozáskor számít).
+    seed_demo_data(db)
+    seed_demo_data(db, admin_password=OWN_ADMIN_PASSWORD)
+    assert login_status(client, ADMIN_EMAIL, DEMO_PASSWORD) == 200
+    assert login_status(client, ADMIN_EMAIL, OWN_ADMIN_PASSWORD) == 401
+
+
+def test_demo_admin_password_comes_from_the_environment(monkeypatch):
+    monkeypatch.delenv("DEMO_ADMIN_PASSWORD", raising=False)
+    assert type(settings)(_env_file=None).demo_admin_password == ""
+    monkeypatch.setenv("DEMO_ADMIN_PASSWORD", OWN_ADMIN_PASSWORD)
+    assert type(settings)(_env_file=None).demo_admin_password == OWN_ADMIN_PASSWORD
+
+
+def run_seed_main(monkeypatch, db, admin_password):
+    monkeypatch.setattr(settings, "demo_admin_password", admin_password)
+    monkeypatch.setattr(seed_main, "SessionLocal", lambda: nullcontext(db))
+    seed_main.main()
+
+
+def test_seed_main_does_not_print_the_admin_password(monkeypatch, db, capsys, client):
+    run_seed_main(monkeypatch, db, OWN_ADMIN_PASSWORD)
+    output = capsys.readouterr().out
+    assert OWN_ADMIN_PASSWORD not in output
+    assert "DEMO_ADMIN_PASSWORD" in output
+    assert login_status(client, ADMIN_EMAIL, OWN_ADMIN_PASSWORD) == 200
+
+
+def test_seed_main_default_output_is_unchanged(monkeypatch, db, capsys, client):
+    run_seed_main(monkeypatch, db, "")
+    output = capsys.readouterr().out
+    assert output.rstrip().endswith(f"Kész. A demófiókok közös jelszava: {DEMO_PASSWORD}")
+    assert login_status(client, ADMIN_EMAIL, DEMO_PASSWORD) == 200

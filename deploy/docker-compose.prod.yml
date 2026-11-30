@@ -1,0 +1,189 @@
+# A PULSE nyilvános demókörnyezete (M4): ugyanaz a hat szolgáltatás, mint a
+# gyökér docker-compose.yml-ben, és előttük a Caddy (HTTPS).
+#
+# Eltérések a fejlesztői compose-tól:
+#   - a szerveren nincs build: a GitHub Actions által épített image-ek jönnek a
+#     GHCR-ből (ghcr.io/szombatikoni/pulse-*), a címkéjük a PULSE_TAG (a commit
+#     teljes SHA-ja). Sikeres kitelepítés után a deploy/valtozat.sh a szerveren
+#     docker-compose.override.yml-t ír, amelyben az alapérték a futó változat;
+#     ha az még nincs (új szerver), az alapérték a latest;
+#   - csak a Caddy nyit portot (80, 443). A Docker által nyitott portok a ufw-t
+#     megkerülik, ezért más szolgáltatásnak nincs ports: sora, a Mailpit
+#     felülete is csak SSH-alagúton érhető el (README, Telepítés);
+#   - a titkok a szerver /opt/pulse/.env fájljából jönnek (minta:
+#     deploy/.env.example); ha egy kötelező hiányzik, a compose hibával leáll,
+#     így a fejlesztői alapértékek élesben nem kerülhetnek használatba.
+#
+# A szerveren /opt/pulse/docker-compose.yml néven van (a deploy-workflow
+# másolja oda), így az /opt/pulse mappában a docker compose parancsok
+# fájlmegadás nélkül, a .env-vel együtt működnek.
+
+# Saját projektnév: ha valaki helyben indítaná, ne keveredjen a fejlesztői
+# `pulse` projekttel és annak pulse_pgdata kötetével.
+name: pulse-demo
+
+# Közös beállítások: újraindítás leállás után (kézi stop után nem), és
+# korlátos naplóméret, hogy a napló ne töltse meg a lemezt.
+x-alap: &alap
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-adatbazis-cim: &adatbazis-cim
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pulse}:${POSTGRES_PASSWORD:?hiányzik a POSTGRES_PASSWORD az /opt/pulse/.env fájlból}@db:5432/${POSTGRES_DB:-pulse}
+
+services:
+  caddy:
+    <<: *alap
+    # A fordított proxy: Let's Encrypt-tanúsítványt kér és újít a PULSE_HOST
+    # névre, a HTTP-t HTTPS-re irányítja, minden kérést a frontendnek ad tovább.
+    image: caddy:2.11
+    environment:
+      PULSE_HOST: ${PULSE_HOST:?hiányzik a PULSE_HOST az /opt/pulse/.env fájlból}
+      # Nem kötelező: a tanúsítvány-kiadó értesítési címe (lásd Caddyfile).
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # A tanúsítványok és a fiókkulcs megmaradnak újraindítás után is (nem kér
+      # minden indításkor újat, nem fut bele a kiadó korlátaiba).
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+  db:
+    <<: *alap
+    # Ugyanaz a főverzió (17), mint a fejlesztői compose-ban és a CI-ban;
+    # itt alverzióra rögzítve, hogy a szerver ne frissüljön magától.
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pulse}
+      # Csak az első indításkor (üres kötetnél) érvényes; utólagos cseréhez az
+      # adatbázisban is át kell írni (ALTER USER).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?hiányzik a POSTGRES_PASSWORD az /opt/pulse/.env fájlból}
+      POSTGRES_DB: ${POSTGRES_DB:-pulse}
+    # Kis géphez (2 GB RAM): kevesebb egyidejű kapcsolat, mint az alap 100.
+    command: ["postgres", "-c", "max_connections=40"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: TCP-n kérdez. Az első indításkor az image egy ideiglenes,
+      # csak Unix-socketen figyelő szervert futtat az inicializáláshoz; ez így
+      # nem számít egészségesnek.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${POSTGRES_USER:-pulse} -d ${POSTGRES_DB:-pulse}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  api:
+    <<: *alap
+    # Induláskor előbb a migrációk futnak (alembic upgrade head, az image
+    # CMD-je), utána indul az API; ez a kitelepítéskor is így van.
+    image: ghcr.io/szombatikoni/pulse-api:${PULSE_TAG:-latest}
+    environment:
+      <<: *adatbazis-cim
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?hiányzik a JWT_SECRET_KEY az /opt/pulse/.env fájlból}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      # A seed (docker compose exec api python -m seed) admin fiókjának
+      # jelszava. Kötelező, hogy a nyilvános demó admin fiókja ne a README-ben
+      # közzétett közös jelszót kapja; csak a fiók létrehozásakor érvényes.
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:?hiányzik a DEMO_ADMIN_PASSWORD az /opt/pulse/.env fájlból}
+      CQL_SERVICE_URL: http://cql:8080
+      CQL_TIMEOUT_SECONDS: ${CQL_TIMEOUT_SECONDS:-5}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  worker:
+    <<: *alap
+    # Ugyanaz az image, mint az API-é, más indítóparanccsal.
+    image: ghcr.io/szombatikoni/pulse-api:${PULSE_TAG:-latest}
+    command: ["python", "-m", "app.worker"]
+    environment:
+      <<: *adatbazis-cim
+      OCCURRENCE_CHECK_INTERVAL_SECONDS: ${OCCURRENCE_CHECK_INTERVAL_SECONDS:-3600}
+      DELIVERY_INTERVAL_SECONDS: ${DELIVERY_INTERVAL_SECONDS:-30}
+      # A levelek a Mailpitbe mennek, valódi címre nem.
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      MAIL_FROM: ${MAIL_FROM:-pulse@pulse.example}
+      # A levélbeli hivatkozás a nyilvános címre mutat.
+      APP_BASE_URL: https://${PULSE_HOST:?hiányzik a PULSE_HOST az /opt/pulse/.env fájlból}
+    depends_on:
+      api:
+        # A migrációkat az API futtatja; a worker csak utána indul.
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 384m
+
+  cql:
+    <<: *alap
+    image: ghcr.io/szombatikoni/pulse-cql:${PULSE_TAG:-latest}
+    environment:
+      # A Node memóriája ne nőjön a konténer korlátjáig.
+      NODE_OPTIONS: --max-old-space-size=192
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  mailpit:
+    <<: *alap
+    # Demó-postafiók: minden levelet elkap, valódi címre nem továbbít. Nincs
+    # ports: sora és Caddy-útvonala sem, a felülete (8025) csak SSH-alagúton
+    # érhető el. Legfeljebb 500 levelet tart meg (a régieket törli).
+    image: axllent/mailpit:v1.33.1
+    environment:
+      MP_MAX_MESSAGES: 500
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+  frontend:
+    <<: *alap
+    # Az nginx a statikus felületet szolgálja ki, az /api/ kéréseket pedig az
+    # api konténernek adja tovább (frontend/nginx.conf), ugyanúgy, mint helyben.
+    image: ghcr.io/szombatikoni/pulse-frontend:${PULSE_TAG:-latest}
+    depends_on:
+      - api
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
