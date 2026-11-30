@@ -210,14 +210,20 @@ def _get(db: Session, email: str) -> User:
     return user
 
 
-def seed_demo_data(db: Session, now: datetime | None = None) -> list[str]:
+def seed_demo_data(db: Session, now: datetime | None = None, admin_password: str = "") -> list[str]:
     """Létrehozza a hiányzó törzsadatokat, demófiókokat, összerendeléseket,
     szabályokat és méréseket; a meglévőket kihagyja (ismételten futtatható).
-    Visszaadja, mi történt (soronként)."""
+    Az admin fiók jelszava az admin_password, ha nem üres (a nyilvános demóban
+    a DEMO_ADMIN_PASSWORD), különben a közös DEMO_PASSWORD; meglévő fiók
+    jelszavához nem nyúl. Visszaadja, mi történt (soronként); jelszó nem
+    kerül bele."""
     log: list[str] = seed_measurement_types(db)
     for spec in USERS:
         if get_user_by_email(db, spec["email"]) is None:
-            create_user(db, password=DEMO_PASSWORD, **spec)
+            password = DEMO_PASSWORD
+            if spec["role"] is UserRole.ADMIN and admin_password:
+                password = admin_password
+            create_user(db, password=password, **spec)
             log.append(f"létrehozva: {spec['email']} ({spec['role']})")
         else:
             log.append(f"már létezik: {spec['email']}")

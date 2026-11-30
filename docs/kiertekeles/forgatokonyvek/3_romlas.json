@@ -1,0 +1,1725 @@
+{
+  "forgatokonyv": 3,
+  "kulcs": "romlas",
+  "nev": "Lassú romlás",
+  "leiras": "A 12. naptól a szisztolés naponta 2 Hgmm-rel nő (132-ről, ±1 Hgmm zajjal; a 30. napon 168 körül, 180 alatt), a diasztolés kétnaponta 1-gyel (82-ről). Kezdőpont: az első 140/90 feletti mérés ideje.",
+  "kezdopont": "2026-09-16T07:30:00+02:00",
+  "alapvonal": {
+    "jelzesek_szama": 15,
+    "ertesitesek_szama": 15,
+    "elso_jelzes": "2026-09-16T07:32:00+02:00",
+    "kesleltetes_ora": 0.03,
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": false,
+    "jelzesek": [
+      {
+        "adat": "m16",
+        "ido": "2026-09-16T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 141,
+          "diastolic": 84
+        }
+      },
+      {
+        "adat": "m17",
+        "ido": "2026-09-17T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 141,
+          "diastolic": 84
+        }
+      },
+      {
+        "adat": "m18",
+        "ido": "2026-09-18T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 143,
+          "diastolic": 85
+        }
+      },
+      {
+        "adat": "m19",
+        "ido": "2026-09-19T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 146,
+          "diastolic": 85
+        }
+      },
+      {
+        "adat": "m20",
+        "ido": "2026-09-20T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 147,
+          "diastolic": 86
+        }
+      },
+      {
+        "adat": "m21",
+        "ido": "2026-09-21T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 149,
+          "diastolic": 86
+        }
+      },
+      {
+        "adat": "m22",
+        "ido": "2026-09-22T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 152,
+          "diastolic": 87
+        }
+      },
+      {
+        "adat": "m23",
+        "ido": "2026-09-23T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 155,
+          "diastolic": 87
+        }
+      },
+      {
+        "adat": "m24",
+        "ido": "2026-09-24T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 156,
+          "diastolic": 88
+        }
+      },
+      {
+        "adat": "m25",
+        "ido": "2026-09-25T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 159,
+          "diastolic": 88
+        }
+      },
+      {
+        "adat": "m26",
+        "ido": "2026-09-26T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 160,
+          "diastolic": 89
+        }
+      },
+      {
+        "adat": "m27",
+        "ido": "2026-09-27T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 163,
+          "diastolic": 89
+        }
+      },
+      {
+        "adat": "m28",
+        "ido": "2026-09-28T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 164,
+          "diastolic": 90
+        }
+      },
+      {
+        "adat": "m29",
+        "ido": "2026-09-29T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 165,
+          "diastolic": 90
+        }
+      },
+      {
+        "adat": "m30",
+        "ido": "2026-09-30T07:32:00+02:00",
+        "ertekek": {
+          "systolic": 169,
+          "diastolic": 91
+        }
+      }
+    ],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 2,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 3,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 4,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 5,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 6,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 7,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 8,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 9,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 10,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 11,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 12,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 13,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 14,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 15,
+        "statusz": "nincs_jelzes"
+      },
+      {
+        "nap": 16,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 17,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 18,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 19,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 20,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 21,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 22,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 23,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 24,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 25,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 26,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 27,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 28,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 29,
+        "statusz": "jelzes"
+      },
+      {
+        "nap": 30,
+        "statusz": "jelzes"
+      }
+    ],
+    "meres_hatarok": {
+      "systolic": {
+        "max": 140
+      },
+      "diastolic": {
+        "max": 90
+      }
+    },
+    "pontszamhatar": 6
+  },
+  "szabalymotor": {
+    "riasztasok_szama": 1,
+    "ismetelt_aktivalodasok_szama": 12,
+    "javitas_esemenyek_szama": 0,
+    "email_ertesitesek_szama": 1,
+    "elmulasztott_alkalmak_szama": 0,
+    "elso_riasztas": "2026-09-18T07:32:00+02:00",
+    "kesleltetes_ora": 48.03,
+    "elso_nem_rendben_statusz_nap": 18,
+    "adathiany_statusz_napjai": [],
+    "elmulasztott_alkalom_ok_napjai": [],
+    "adathiany_felismerve": false,
+    "kerdoiv_trend_felismerve": false,
+    "riasztasok": [
+      {
+        "szabaly": 2,
+        "szabaly_nev": "időablak 3x >140/90 7 napon belül (közepes)",
+        "szabaly_tipus": "window",
+        "keletkezett": "2026-09-18T07:32:00+02:00",
+        "nap": 18,
+        "sulyossag": "moderate",
+        "allapot": "new",
+        "felulvizsgalando": false,
+        "esemenyek": [
+          {
+            "esemeny": "created",
+            "ido": "2026-09-18T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m16",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-19T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m16",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-20T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m16",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-21T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m16",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-22T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m16",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-23T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m16",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-24T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m17",
+                "ertekek": {
+                  "systolic": 141.0,
+                  "diastolic": 84.0
+                },
+                "hatarsertes": [
+                  "systolic 141 > 140"
+                ]
+              },
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-25T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m18",
+                "ertekek": {
+                  "systolic": 143.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 143 > 140"
+                ]
+              },
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              },
+              {
+                "adat": "m25",
+                "ertekek": {
+                  "systolic": 159.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 159 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-26T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m19",
+                "ertekek": {
+                  "systolic": 146.0,
+                  "diastolic": 85.0
+                },
+                "hatarsertes": [
+                  "systolic 146 > 140"
+                ]
+              },
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              },
+              {
+                "adat": "m25",
+                "ertekek": {
+                  "systolic": 159.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 159 > 140"
+                ]
+              },
+              {
+                "adat": "m26",
+                "ertekek": {
+                  "systolic": 160.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 160 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-27T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m20",
+                "ertekek": {
+                  "systolic": 147.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 147 > 140"
+                ]
+              },
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              },
+              {
+                "adat": "m25",
+                "ertekek": {
+                  "systolic": 159.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 159 > 140"
+                ]
+              },
+              {
+                "adat": "m26",
+                "ertekek": {
+                  "systolic": 160.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 160 > 140"
+                ]
+              },
+              {
+                "adat": "m27",
+                "ertekek": {
+                  "systolic": 163.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 163 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-28T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m21",
+                "ertekek": {
+                  "systolic": 149.0,
+                  "diastolic": 86.0
+                },
+                "hatarsertes": [
+                  "systolic 149 > 140"
+                ]
+              },
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              },
+              {
+                "adat": "m25",
+                "ertekek": {
+                  "systolic": 159.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 159 > 140"
+                ]
+              },
+              {
+                "adat": "m26",
+                "ertekek": {
+                  "systolic": 160.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 160 > 140"
+                ]
+              },
+              {
+                "adat": "m27",
+                "ertekek": {
+                  "systolic": 163.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 163 > 140"
+                ]
+              },
+              {
+                "adat": "m28",
+                "ertekek": {
+                  "systolic": 164.0,
+                  "diastolic": 90.0
+                },
+                "hatarsertes": [
+                  "systolic 164 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-29T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m22",
+                "ertekek": {
+                  "systolic": 152.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 152 > 140"
+                ]
+              },
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              },
+              {
+                "adat": "m25",
+                "ertekek": {
+                  "systolic": 159.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 159 > 140"
+                ]
+              },
+              {
+                "adat": "m26",
+                "ertekek": {
+                  "systolic": 160.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 160 > 140"
+                ]
+              },
+              {
+                "adat": "m27",
+                "ertekek": {
+                  "systolic": 163.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 163 > 140"
+                ]
+              },
+              {
+                "adat": "m28",
+                "ertekek": {
+                  "systolic": 164.0,
+                  "diastolic": 90.0
+                },
+                "hatarsertes": [
+                  "systolic 164 > 140"
+                ]
+              },
+              {
+                "adat": "m29",
+                "ertekek": {
+                  "systolic": 165.0,
+                  "diastolic": 90.0
+                },
+                "hatarsertes": [
+                  "systolic 165 > 140"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          },
+          {
+            "esemeny": "re_triggered",
+            "ido": "2026-09-30T07:32:00+02:00",
+            "szabalyverzio": {
+              "verzio": 1,
+              "tipus": "window",
+              "sulyossag": "moderate",
+              "parameterek": {
+                "count": 3,
+                "limits": {
+                  "systolic": {
+                    "max": 140.0
+                  },
+                  "diastolic": {
+                    "max": 90.0
+                  }
+                },
+                "window_days": 7,
+                "measurement_type": "blood_pressure"
+              }
+            },
+            "kivalto_adatok": [
+              {
+                "adat": "m23",
+                "ertekek": {
+                  "systolic": 155.0,
+                  "diastolic": 87.0
+                },
+                "hatarsertes": [
+                  "systolic 155 > 140"
+                ]
+              },
+              {
+                "adat": "m24",
+                "ertekek": {
+                  "systolic": 156.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 156 > 140"
+                ]
+              },
+              {
+                "adat": "m25",
+                "ertekek": {
+                  "systolic": 159.0,
+                  "diastolic": 88.0
+                },
+                "hatarsertes": [
+                  "systolic 159 > 140"
+                ]
+              },
+              {
+                "adat": "m26",
+                "ertekek": {
+                  "systolic": 160.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 160 > 140"
+                ]
+              },
+              {
+                "adat": "m27",
+                "ertekek": {
+                  "systolic": 163.0,
+                  "diastolic": 89.0
+                },
+                "hatarsertes": [
+                  "systolic 163 > 140"
+                ]
+              },
+              {
+                "adat": "m28",
+                "ertekek": {
+                  "systolic": 164.0,
+                  "diastolic": 90.0
+                },
+                "hatarsertes": [
+                  "systolic 164 > 140"
+                ]
+              },
+              {
+                "adat": "m29",
+                "ertekek": {
+                  "systolic": 165.0,
+                  "diastolic": 90.0
+                },
+                "hatarsertes": [
+                  "systolic 165 > 140"
+                ]
+              },
+              {
+                "adat": "m30",
+                "ertekek": {
+                  "systolic": 169.0,
+                  "diastolic": 91.0
+                },
+                "hatarsertes": [
+                  "systolic 169 > 140",
+                  "diastolic 91 > 90"
+                ]
+              }
+            ],
+            "feltetel_teljesul": null
+          }
+        ]
+      }
+    ],
+    "statusz_naponta": [
+      {
+        "nap": 1,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 2,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 3,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 4,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 5,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 6,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 7,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 8,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 9,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 10,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 11,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 12,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 13,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 14,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 15,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 16,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 17,
+        "statusz": "ok",
+        "okok": [
+          "fresh_data"
+        ]
+      },
+      {
+        "nap": 18,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 19,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 20,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 21,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 22,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 23,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 24,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 25,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 26,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 27,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 28,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 29,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      },
+      {
+        "nap": 30,
+        "statusz": "attention",
+        "okok": [
+          "open_alert"
+        ]
+      }
+    ],
+    "elmulasztott_alkalmak": []
+  }
+}

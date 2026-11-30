@@ -1,0 +1,915 @@
+{
+  "kornyezet": {
+    "commit": "e375f00",
+    "munkapeldany_modositott": true,
+    "select_1": {
+      "n": 500,
+      "median_ms": 0.606,
+      "p95_ms": 0.698
+    },
+    "datum": "2026-11-27T14:27:19+01:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processzor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "logikai_magok": 16,
+    "python": "3.12.10",
+    "sqlalchemy": "2.1.1",
+    "fastapi": "0.142.2",
+    "postgresql": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "adatbazis_kapcsolat": "127.0.0.1:5432 (Docker-konténer ugyanazon a gépen)",
+    "http": "folyamaton belüli ASGI-hívás (fastapi.testclient), hálózat nélkül",
+    "ismetles": {
+      "bemelegites": 3,
+      "olvaso_vegpont": 30,
+      "iro_vegpont": 30,
+      "szolgaltatas": 50,
+      "hatterfolyamat": 20
+    }
+  },
+  "betegek": [
+    {
+      "kohorsz": "egyszeru",
+      "betegek_orvosonkent": 10,
+      "betegek_osszesen": 10,
+      "betoltes_mp": 1.6,
+      "beteglista": {
+        "betegek": 10,
+        "statuszok": {
+          "severe": 1,
+          "attention": 3,
+          "ok": 6
+        },
+        "okok": {
+          "open_alert": 4,
+          "fresh_data": 6
+        },
+        "utasitas_elso_hivas": 26,
+        "utasitas_masodik_hivas": 26,
+        "ismetlodo_utasitasok": {
+          "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+          "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 2,
+          "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 2,
+          "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+          "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+          "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 2
+        },
+        "ido": {
+          "n": 30,
+          "median_ms": 29.63,
+          "p95_ms": 32.52,
+          "min_ms": 27.9,
+          "max_ms": 32.67
+        }
+      },
+      "riasztaslista": {
+        "riasztasok": 5,
+        "utasitas": 12,
+        "valasz_sha256": "a36e90226ed1ed41",
+        "valasz_sha256_id_szerint": "2a75863504599abf",
+        "ido": {
+          "n": 30,
+          "median_ms": 16.57,
+          "p95_ms": 22.44,
+          "min_ms": 15.3,
+          "max_ms": 22.6
+        }
+      },
+      "hatterfolyamat": {
+        "ido": {
+          "n": 20,
+          "median_ms": 7.01,
+          "p95_ms": 7.76,
+          "min_ms": 6.81,
+          "max_ms": 7.99
+        }
+      },
+      "hatterfolyamat_zarassal": {
+        "lezart_alkalmak": 20,
+        "uj_riasztasok": 10,
+        "ido": {
+          "n": 20,
+          "median_ms": 125.23,
+          "p95_ms": 138.23,
+          "min_ms": 121.15,
+          "max_ms": 138.91
+        }
+      }
+    },
+    {
+      "kohorsz": "egyszeru",
+      "betegek_orvosonkent": 100,
+      "betegek_osszesen": 110,
+      "betoltes_mp": 15.8,
+      "beteglista": {
+        "betegek": 100,
+        "statuszok": {
+          "severe": 10,
+          "attention": 30,
+          "ok": 60
+        },
+        "okok": {
+          "open_alert": 40,
+          "fresh_data": 60
+        },
+        "utasitas_elso_hivas": 26,
+        "utasitas_masodik_hivas": 26,
+        "ismetlodo_utasitasok": {
+          "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+          "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 2,
+          "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 2,
+          "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+          "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+          "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 2
+        },
+        "ido": {
+          "n": 30,
+          "median_ms": 65.9,
+          "p95_ms": 98.8,
+          "min_ms": 63.08,
+          "max_ms": 106.16
+        }
+      },
+      "riasztaslista": {
+        "riasztasok": 44,
+        "utasitas": 12,
+        "valasz_sha256": "ead582d9828e797f",
+        "valasz_sha256_id_szerint": "3c90b4632a620785",
+        "ido": {
+          "n": 30,
+          "median_ms": 26.83,
+          "p95_ms": 52.63,
+          "min_ms": 25.68,
+          "max_ms": 61.57
+        }
+      },
+      "hatterfolyamat": {
+        "ido": {
+          "n": 20,
+          "median_ms": 29.04,
+          "p95_ms": 57.3,
+          "min_ms": 28.42,
+          "max_ms": 58.61
+        }
+      },
+      "hatterfolyamat_zarassal": {
+        "lezart_alkalmak": 200,
+        "uj_riasztasok": 100,
+        "ido": {
+          "n": 20,
+          "median_ms": 1208.58,
+          "p95_ms": 1287.83,
+          "min_ms": 1121.12,
+          "max_ms": 1289.74
+        }
+      }
+    },
+    {
+      "kohorsz": "egyszeru",
+      "betegek_orvosonkent": 1000,
+      "betegek_osszesen": 1110,
+      "betoltes_mp": 154.4,
+      "beteglista": {
+        "betegek": 1000,
+        "statuszok": {
+          "severe": 100,
+          "attention": 300,
+          "ok": 600
+        },
+        "okok": {
+          "open_alert": 400,
+          "fresh_data": 600
+        },
+        "utasitas_elso_hivas": 31,
+        "utasitas_masodik_hivas": 31,
+        "ismetlodo_utasitasok": {
+          "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+          "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 2,
+          "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 3,
+          "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 3,
+          "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 2,
+          "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+          "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+          "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 3
+        },
+        "ido": {
+          "n": 30,
+          "median_ms": 546.43,
+          "p95_ms": 579.09,
+          "min_ms": 509.71,
+          "max_ms": 671.75
+        }
+      },
+      "riasztaslista": {
+        "riasztasok": 434,
+        "utasitas": 16,
+        "valasz_sha256": "78686c3e83e55c97",
+        "valasz_sha256_id_szerint": "d875b1454550f2fc",
+        "ido": {
+          "n": 30,
+          "median_ms": 160.97,
+          "p95_ms": 192.25,
+          "min_ms": 144.82,
+          "max_ms": 193.28
+        }
+      },
+      "hatterfolyamat": {
+        "ido": {
+          "n": 20,
+          "median_ms": 286.83,
+          "p95_ms": 349.85,
+          "min_ms": 276.75,
+          "max_ms": 405.37
+        }
+      },
+      "hatterfolyamat_zarassal": {
+        "lezart_alkalmak": 2000,
+        "uj_riasztasok": 1000,
+        "ido": {
+          "n": 20,
+          "median_ms": 11953.99,
+          "p95_ms": 12136.27,
+          "min_ms": 11647.51,
+          "max_ms": 12306.46
+        }
+      }
+    },
+    {
+      "kohorsz": "vegyes",
+      "betegek_orvosonkent": 10,
+      "betegek_osszesen": 1120,
+      "betoltes_mp": 2.3,
+      "beteglista": {
+        "betegek": 10,
+        "statuszok": {
+          "severe": 1,
+          "attention": 2,
+          "no_data": 2,
+          "handled": 2,
+          "ok": 3
+        },
+        "okok": {
+          "open_alert": 3,
+          "missed_occurrence": 2,
+          "closed_awaiting_data": 2,
+          "fresh_data": 3
+        },
+        "utasitas_elso_hivas": 35,
+        "utasitas_masodik_hivas": 35,
+        "ismetlodo_utasitasok": {
+          "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+          "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 2,
+          "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+          "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 3,
+          "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 4,
+          "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+          "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+          "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 3
+        },
+        "ido": {
+          "n": 30,
+          "median_ms": 44.5,
+          "p95_ms": 51.99,
+          "min_ms": 43.11,
+          "max_ms": 87.13
+        }
+      },
+      "riasztaslista": {
+        "riasztasok": 4,
+        "utasitas": 12,
+        "valasz_sha256": "7a010c7b96007d77",
+        "valasz_sha256_id_szerint": "ac3ff3672a92bdb2",
+        "ido": {
+          "n": 30,
+          "median_ms": 17.4,
+          "p95_ms": 18.1,
+          "min_ms": 16.55,
+          "max_ms": 18.19
+        }
+      },
+      "hatterfolyamat": {
+        "ido": {
+          "n": 20,
+          "median_ms": 321.94,
+          "p95_ms": 368.45,
+          "min_ms": 298.08,
+          "max_ms": 370.58
+        }
+      },
+      "hatterfolyamat_zarassal": {
+        "lezart_alkalmak": 20,
+        "uj_riasztasok": 10,
+        "ido": {
+          "n": 20,
+          "median_ms": 422.61,
+          "p95_ms": 473.02,
+          "min_ms": 403.02,
+          "max_ms": 479.1
+        }
+      }
+    },
+    {
+      "kohorsz": "vegyes",
+      "betegek_orvosonkent": 100,
+      "betegek_osszesen": 1220,
+      "betoltes_mp": 16.3,
+      "beteglista": {
+        "betegek": 100,
+        "statuszok": {
+          "severe": 10,
+          "attention": 23,
+          "no_data": 14,
+          "handled": 20,
+          "ok": 33
+        },
+        "okok": {
+          "open_alert": 33,
+          "missed_occurrence": 14,
+          "closed_awaiting_data": 20,
+          "fresh_data": 33
+        },
+        "utasitas_elso_hivas": 53,
+        "utasitas_masodik_hivas": 53,
+        "ismetlodo_utasitasok": {
+          "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+          "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 2,
+          "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+          "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 3,
+          "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 22,
+          "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+          "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+          "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 3
+        },
+        "ido": {
+          "n": 30,
+          "median_ms": 104.52,
+          "p95_ms": 132.73,
+          "min_ms": 99.9,
+          "max_ms": 144.67
+        }
+      },
+      "riasztaslista": {
+        "riasztasok": 37,
+        "utasitas": 12,
+        "valasz_sha256": "c571721fe630b33e",
+        "valasz_sha256_id_szerint": "7c37d0183310523f",
+        "ido": {
+          "n": 30,
+          "median_ms": 24.72,
+          "p95_ms": 50.54,
+          "min_ms": 23.91,
+          "max_ms": 53.82
+        }
+      },
+      "hatterfolyamat": {
+        "ido": {
+          "n": 20,
+          "median_ms": 332.32,
+          "p95_ms": 357.05,
+          "min_ms": 304.21,
+          "max_ms": 359.31
+        }
+      },
+      "hatterfolyamat_zarassal": {
+        "lezart_alkalmak": 200,
+        "uj_riasztasok": 100,
+        "ido": {
+          "n": 20,
+          "median_ms": 1512.8,
+          "p95_ms": 1595.61,
+          "min_ms": 1443.89,
+          "max_ms": 1617.64
+        }
+      }
+    },
+    {
+      "kohorsz": "vegyes",
+      "betegek_orvosonkent": 1000,
+      "betegek_osszesen": 2220,
+      "betoltes_mp": 156.7,
+      "beteglista": {
+        "betegek": 1000,
+        "statuszok": {
+          "severe": 100,
+          "attention": 233,
+          "no_data": 134,
+          "handled": 200,
+          "ok": 333
+        },
+        "okok": {
+          "open_alert": 333,
+          "missed_occurrence": 134,
+          "closed_awaiting_data": 200,
+          "fresh_data": 333
+        },
+        "utasitas_elso_hivas": 238,
+        "utasitas_masodik_hivas": 238,
+        "ismetlodo_utasitasok": {
+          "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+          "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 2,
+          "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2,
+          "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 3,
+          "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 3,
+          "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 3,
+          "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 202,
+          "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2,
+          "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 2,
+          "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 4
+        },
+        "ido": {
+          "n": 30,
+          "median_ms": 971.79,
+          "p95_ms": 1037.24,
+          "min_ms": 944.5,
+          "max_ms": 1054.24
+        }
+      },
+      "riasztaslista": {
+        "riasztasok": 367,
+        "utasitas": 14,
+        "valasz_sha256": "481b0030f0e83f02",
+        "valasz_sha256_id_szerint": "1283263913aeed6a",
+        "ido": {
+          "n": 30,
+          "median_ms": 133.91,
+          "p95_ms": 164.28,
+          "min_ms": 120.36,
+          "max_ms": 192.33
+        }
+      },
+      "hatterfolyamat": {
+        "ido": {
+          "n": 20,
+          "median_ms": 604.71,
+          "p95_ms": 692.12,
+          "min_ms": 564.37,
+          "max_ms": 705.21
+        }
+      },
+      "hatterfolyamat_zarassal": {
+        "lezart_alkalmak": 2000,
+        "uj_riasztasok": 1000,
+        "ido": {
+          "n": 20,
+          "median_ms": 12231.87,
+          "p95_ms": 12584.46,
+          "min_ms": 11934.9,
+          "max_ms": 12668.03
+        }
+      }
+    }
+  ],
+  "meresek": [
+    {
+      "meresek_beteg": 100,
+      "betoltes_mp": 1.4,
+      "meresek": 100,
+      "riasztasok": 2,
+      "adatlap_fejlec": {
+        "utasitas": 26,
+        "valasz_bajt": 1916,
+        "leglassabb_utasitas": [
+          {
+            "ms": 0.99,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 25.64,
+          "p95_ms": 28.26,
+          "min_ms": 23.81,
+          "max_ms": 35.27
+        }
+      },
+      "meresi_elozmeny_500": {
+        "utasitas": 8,
+        "valasz_bajt": 31243,
+        "leglassabb_utasitas": [
+          {
+            "ms": 1.13,
+            "sql": "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_at FROM measurements WHERE measurements.corrected_from IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 14.0,
+          "p95_ms": 14.41,
+          "min_ms": 13.36,
+          "max_ms": 14.78
+        }
+      },
+      "riasztasok_lezartakkal": {
+        "utasitas": 16,
+        "valasz_bajt": 3661,
+        "leglassabb_utasitas": [
+          {
+            "ms": 1.16,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 18.2,
+          "p95_ms": 19.02,
+          "min_ms": 17.79,
+          "max_ms": 20.05
+        }
+      },
+      "rogzites_rendben": {
+        "ido": {
+          "n": 30,
+          "median_ms": 23.61,
+          "p95_ms": 28.35,
+          "min_ms": 22.43,
+          "max_ms": 54.6
+        }
+      },
+      "rogzites_hatarserto": {
+        "ido": {
+          "n": 30,
+          "median_ms": 34.38,
+          "p95_ms": 38.03,
+          "min_ms": 31.03,
+          "max_ms": 62.74
+        }
+      },
+      "rogzites_uj_riasztas": {
+        "ido": {
+          "n": 30,
+          "median_ms": 34.86,
+          "p95_ms": 43.74,
+          "min_ms": 33.78,
+          "max_ms": 68.25
+        }
+      },
+      "kiertekeles_rendben": {
+        "ido": {
+          "n": 50,
+          "median_ms": 13.1,
+          "p95_ms": 13.8,
+          "min_ms": 11.34,
+          "max_ms": 13.83
+        }
+      },
+      "kiertekeles_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 22.63,
+          "p95_ms": 23.84,
+          "min_ms": 20.37,
+          "max_ms": 53.02
+        }
+      },
+      "rogzites_szolgaltatas_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 27.06,
+          "p95_ms": 28.97,
+          "min_ms": 26.48,
+          "max_ms": 71.29
+        }
+      }
+    },
+    {
+      "meresek_beteg": 1000,
+      "betoltes_mp": 1.5,
+      "meresek": 1000,
+      "riasztasok": 2,
+      "adatlap_fejlec": {
+        "utasitas": 26,
+        "valasz_bajt": 1917,
+        "leglassabb_utasitas": [
+          {
+            "ms": 0.97,
+            "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 26.6,
+          "p95_ms": 30.39,
+          "min_ms": 26.13,
+          "max_ms": 36.7
+        }
+      },
+      "meresi_elozmeny_500": {
+        "utasitas": 8,
+        "valasz_bajt": 156043,
+        "leglassabb_utasitas": [
+          {
+            "ms": 3.02,
+            "sql": "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.value FROM measurement_values WHERE measurement_values.measurement_id IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_4)s::UUID, %(pri"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 30.76,
+          "p95_ms": 78.83,
+          "min_ms": 28.51,
+          "max_ms": 79.24
+        }
+      },
+      "riasztasok_lezartakkal": {
+        "utasitas": 16,
+        "valasz_bajt": 3661,
+        "leglassabb_utasitas": [
+          {
+            "ms": 1.06,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 18.55,
+          "p95_ms": 19.2,
+          "min_ms": 17.76,
+          "max_ms": 19.21
+        }
+      },
+      "rogzites_rendben": {
+        "ido": {
+          "n": 30,
+          "median_ms": 24.43,
+          "p95_ms": 25.37,
+          "min_ms": 23.98,
+          "max_ms": 25.42
+        }
+      },
+      "rogzites_hatarserto": {
+        "ido": {
+          "n": 30,
+          "median_ms": 35.82,
+          "p95_ms": 66.12,
+          "min_ms": 33.87,
+          "max_ms": 66.6
+        }
+      },
+      "rogzites_uj_riasztas": {
+        "ido": {
+          "n": 30,
+          "median_ms": 39.74,
+          "p95_ms": 66.86,
+          "min_ms": 36.1,
+          "max_ms": 74.28
+        }
+      },
+      "kiertekeles_rendben": {
+        "ido": {
+          "n": 50,
+          "median_ms": 11.74,
+          "p95_ms": 12.18,
+          "min_ms": 11.06,
+          "max_ms": 12.59
+        }
+      },
+      "kiertekeles_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 22.27,
+          "p95_ms": 50.01,
+          "min_ms": 21.45,
+          "max_ms": 51.27
+        }
+      },
+      "rogzites_szolgaltatas_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 28.71,
+          "p95_ms": 55.76,
+          "min_ms": 27.45,
+          "max_ms": 57.72
+        }
+      }
+    },
+    {
+      "meresek_beteg": 10000,
+      "betoltes_mp": 2.1,
+      "meresek": 10000,
+      "riasztasok": 2,
+      "adatlap_fejlec": {
+        "utasitas": 26,
+        "valasz_bajt": 1918,
+        "leglassabb_utasitas": [
+          {
+            "ms": 3.52,
+            "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 30.48,
+          "p95_ms": 33.54,
+          "min_ms": 29.09,
+          "max_ms": 40.7
+        }
+      },
+      "meresi_elozmeny_500": {
+        "utasitas": 8,
+        "valasz_bajt": 156043,
+        "leglassabb_utasitas": [
+          {
+            "ms": 3.73,
+            "sql": "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.value FROM measurement_values WHERE measurement_values.measurement_id IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_4)s::UUID, %(pri"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 31.29,
+          "p95_ms": 62.86,
+          "min_ms": 29.21,
+          "max_ms": 87.75
+        }
+      },
+      "riasztasok_lezartakkal": {
+        "utasitas": 16,
+        "valasz_bajt": 3661,
+        "leglassabb_utasitas": [
+          {
+            "ms": 1.04,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 18.93,
+          "p95_ms": 20.3,
+          "min_ms": 17.73,
+          "max_ms": 46.42
+        }
+      },
+      "rogzites_rendben": {
+        "ido": {
+          "n": 30,
+          "median_ms": 25.09,
+          "p95_ms": 27.36,
+          "min_ms": 23.33,
+          "max_ms": 27.4
+        }
+      },
+      "rogzites_hatarserto": {
+        "ido": {
+          "n": 30,
+          "median_ms": 35.81,
+          "p95_ms": 63.52,
+          "min_ms": 34.42,
+          "max_ms": 69.11
+        }
+      },
+      "rogzites_uj_riasztas": {
+        "ido": {
+          "n": 30,
+          "median_ms": 37.34,
+          "p95_ms": 64.95,
+          "min_ms": 35.74,
+          "max_ms": 76.21
+        }
+      },
+      "kiertekeles_rendben": {
+        "ido": {
+          "n": 50,
+          "median_ms": 11.95,
+          "p95_ms": 12.56,
+          "min_ms": 11.28,
+          "max_ms": 12.6
+        }
+      },
+      "kiertekeles_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 22.88,
+          "p95_ms": 50.91,
+          "min_ms": 21.8,
+          "max_ms": 58.47
+        }
+      },
+      "rogzites_szolgaltatas_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 30.18,
+          "p95_ms": 61.19,
+          "min_ms": 27.9,
+          "max_ms": 69.27
+        }
+      }
+    },
+    {
+      "meresek_beteg": 100000,
+      "betoltes_mp": 8.6,
+      "meresek": 100000,
+      "riasztasok": 2,
+      "adatlap_fejlec": {
+        "utasitas": 26,
+        "valasz_bajt": 1919,
+        "leglassabb_utasitas": [
+          {
+            "ms": 29.51,
+            "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 57.07,
+          "p95_ms": 63.09,
+          "min_ms": 54.45,
+          "max_ms": 72.56
+        }
+      },
+      "meresi_elozmeny_500": {
+        "utasitas": 8,
+        "valasz_bajt": 156043,
+        "leglassabb_utasitas": [
+          {
+            "ms": 5.72,
+            "sql": "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_at, measurements.corrected_from FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID ORDER BY measurements.measured_at DESC, measurements.recorded_at DESC, measu"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 36.25,
+          "p95_ms": 71.25,
+          "min_ms": 33.27,
+          "max_ms": 77.39
+        }
+      },
+      "riasztasok_lezartakkal": {
+        "utasitas": 16,
+        "valasz_bajt": 3661,
+        "leglassabb_utasitas": [
+          {
+            "ms": 1.08,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 18.8,
+          "p95_ms": 20.1,
+          "min_ms": 17.88,
+          "max_ms": 47.77
+        }
+      },
+      "rogzites_rendben": {
+        "ido": {
+          "n": 30,
+          "median_ms": 25.17,
+          "p95_ms": 26.61,
+          "min_ms": 23.83,
+          "max_ms": 26.62
+        }
+      },
+      "rogzites_hatarserto": {
+        "ido": {
+          "n": 30,
+          "median_ms": 41.6,
+          "p95_ms": 73.1,
+          "min_ms": 40.0,
+          "max_ms": 81.95
+        }
+      },
+      "rogzites_uj_riasztas": {
+        "ido": {
+          "n": 30,
+          "median_ms": 44.67,
+          "p95_ms": 71.0,
+          "min_ms": 41.12,
+          "max_ms": 81.46
+        }
+      },
+      "kiertekeles_rendben": {
+        "ido": {
+          "n": 50,
+          "median_ms": 12.23,
+          "p95_ms": 12.84,
+          "min_ms": 11.57,
+          "max_ms": 12.93
+        }
+      },
+      "kiertekeles_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 27.48,
+          "p95_ms": 57.18,
+          "min_ms": 25.64,
+          "max_ms": 60.47
+        }
+      },
+      "rogzites_szolgaltatas_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 33.44,
+          "p95_ms": 62.47,
+          "min_ms": 31.71,
+          "max_ms": 65.35
+        }
+      }
+    }
+  ],
+  "hatterfolyamat_vegso": {
+    "ido": {
+      "n": 20,
+      "median_ms": 641.77,
+      "p95_ms": 703.69,
+      "min_ms": 597.49,
+      "max_ms": 775.06
+    }
+  }
+}

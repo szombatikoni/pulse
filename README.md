@@ -66,7 +66,10 @@ nagyjából fél percen belül érkezik meg. Közvetlenül a seed után a postaf
 
 ### Demófiókok
 
-Mind mesterséges; a közös jelszó: **`pulse-demo-2026`**.
+Mind mesterséges; a közös jelszó: **`pulse-demo-2026`**. A nyilvános
+demókörnyezetben ez csak az orvos- és betegfiókokra érvényes: ott az admin fiók
+jelszavát a szerveren kell megadni (`DEMO_ADMIN_PASSWORD`), és nem nyilvános
+(lásd Telepítés / demókörnyezet).
 
 | Szerepkör | E-mail | Megjegyzés |
 |---|---|---|
@@ -139,6 +142,142 @@ docker compose -p pulse-e2e exec api python -m seed
 cd e2e && npx playwright test && cd ..
 docker compose -p pulse-e2e down -v   # a tesztpéldány és az adatbázisa törlése
 ```
+
+## Telepítés / demókörnyezet
+
+A nyilvános demó egy Ubuntu-szerveren fut, Docker Compose-zal:
+https://pulse.146-190-229-102.sslip.io (az sslip.io a nevet a szerver IP-címére
+oldja fel).
+
+- **Felépítés:** ugyanaz a hat szolgáltatás, mint helyben, és előttük a
+  [Caddy](https://caddyserver.com/), amely Let's Encrypt-tanúsítványt kér, és
+  egyedüliként nyit portot (80, 443). A kérés útja: böngésző → Caddy → a
+  frontend nginx-e → az `/api/` útvonal az API-hoz. Az adatbázis, a
+  CQL-szolgáltatás és a Mailpit kívülről nem érhető el.
+- **Fájlok:** [`deploy/docker-compose.prod.yml`](deploy/docker-compose.prod.yml)
+  (a szerveren `/opt/pulse/docker-compose.yml`), [`deploy/Caddyfile`](deploy/Caddyfile),
+  [`deploy/valtozat.sh`](deploy/valtozat.sh) (a futó változat nyilvántartása),
+  a titkok mintája: [`deploy/.env.example`](deploy/.env.example).
+- **Image-ek:** a szerveren nincs build. A GitHub Actions építi őket, és a
+  GHCR-be tölti (`ghcr.io/szombatikoni/pulse-api`, `-frontend`, `-cql`), a
+  commit teljes, 40 karakteres SHA-jával címkézve; a `latest` a legutóbb
+  sikeresen kitelepített változat.
+- **Futó változat:** sikeres kitelepítés után a szerveren a `deployed-tag` a
+  futó, a `previous-tag` az előző változat SHA-ja, és a `valtozat.sh` által írt
+  `docker-compose.override.yml` miatt a kézi `docker compose` parancsok is a
+  futó változat image-eit használják. A szerveren e kettő image-ei maradnak meg.
+- **GHCR-hozzáférés:** a workflow által létrehozott csomagok privátak is
+  lehetnek. A workflow ezt kezeli; kézi letöltéshez (`docker compose pull`) a
+  szerveren előbb `docker login ghcr.io` kell egy `read:packages` jogú
+  tokennel, utána `docker logout ghcr.io`. Ehelyett a három csomag a GitHubon
+  nyilvánossá is tehető (Package settings → Change visibility).
+
+### Első beállítás
+
+1. A szerveren a `deploy` felhasználóval hozd létre az `/opt/pulse/.env` fájlt a
+   `deploy/.env.example` alapján (`chmod 600`). Kötelező: `PULSE_HOST`,
+   `POSTGRES_PASSWORD`, `JWT_SECRET_KEY`, `DEMO_ADMIN_PASSWORD`; a mintában a
+   három titok üres, és ha bármelyik hiányzik vagy üres, a compose nem indul el. Az adatbázis-jelszó
+   csak betűt és számot tartalmazzon (`openssl rand -hex 32`).
+2. A GitHubon (Settings → Secrets and variables → Actions) három repó-titok kell:
+   - `DEPLOY_SSH_KEY`: a `deploy` felhasználó erre a célra készült privát kulcsa;
+   - `DEPLOY_HOST`: a szerver IP-címe;
+   - `DEPLOY_KNOWN_HOSTS`: a szerver host-kulcsa, például
+     `ssh-keyscan -t ed25519 146.190.229.102` kimenete, miután az ujjlenyomatát a
+     szerver konzolján (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) összevetetted.
+
+### Kitelepítés
+
+A [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) akkor fut, amikor
+a CI egy `main` ágra történt push után sikeresen lefutott; piros CI után nincs
+kitelepítés. Kézzel is indítható az Actions fülön a `main` ágról; ilyenkor a
+`main` aktuális commitja kerül ki, a CI megvárása nélkül. A GitHub a workflow-t
+a `main` ágon lévő példányából futtatja, ezért az első automatikus kitelepítés
+a fájl `main`-be kerülése után indul.
+
+Lépései: az image-ek építése és feltöltése; a szerveren a compose-fájl, a
+Caddyfile és a `valtozat.sh` feltöltése; az image-ek letöltése;
+`docker compose up -d --wait` (az API induláskor lefuttatja a migrációkat,
+`alembic upgrade head`); végül a nyilvános `/api/health` ellenőrzése. Ha ez
+sikerül, a workflow rögzíti a futó változatot (a compose-fájlt és a
+Caddyfile-t is, mint bevált példányt), és törli a régi image-eket. Ha a
+feltöltés, a letöltés, az indítás vagy a nyilvános ellenőrzés elbukik (vagy a
+futás közben megszakad), a workflow visszaindítja a legutóbb rögzített
+változatot a bevált fájlokkal (a naplóban „VISSZAÁLLÁS"), a job pedig piros
+marad. Az építés hibája a szerverhez nem nyúl; a rögzítés hibája után nincs
+automatikus visszaállás; a takarítás hibája a kitelepítést nem teszi pirossá.
+Az első kitelepítésnél nincs mire visszaállni.
+
+Ha az új változat migrációja lefutott, és csak utána bukott el valami (például
+az állapot-ellenőrzés), az adatbázis előrébb jár, mint a régi image: a régi
+API ilyenkor nem indul el, a visszaállás is elbukik. Ekkor kézzel kell
+dönteni: javítás és új kitelepítés, vagy az adatbázis visszaléptetése (lásd
+lent), vagy tiszta újrakezdés.
+
+### Demóadat
+
+Az első kitelepítés után, a szerveren:
+
+```bash
+cd /opt/pulse
+docker compose exec api python -m seed
+```
+
+Az admin fiók (`admin@pulse.example`) jelszava itt a `DEMO_ADMIN_PASSWORD`
+értéke, nem a közzétett közös jelszó; a seed ki sem írja. Az orvos- és
+betegfiókok a közös demójelszóval lépnek be. A változó csak az admin fiók
+létrehozásakor számít: a seed meglévő fiók jelszavát nem írja át, ezért
+utólagos cseréjéhez az adatbázist újra kell kezdeni (lásd alább).
+
+A demó ugyanúgy a seed napján mutatja a leírt státuszokat, mint helyben. Tiszta
+újrakezdés csak az adatbázis törlésével (a tanúsítvány kötete megmarad, így a
+Caddy nem kér újat). A futó változat image-ei a szerveren vannak, ezért ehhez
+nem kell GHCR-belépés:
+
+```bash
+cd /opt/pulse
+docker compose down
+docker volume rm pulse-demo_pgdata
+docker compose up -d --wait
+docker compose exec api python -m seed
+```
+
+### Mailpit SSH-alagúton
+
+A Mailpit felülete nincs kitéve a hálózatra. A saját gépről:
+
+```bash
+# A Mailpit konténer belső címe a szerveren
+ssh deploy@146.190.229.102 "docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' pulse-demo-mailpit-1"
+# Alagút erre a címre (a kiírt IP-vel), majd a böngészőben: http://localhost:8025
+ssh -N -L 8025:<a-kiírt-IP>:8025 deploy@146.190.229.102
+```
+
+### Visszaállás korábbi változatra
+
+Az előző változat image-ei a szerveren vannak, ezért erre belépés nélkül lehet
+visszaállni. A címke mindig a teljes, 40 karakteres commit SHA (a rövid
+alakot a szkript nem fogadja el). A szerveren:
+
+```bash
+cd /opt/pulse
+cimke=$(cat previous-tag)     # vagy egy korábbi commit teljes SHA-ja
+PULSE_TAG=$cimke docker compose up -d --wait
+sh valtozat.sh rogzit $cimke  # ettől kezdve a kézi parancsok is ezt használják
+```
+
+Régebbi változatnál az image-eket előbb le kell tölteni
+(`PULSE_TAG=$cimke docker compose pull`); privát csomagoknál ehhez előbb
+`docker login ghcr.io` kell (lásd fent). A következő automatikus kitelepítés
+ettől függetlenül a saját commitját telepíti. A szerveren a compose-fájl és a
+Caddyfile a legutóbbi kitelepítésé; a legutóbb rögzített változattal bevált
+példányuk `docker-compose.yml.bevalt` és `Caddyfile.bevalt` néven megvan.
+
+A migrációk csak előre futnak: ha a korábbi változat óta új migráció került
+be, a régi API nem indul el. Ilyenkor a visszaállás előtt, még a futó újabb
+image-dzsel kell az adatbázist visszaléptetni
+(`docker compose exec api alembic downgrade <revízió>`), vagy tisztán
+újrakezdeni.
 
 ## Integrációs próba (CQL + FHIR)
 

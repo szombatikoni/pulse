@@ -61,6 +61,13 @@ class Settings(BaseSettings):
     # leveleket; az alkalom-ellenőrzés a saját ütemében marad.
     delivery_interval_seconds: PositiveFloat = 30.0
 
+    # A seed (python -m seed) admin fiókjának jelszava (DEMO_ADMIN_PASSWORD).
+    # Üresen (alapból) az admin is a közös demójelszót kapja, mint az orvos- és
+    # betegfiókok; a nyilvános demóban a szerver .env fájlja adja meg, így az
+    # admin jelszava nem nyilvános. Csak az admin fiók létrehozásakor számít,
+    # meglévő fiók jelszavát a seed nem írja át.
+    demo_admin_password: str = ""
+
     @property
     def tz(self) -> ZoneInfo:
         return ZoneInfo(self.timezone)

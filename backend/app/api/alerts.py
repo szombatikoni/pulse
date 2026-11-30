@@ -129,9 +129,12 @@ def my_alerts(
         )
     }
     names = alerts.user_names(db, alerts.alert_user_ids(rows))
+    # A magyarázatok minden riasztásra egyszerre: a lekérdezések száma nem nő a
+    # riasztások számával (mint a beteglistán, 2026-11-27).
+    explained = alerts.explain_alerts(db, rows)
     result = []
     for alert in rows:
-        explanations = alerts.explain_alert(db, alert)
+        explanations = explained[alert.id]
         out = alert_out(alert, explanations, names)
         # A legutóbbi kiváltó adat (mint a latest_trigger, de a már kész magyarázatból;
         # a „kiváltó adat javítva" esemény nem kiértékelés, kimarad).

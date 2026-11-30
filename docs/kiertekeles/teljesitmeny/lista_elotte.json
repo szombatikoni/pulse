@@ -1,0 +1,278 @@
+{
+  "kod": "c234004",
+  "kulso_app_mappa": true,
+  "kornyezet": {
+    "commit": "e375f00",
+    "munkapeldany_modositott": true
+  },
+  "ismetles": 10,
+  "lista": {
+    "p10": {
+      "betegek": 10,
+      "statuszok": {
+        "severe": 1,
+        "attention": 3,
+        "ok": 6
+      },
+      "okok": {
+        "open_alert": 4,
+        "fresh_data": 6
+      },
+      "utasitas_elso_hivas": 216,
+      "utasitas_masodik_hivas": 216,
+      "ismetlodo_utasitasok": {
+        "SELECT DISTINCT ON (alerts.rule_id) alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status,": 10,
+        "SELECT DISTINCT ON (assignment_occurrences.assignment_id) assignment_occurrences.id, assignment_occurrences.assignment_i": 10,
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 4,
+        "SELECT alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status, alerts.severity, alerts.trig": 10,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 40,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 20,
+        "SELECT max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID A": 10,
+        "SELECT max(submissions.submitted_at) AS max_1 FROM submissions WHERE submissions.patient_id = %(patient_id_1)s::UUID": 10,
+        "SELECT measurement_components.id, measurement_components.type_id, measurement_components.code, measurement_components.na": 5,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 15,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 5,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 5,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 15,
+        "SELECT patient_profiles.id FROM patient_profiles JOIN users ON users.id = patient_profiles.user_id WHERE patient_profile": 10,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 20,
+        "SELECT questionnaire_templates.id, questionnaire_templates.code, questionnaire_templates.name, questionnaire_templates.c": 10,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 4,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 11
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 186.37,
+        "p95_ms": 209.6,
+        "min_ms": 181.53,
+        "max_ms": 209.6
+      }
+    },
+    "p100": {
+      "betegek": 100,
+      "statuszok": {
+        "severe": 10,
+        "attention": 30,
+        "ok": 60
+      },
+      "okok": {
+        "open_alert": 40,
+        "fresh_data": 60
+      },
+      "utasitas_elso_hivas": 2103,
+      "utasitas_masodik_hivas": 2103,
+      "ismetlodo_utasitasok": {
+        "SELECT DISTINCT ON (alerts.rule_id) alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status,": 100,
+        "SELECT DISTINCT ON (assignment_occurrences.assignment_id) assignment_occurrences.id, assignment_occurrences.assignment_i": 100,
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 40,
+        "SELECT alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status, alerts.severity, alerts.trig": 100,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 400,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 200,
+        "SELECT max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID A": 100,
+        "SELECT max(submissions.submitted_at) AS max_1 FROM submissions WHERE submissions.patient_id = %(patient_id_1)s::UUID": 100,
+        "SELECT measurement_components.id, measurement_components.type_id, measurement_components.code, measurement_components.na": 44,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 144,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 44,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 44,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 144,
+        "SELECT patient_profiles.id FROM patient_profiles JOIN users ON users.id = patient_profiles.user_id WHERE patient_profile": 100,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 200,
+        "SELECT questionnaire_templates.id, questionnaire_templates.code, questionnaire_templates.name, questionnaire_templates.c": 100,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 40,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 101
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 1739.94,
+        "p95_ms": 1792.59,
+        "min_ms": 1690.28,
+        "max_ms": 1792.59
+      }
+    },
+    "p1000": {
+      "betegek": 1000,
+      "statuszok": {
+        "severe": 100,
+        "attention": 300,
+        "ok": 600
+      },
+      "okok": {
+        "open_alert": 400,
+        "fresh_data": 600
+      },
+      "utasitas_elso_hivas": 20973,
+      "utasitas_masodik_hivas": 20973,
+      "ismetlodo_utasitasok": {
+        "SELECT DISTINCT ON (alerts.rule_id) alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status,": 1000,
+        "SELECT DISTINCT ON (assignment_occurrences.assignment_id) assignment_occurrences.id, assignment_occurrences.assignment_i": 1000,
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 400,
+        "SELECT alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status, alerts.severity, alerts.trig": 1000,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 4000,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2000,
+        "SELECT max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID A": 1000,
+        "SELECT max(submissions.submitted_at) AS max_1 FROM submissions WHERE submissions.patient_id = %(patient_id_1)s::UUID": 1000,
+        "SELECT measurement_components.id, measurement_components.type_id, measurement_components.code, measurement_components.na": 434,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 1434,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 434,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 434,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 1434,
+        "SELECT patient_profiles.id FROM patient_profiles JOIN users ON users.id = patient_profiles.user_id WHERE patient_profile": 1000,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2000,
+        "SELECT questionnaire_templates.id, questionnaire_templates.code, questionnaire_templates.name, questionnaire_templates.c": 1000,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 400,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 1001
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 17763.81,
+        "p95_ms": 18351.0,
+        "min_ms": 17534.92,
+        "max_ms": 18351.0
+      }
+    },
+    "v10": {
+      "betegek": 10,
+      "statuszok": {
+        "severe": 1,
+        "attention": 2,
+        "no_data": 2,
+        "handled": 2,
+        "ok": 3
+      },
+      "okok": {
+        "open_alert": 3,
+        "missed_occurrence": 2,
+        "closed_awaiting_data": 2,
+        "fresh_data": 3
+      },
+      "utasitas_elso_hivas": 237,
+      "utasitas_masodik_hivas": 237,
+      "ismetlodo_utasitasok": {
+        "SELECT DISTINCT ON (alerts.rule_id) alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status,": 10,
+        "SELECT DISTINCT ON (assignment_occurrences.assignment_id) assignment_occurrences.id, assignment_occurrences.assignment_i": 10,
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 3,
+        "SELECT alert_events.id, alert_events.alert_id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 2,
+        "SELECT alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status, alerts.severity, alerts.trig": 10,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 42,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 20,
+        "SELECT doctor_profiles.user_id, doctor_profiles.id, doctor_profiles.name FROM doctor_profiles WHERE doctor_profiles.user": 2,
+        "SELECT max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID A": 10,
+        "SELECT max(submissions.submitted_at) AS max_1 FROM submissions WHERE submissions.patient_id = %(patient_id_1)s::UUID": 10,
+        "SELECT measurement_components.id, measurement_components.type_id, measurement_components.code, measurement_components.na": 6,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 18,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 6,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 6,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 18,
+        "SELECT patient_profiles.id FROM patient_profiles JOIN users ON users.id = patient_profiles.user_id WHERE patient_profile": 10,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 20,
+        "SELECT patient_profiles.user_id, patient_profiles.id, patient_profiles.name, patient_profiles.birth_date FROM patient_pr": 2,
+        "SELECT questionnaire_templates.id, questionnaire_templates.code, questionnaire_templates.name, questionnaire_templates.c": 10,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 7,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 13
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 198.81,
+        "p95_ms": 200.42,
+        "min_ms": 196.66,
+        "max_ms": 200.42
+      }
+    },
+    "v100": {
+      "betegek": 100,
+      "statuszok": {
+        "severe": 10,
+        "attention": 23,
+        "no_data": 14,
+        "handled": 20,
+        "ok": 33
+      },
+      "okok": {
+        "open_alert": 33,
+        "missed_occurrence": 14,
+        "closed_awaiting_data": 20,
+        "fresh_data": 33
+      },
+      "utasitas_elso_hivas": 2322,
+      "utasitas_masodik_hivas": 2322,
+      "ismetlodo_utasitasok": {
+        "SELECT DISTINCT ON (alerts.rule_id) alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status,": 100,
+        "SELECT DISTINCT ON (assignment_occurrences.assignment_id) assignment_occurrences.id, assignment_occurrences.assignment_i": 100,
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 33,
+        "SELECT alert_events.id, alert_events.alert_id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 20,
+        "SELECT alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status, alerts.severity, alerts.trig": 100,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 414,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 200,
+        "SELECT doctor_profiles.user_id, doctor_profiles.id, doctor_profiles.name FROM doctor_profiles WHERE doctor_profiles.user": 20,
+        "SELECT max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID A": 100,
+        "SELECT max(submissions.submitted_at) AS max_1 FROM submissions WHERE submissions.patient_id = %(patient_id_1)s::UUID": 100,
+        "SELECT measurement_components.id, measurement_components.type_id, measurement_components.code, measurement_components.na": 57,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 171,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 57,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 57,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 177,
+        "SELECT patient_profiles.id FROM patient_profiles JOIN users ON users.id = patient_profiles.user_id WHERE patient_profile": 100,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 200,
+        "SELECT patient_profiles.user_id, patient_profiles.id, patient_profiles.name, patient_profiles.birth_date FROM patient_pr": 20,
+        "SELECT questionnaire_templates.id, questionnaire_templates.code, questionnaire_templates.name, questionnaire_templates.c": 100,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 73,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 121
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 2008.67,
+        "p95_ms": 2134.08,
+        "min_ms": 1905.96,
+        "max_ms": 2134.08
+      }
+    },
+    "v1000": {
+      "betegek": 1000,
+      "statuszok": {
+        "severe": 100,
+        "attention": 233,
+        "no_data": 134,
+        "handled": 200,
+        "ok": 333
+      },
+      "okok": {
+        "open_alert": 333,
+        "missed_occurrence": 134,
+        "closed_awaiting_data": 200,
+        "fresh_data": 333
+      },
+      "utasitas_elso_hivas": 23172,
+      "utasitas_masodik_hivas": 23172,
+      "ismetlodo_utasitasok": {
+        "SELECT DISTINCT ON (alerts.rule_id) alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status,": 1000,
+        "SELECT DISTINCT ON (assignment_occurrences.assignment_id) assignment_occurrences.id, assignment_occurrences.assignment_i": 1000,
+        "SELECT alert_events.alert_id, alert_events.id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 333,
+        "SELECT alert_events.id, alert_events.alert_id, alert_events.actor_id, alert_events.event_type, alert_events.rule_version": 200,
+        "SELECT alerts.id, alerts.patient_id, alerts.rule_id, alerts.rule_version_id, alerts.status, alerts.severity, alerts.trig": 1000,
+        "SELECT assignment_occurrences.id, assignment_occurrences.assignment_id, assignment_occurrences.period_start, assignment_": 4134,
+        "SELECT assignments.id, assignments.patient_id, assignments.assigned_by, assignments.target_kind, assignments.questionnai": 2000,
+        "SELECT doctor_profiles.user_id, doctor_profiles.id, doctor_profiles.name FROM doctor_profiles WHERE doctor_profiles.user": 200,
+        "SELECT max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID A": 1000,
+        "SELECT max(submissions.submitted_at) AS max_1 FROM submissions WHERE submissions.patient_id = %(patient_id_1)s::UUID": 1000,
+        "SELECT measurement_components.id, measurement_components.type_id, measurement_components.code, measurement_components.na": 567,
+        "SELECT measurement_types.id, measurement_types.code, measurement_types.name, measurement_types.loinc_code FROM measureme": 1701,
+        "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.val": 567,
+        "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measure": 567,
+        "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_a": 1767,
+        "SELECT patient_profiles.id FROM patient_profiles JOIN users ON users.id = patient_profiles.user_id WHERE patient_profile": 1000,
+        "SELECT patient_profiles.id, user_disabled_periods.disabled_at, user_disabled_periods.enabled_at FROM patient_profiles JO": 2000,
+        "SELECT patient_profiles.user_id, patient_profiles.id, patient_profiles.name, patient_profiles.birth_date FROM patient_pr": 200,
+        "SELECT questionnaire_templates.id, questionnaire_templates.code, questionnaire_templates.name, questionnaire_templates.c": 1000,
+        "SELECT rule_versions.id, rule_versions.rule_id, rule_versions.version_no, rule_versions.rule_type, rule_versions.params,": 733,
+        "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FR": 1201
+      },
+      "ido": {
+        "n": 10,
+        "median_ms": 19891.33,
+        "p95_ms": 20732.34,
+        "min_ms": 19281.51,
+        "max_ms": 20732.34
+      }
+    }
+  }
+}

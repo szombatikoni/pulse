@@ -1,0 +1,21 @@
+# A Caddy beállítása a demókörnyezetben. A címet (PULSE_HOST, pl.
+# pulse.146-190-229-102.sslip.io) a szerver /opt/pulse/.env fájlja adja.
+# A Caddy erre a névre automatikusan tanúsítványt kér (Let's Encrypt), a
+# HTTP-kéréseket HTTPS-re irányítja.
+#
+# Minden kérés a frontend konténer nginx-ére megy; az nginx az /api/ útvonalat
+# továbbadja az api konténernek (frontend/nginx.conf). A Mailpit felülete
+# szándékosan nincs itt.
+
+# Nem kötelező: értesítési cím a tanúsítvány-kiadónak (pl. lejárat előtti
+# figyelmeztetéshez). Ha kell, az /opt/pulse/.env-be ACME_EMAIL=... sor, és az
+# alábbi három sor elejéről a # törlendő. Üres ACME_EMAIL mellett ne legyen
+# bekapcsolva, mert a Caddy üres címmel nem indul.
+# {
+# 	email {$ACME_EMAIL}
+# }
+
+{$PULSE_HOST} {
+	encode zstd gzip
+	reverse_proxy frontend:80
+}
