@@ -1,6 +1,6 @@
 import { Button } from '@mantine/core'
 import { Check, ClipboardText, Drop, Gauge, Heart, type Icon, Scales } from '@phosphor-icons/react'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { type Task, usePatientTasks } from '../../api/tasks'
@@ -115,21 +115,40 @@ function TaskCard({
   const Glyph =
     task.state === 'done' ? Check : measurement ? (KIND_ICON[task.code] ?? Gauge) : ClipboardText
 
-  const action =
-    task.state === 'done' || open || catchUpOnly ? null : measurement ? (
-      <Button size="lg" onClick={() => onRecord(task.code)}>
-        {t('tasks.record')}
-      </Button>
-    ) : (
-      <Button size="lg" onClick={() => onFill(task.code)}>
-        {t('tasks.fill')}
-      </Button>
-    )
+  // A teendő fő lépése: mérésnél a rögzítés a kártyán belül, kérdőívnél a kitöltés oldala.
+  const start =
+    task.state === 'done' || open || catchUpOnly
+      ? null
+      : measurement
+        ? () => onRecord(task.code)
+        : () => onFill(task.code)
+  const action = start && (
+    <Button size="lg" onClick={start}>
+      {t(measurement ? 'tasks.record' : 'tasks.fill')}
+    </Button>
+  )
+  // A próbán nem volt egyértelmű, hova kell kattintani: az esedékes teendő egész
+  // kártyája ugyanazt teszi, mint a fő gombja. A billentyűzetes út maga a gomb marad;
+  // a kártyán lévő többi gomb (pl. Pótlás) a sajátját.
+  const onCardClick = start
+    ? (event: MouseEvent<HTMLElement>) => {
+        // A gombok és az elmaradt alkalom sávja (annak a Pótlás a lépése) kimarad.
+        const target = event.target as HTMLElement
+        if (target.closest('button, a, input, select, textarea, .pulse-task-missed')) return
+        // Ha a kattintás egy szövegkijelölés vége (pl. a határidő másolása), ne induljon.
+        if (window.getSelection()?.toString()) return
+        start()
+      }
+    : undefined
 
   // Vízszintes sor: ikon, szöveg, jobb szélen a gomb; az elmaradt alkalom külön alsó
   // sávban; a rögzítés a kártyán belül nyílik ki (felületterv, 2026-10-30, 2. változat).
   return (
-    <article className={open ? 'pulse-task is-open' : 'pulse-task'} data-state={task.state}>
+    <article
+      className={open ? 'pulse-task is-open' : start ? 'pulse-task is-actionable' : 'pulse-task'}
+      data-state={task.state}
+      onClick={onCardClick}
+    >
       <span className={`pulse-tico ${ICON_CLASS[task.state]}`} aria-hidden="true">
         <Glyph size={24} weight={task.state === 'done' ? 'bold' : 'regular'} />
       </span>

@@ -1,7 +1,15 @@
 import { Button, NumberInput, Stack, Text, TextInput, VisuallyHidden } from '@mantine/core'
 import { Clock, Drop, Gauge, Heart, type Icon, Scales } from '@phosphor-icons/react'
 import { useQueryClient } from '@tanstack/react-query'
-import { type FormEvent, useEffect, useState } from 'react'
+import {
+  type ClipboardEvent,
+  type FormEvent,
+  Fragment,
+  type KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ApiError } from '../../api/client'
@@ -39,6 +47,9 @@ const TYPE_ICON: Record<string, Icon> = {
   body_weight: Scales,
   blood_glucose: Drop,
 }
+/** „152/94”, „152 / 94” vagy „152/94 Hgmm”: a vérnyomás egyben beírva vagy beillesztve. */
+const BP_PAIR = /^\s*(\d{2,3})\s*\/\s*(\d{2,3})\s*(?:hgmm|mm\s*hg)?\s*$/i
+
 const byTypeOrder = (a: { code: string }, b: { code: string }) => {
   const rank = (code: string) => (TYPE_ORDER.includes(code) ? TYPE_ORDER.indexOf(code) : 99)
   return rank(a.code) - rank(b.code)
@@ -95,6 +106,8 @@ export function MeasurementForm({
   const [catchUp, setCatchUp] = useState(!!preset?.catchUp)
   const [fieldError, setFieldError] = useState<{ component: string; text: string } | null>(null)
   const [now, setNow] = useState(() => new Date())
+  // A vérnyomás második mezője: a „/” leütésekor ide ugrik a fókusz.
+  const secondInput = useRef<HTMLInputElement>(null)
 
   // A „Most · 16:28" felirat percenként frissül.
   useEffect(() => {
@@ -103,6 +116,28 @@ export function MeasurementForm({
   }, [])
 
   const type = types.data?.find((x) => x.code === typeCode)
+  const isBp = typeCode === 'blood_pressure' && type?.components.length === 2
+
+  // A próbán a vérnyomást egy mezőbe próbálták beírni („152/94”). Az első mezőben a „/”
+  // a második mezőre lép; a beillesztett „152/94” bármelyik mezőbe a két mezőre bomlik.
+  const onFirstKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== '/' || event.currentTarget.value === '') return
+    event.preventDefault()
+    secondInput.current?.focus()
+  }
+  const onBpPaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    const text = event.clipboardData.getData('text')
+    if (!text.includes('/')) return // egy szám: a mező a szokott módon kezeli
+    // A Mantine saját beillesztés-kezelője ne fusson le: a „/”-t kiszűrné, és a
+    // számjegyeket egy mezőbe fűzné össze (152/94 → 15294).
+    event.preventDefault()
+    event.stopPropagation()
+    const match = BP_PAIR.exec(text)
+    if (!match) return // pl. „152/94/1” vagy „152,5/94”: a mezők nem változnak
+    setValues((v) => ({ ...v, systolic: Number(match[1]), diastolic: Number(match[2]) }))
+    setFieldError(null)
+    secondInput.current?.focus()
+  }
   const earliest = new Date(now.getTime() - BACKDATE_DAYS * 86_400_000)
 
   const showError = (error: unknown) => {
@@ -262,47 +297,71 @@ export function MeasurementForm({
           })}
         </div>
       )}
-      <div className={type && type.components.length > 1 ? 'pulse-two' : 'pulse-one'}>
+      <div
+        className={
+          isBp
+            ? 'pulse-two pulse-bp'
+            : type && type.components.length > 1
+              ? 'pulse-two'
+              : 'pulse-one'
+        }
+      >
         {type?.components.map((c, i) => {
           const unit = unitLabel(t, c.unit)
+          // Vérnyomásnál laikusnak is érthető címke: „Szisztolés (felső érték)”.
+          const label = isBp
+            ? t(`measurements.fieldLabels.${c.code}`, {
+                defaultValue: componentLabel(t, type.code, c.code),
+              })
+            : componentLabel(t, type.code, c.code)
           return (
-            <NumberInput
-              key={c.code}
-              // A teendők kártyájáról (pl. „Pótlás”) érkezve rögtön ide kerül a fókusz.
-              autoFocus={i === 0 && (!!preset || !!correction)}
-              // Az egység a mező jobb szélén látszik; a felolvasó a címkében is hallja.
-              label={
-                <>
-                  {componentLabel(t, type.code, c.code)}
-                  <VisuallyHidden> ({unit})</VisuallyHidden>
-                </>
-              }
-              rightSection={
-                <Text size="sm" c="dimmed" pr="xs">
-                  {unit}
-                </Text>
-              }
-              rightSectionWidth={68}
-              rightSectionPointerEvents="none"
-              classNames={{ input: 'pulse-input-big', label: 'pulse-field-label' }}
-              hideControls
-              inputMode={c.unit === 'mm[Hg]' || c.unit === '/min' ? 'numeric' : 'decimal'}
-              value={values[c.code] ?? ''}
-              onChange={(value) => {
-                setValues((v) => ({ ...v, [c.code]: value }))
-                if (fieldError?.component === c.code) setFieldError(null)
-              }}
-              min={c.min_value}
-              max={c.max_value}
-              // Ne írja át csendben a tartományon kívüli értéket (pl. 400 → 300):
-              // a szerver utasítsa el, és a beteg lássa, miért.
-              clampBehavior="none"
-              allowNegative={false}
-              decimalScale={c.unit === 'mm[Hg]' || c.unit === '/min' ? 0 : 1}
-              decimalSeparator={i18n.language === 'en' ? '.' : ','}
-              error={fieldError?.component === c.code ? fieldError.text : undefined}
-              required
-            />
+            <Fragment key={c.code}>
+              {/* A két mező között „/”, hogy úgy olvasson, mint a 152/94. */}
+              {isBp && i === 1 && (
+                <span className="pulse-bp-sep" aria-hidden="true">
+                  /
+                </span>
+              )}
+              <NumberInput
+                ref={isBp && i === 1 ? secondInput : undefined}
+                onKeyDown={isBp && i === 0 ? onFirstKeyDown : undefined}
+                onPasteCapture={isBp ? onBpPaste : undefined}
+                // A teendők kártyájáról (pl. „Pótlás”) érkezve rögtön ide kerül a fókusz.
+                autoFocus={i === 0 && (!!preset || !!correction)}
+                // Az egység a mező jobb szélén látszik; a felolvasó a címkében is hallja.
+                label={
+                  <>
+                    {label}
+                    <VisuallyHidden> ({unit})</VisuallyHidden>
+                  </>
+                }
+                rightSection={
+                  <Text size="sm" c="dimmed" pr="xs">
+                    {unit}
+                  </Text>
+                }
+                rightSectionWidth={68}
+                rightSectionPointerEvents="none"
+                classNames={{ input: 'pulse-input-big', label: 'pulse-field-label' }}
+                hideControls
+                inputMode={c.unit === 'mm[Hg]' || c.unit === '/min' ? 'numeric' : 'decimal'}
+                value={values[c.code] ?? ''}
+                onChange={(value) => {
+                  setValues((v) => ({ ...v, [c.code]: value }))
+                  if (fieldError?.component === c.code) setFieldError(null)
+                }}
+                min={c.min_value}
+                max={c.max_value}
+                // Ne írja át csendben a tartományon kívüli értéket (pl. 400 → 300):
+                // a szerver utasítsa el, és a beteg lássa, miért.
+                clampBehavior="none"
+                allowNegative={false}
+                decimalScale={c.unit === 'mm[Hg]' || c.unit === '/min' ? 0 : 1}
+                decimalSeparator={i18n.language === 'en' ? '.' : ','}
+                error={fieldError?.component === c.code ? fieldError.text : undefined}
+                required
+              />
+            </Fragment>
           )
         })}
       </div>

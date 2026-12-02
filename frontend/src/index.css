@@ -195,13 +195,25 @@ body {
 }
 .pulse-me {
   margin-top: auto;
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: 10px;
   padding: 10px;
   border-radius: 12px;
   background: var(--pulse-card);
   border: 1px solid var(--pulse-line);
+}
+.pulse-me-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+/* Kijelentkezés: jel és szó, a teljes szélességben (UAT-javítás). */
+.pulse-me-logout.mantine-Button-root {
+  width: 100%;
+}
+.pulse-topbar-logout.mantine-Button-root {
+  margin-left: auto;
 }
 .pulse-avatar {
   display: grid;
@@ -232,19 +244,6 @@ body {
   color: var(--pulse-ink-3);
   font-size: 12px;
   font-weight: 500;
-}
-.pulse-ibtn {
-  margin-left: auto;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--pulse-ink-3);
-}
-.pulse-ibtn:hover {
-  background: var(--pulse-raised);
-  color: var(--pulse-ink-1);
 }
 .pulse-main {
   /* az oldalsáv és a felső sáv eltolását az AppShell adja; mi csak a térközt */
@@ -374,4 +373,41 @@ body {
   margin-right: 8px;
   background: var(--pulse-warn);
   vertical-align: middle;
+}
+
+/* Tooltip (felületterv .tip): sötét réteg hajszálkerettel. A Mantine Tooltip a
+   components/Tip.tsx-ből kapja ezt az osztályt. A --pulse-tip és a --pulse-ink-4 a
+   patientDetail.css :root-jában van; az oldalak nincsenek külön töltve (nincs lazy
+   import), így a build egyetlen CSS-fájljában mindenhol elérhetők. */
+.pulse-tip {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--pulse-tip);
+  border: 1px solid var(--pulse-line-2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: var(--pulse-ink-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.pulse-tip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+/* A kis „i” jel: halk, kör alakú, rámutatva világosabb. */
+.pulse-info {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--pulse-ink-3);
+  vertical-align: middle;
+}
+.pulse-info:hover,
+.pulse-info:focus-visible {
+  background: var(--pulse-raised);
+  color: var(--pulse-ink-1);
 }

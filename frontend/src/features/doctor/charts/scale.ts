@@ -76,6 +76,32 @@ export function timeFrame(w: number, days: number, m: Margin, now: Date) {
 }
 export type Frame = ReturnType<typeof timeFrame>
 
+/** Ennyi napot mutat a grafikon, ha minden pontja egy napra esik. */
+const FOCUS_DAYS = 7
+
+/** A rajzolt időszak. Alapból a választott időszak, jobb szélén a mai nappal. Ha a
+ * pontok mind egy napra esnek (pl. egyetlen mérés), a teljes időszakban a pont a jobb
+ * szélre csúszna (a próbán ez furcsán hatott): ilyenkor egy 7 napos sávot rajzolunk,
+ * középen a mérés napjával; a `now` ekkor a sáv utolsó napja (akár a jövőben is).
+ * A szűrés továbbra is a valódi mai naphoz igazodik, ezt a hívó végzi; a mai nap utáni
+ * napok felirat nélkül maradnak (lásd XAxis). */
+export function chartWindow(
+  times: Date[],
+  days: number,
+  now: Date,
+): { days: number; now: Date; anchor: number } {
+  const daySet = new Set(times.map(startOfDay))
+  if (daySet.size !== 1 || days <= FOCUS_DAYS) return { days, now, anchor: 0 }
+  const half = (FOCUS_DAYS - 1) / 2
+  const [day] = daySet
+  // Délben, hogy az óraátállítás napja se csússzon át a szomszéd napra.
+  const end = new Date(day)
+  end.setDate(end.getDate() + half)
+  end.setHours(12, 0, 0, 0)
+  // A dátumfeliratok a mérés napjától számolódnak (anchor: hányadik nap a jobb széltől).
+  return { days: FOCUS_DAYS, now: end, anchor: half }
+}
+
 export const BAND_STATUS: Record<string, PatientStatus> = {
   normal: 'ok',
   warning: 'attention',

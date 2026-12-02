@@ -44,6 +44,7 @@ export const hu = {
       greetEvening: 'Jó estét, {{name}}!',
       progress_one: 'Mára {{count}} teendőd van, ebből {{done}} kész.',
       progress_other: 'Mára {{count}} teendőd van, ebből {{done}} kész.',
+      allDone: 'Mára nincs több teendőd.',
       historyTitle: 'Előzményeim',
       historyIntro: 'A grafikonok a saját méréseidet mutatják, értékelés nélkül.',
       historyLink: 'Előzményeim és grafikonok',
@@ -95,6 +96,11 @@ export const hu = {
     newTitle: 'Új mérés',
     freeTitle: 'Előírás nélküli mérés',
     freeHint: 'Ha a teendőiden kívül is mértél valamit.',
+    // A rögzítő űrlap mezőcímkéi laikusnak (a többi helyen marad a rövid név).
+    fieldLabels: {
+      systolic: 'Szisztolés (felső érték)',
+      diastolic: 'Diasztolés (alsó érték)',
+    },
     logTitle: 'Mérési napló',
     type: 'Méréstípus',
     measuredAt: 'A mérés ideje',
@@ -136,6 +142,8 @@ export const hu = {
       chart: 'Grafikon',
       table: 'Táblázat',
       rangeLabel: '{{title}}, utolsó {{count}} nap',
+      rangeLabelDay:
+        '{{title}}, {{date}} körüli {{count}} nap (ebben az időszakban csak ezen a napon van adat)',
       countInRange_one: '{{count}} mérés ebben az időszakban',
       countInRange_other: '{{count}} mérés ebben az időszakban',
       noneYet: 'Még nem érkezett mérés. Az első mérés után itt jelenik meg a görbe.',
@@ -293,6 +301,7 @@ export const hu = {
       dueToday: '{{name}}: esedékes {{when}}',
       onTrack: 'a teendők rendben',
       more: '+{{count}}',
+      moreLabel: 'további lejárt vagy elmaradt teendők: {{list}}',
     },
     task: {
       doneMeasurement: '{{when}} rögzítve',
@@ -540,6 +549,10 @@ export const hu = {
       ageBelow: '({{limit}} év alatt)',
       ageAtOrAbove: '({{limit}} év vagy afölött)',
       agree: 'A CQL-motor és a saját számítás egyezik',
+      // A „CQL-motor” magyarázata a kis „i” jel tooltipjében (UAT-javítás).
+      cqlInfoLabel: 'Mi a CQL-motor?',
+      cqlInfo:
+        'Külön futó szolgáltatás, amely az otthoni vérnyomásátlagot a NICE NG136 irányelv szerint számolja ki, a szabványos CQL nyelven megírt szabályból. A PULSE ugyanezt saját maga is kiszámolja és összeveti vele; az eredmény a rendszer saját szabályai mellett csak tájékoztat, a státuszt és a riasztásokat nem változtatja.',
       mismatch: 'Eltér a két számítás',
       mismatchText:
         'A CQL-motor és a saját számítás eredménye eltér: {{fields}}. Az eredményt ezért nem minősítjük.',

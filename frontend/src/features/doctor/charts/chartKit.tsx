@@ -14,13 +14,30 @@ import { DAY, type Frame, fmtDay, type Margin, startOfDay } from './scale'
 // folytonos rács, a határ szaggatott vonal a státusz színében. Recharts helyett
 // saját rajz, mert a terv pontosan ezt írja elő, és így nincs új függőség.
 
-/** Dátumfeliratok: legalább ~58 px közöttük, hogy keskeny grafikonon se fedjék egymást. */
-export function XAxis({ f, h, now }: { f: Frame; h: number; now: Date }) {
+/** Dátumfeliratok: legalább ~58 px közöttük, hogy keskeny grafikonon se fedjék egymást.
+ * Az `anchor` napnak (a jobb széltől számolva) mindig van felirata (alapból a jobb
+ * szélső, azaz a `now` napja); a `today` utáni napok felirat nélkül maradnak (az
+ * egyetlen mérést középre tevő sávban, lásd chartWindow). */
+export function XAxis({
+  f,
+  h,
+  now,
+  anchor = 0,
+  today,
+}: {
+  f: Frame
+  h: number
+  now: Date
+  anchor?: number
+  today?: Date
+}) {
   const min = Math.ceil(58 / f.dw)
   const step = [1, 2, 7, 14, 21, 28, 35, 42].find((s) => s >= min) ?? 45
+  const last = today ? startOfDay(today) : Infinity
   const labels: ReactNode[] = []
-  for (let k = 0; k < f.n; k += step) {
+  for (let k = anchor % step; k < f.n; k += step) {
     const d = new Date(startOfDay(now) - k * DAY + DAY / 2)
+    if (startOfDay(d) > last) continue
     labels.push(
       <text
         key={k}

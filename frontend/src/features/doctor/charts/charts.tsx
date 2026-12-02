@@ -5,6 +5,7 @@ import { StatusIcon } from '../../../components/StatusLabel'
 import { ChartShell, ThresholdLines, XAxis, YGrid } from './chartKit'
 import {
   BAND_STATUS,
+  chartWindow,
   daysAgo,
   fmtDayLong,
   fmtNum,
@@ -61,8 +62,13 @@ export function BpChart({
       label={label}
       margin={m}
       draw={(w) => {
-        const f = timeFrame(w, days, m, now)
         const pts = points.filter((p) => daysAgo(p.t, now) < days)
+        const win = chartWindow(
+          pts.map((p) => p.t),
+          days,
+          now,
+        )
+        const f = timeFrame(w, win.days, m, win.now)
         const vals = pts.flatMap((p) => [p.sys, p.dia])
         const tv = thresholds.map((th) => th.value)
         const nk = nice(Math.min(...vals, ...tv) - 8, Math.max(...vals, ...tv) + 8, 5)
@@ -78,7 +84,7 @@ export function BpChart({
           grid: (
             <>
               <YGrid ticks={nk.ticks} y={y} f={f} />
-              <XAxis f={f} h={height} now={now} />
+              <XAxis f={f} h={height} now={win.now} anchor={win.anchor} today={now} />
               <ThresholdLines thresholds={lines} y={y} f={f} />
             </>
           ),
@@ -183,8 +189,13 @@ export function LineChart({
       label={label}
       margin={m}
       draw={(w) => {
-        const f = timeFrame(w, days, m, now)
         const pts = points.filter((p) => daysAgo(p.t, now) < days)
+        const win = chartWindow(
+          pts.map((p) => p.t),
+          days,
+          now,
+        )
+        const f = timeFrame(w, win.days, m, win.now)
         const vs = [...pts.map((p) => p.v), ...thresholds.map((th) => th.value)]
         const span = Math.max(...vs) - Math.min(...vs)
         const pad = Math.max(span * 0.3, dec ? 1 : 4)
@@ -216,7 +227,7 @@ export function LineChart({
                 f={f}
                 fmt={(v) => fmtNum(v, Number.isInteger(v) ? 0 : 1)}
               />
-              <XAxis f={f} h={height} now={now} />
+              <XAxis f={f} h={height} now={win.now} anchor={win.anchor} today={now} />
               <ThresholdLines thresholds={lines} y={y} f={f} />
             </>
           ),
@@ -312,8 +323,13 @@ export function ScoreChart({
       label={label}
       margin={m}
       draw={(w) => {
-        const f = timeFrame(w, days, m, now)
         const pts = points.filter((p) => daysAgo(p.t, now) < days)
+        const win = chartWindow(
+          pts.map((p) => p.t),
+          days,
+          now,
+        )
+        const f = timeFrame(w, win.days, m, win.now)
         const max = Math.max(...pts.map((p) => p.max), 1)
         const nk = nice(0, max, 3)
         const y = lin(0, Math.max(max, nk.hi), height - m.b, m.t)
@@ -322,7 +338,7 @@ export function ScoreChart({
           grid: (
             <>
               <YGrid ticks={nk.ticks.filter((v) => v <= max)} y={y} f={f} />
-              <XAxis f={f} h={height} now={now} />
+              <XAxis f={f} h={height} now={win.now} anchor={win.anchor} today={now} />
             </>
           ),
           marks: (hot) => (

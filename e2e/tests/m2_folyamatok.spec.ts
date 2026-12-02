@@ -50,6 +50,20 @@ test('az orvosi lista minden M2-státuszt mutat, prioritás szerint, idegen bete
   expect(rows[2]).toContain('Kiss Ilona')
   expect(rows[2]).toMatch(/Elmulasztott alkalom: „Közérzet” kérdőív, határidő .+ 20:00/)
   expect(rows.some((r) => r.includes('Tóth Mária'))).toBe(false)
+
+  // Kiss Ilonánál a vérnyomás és a kérdőív is gond (UAT-javítás): a Teendők oszlopban
+  // az első látszik, mellette „+N”; rámutatva a tooltip mindet felsorolja, a felolvasó
+  // rejtett szövegként kapja.
+  const kissTasks = page.locator('.pulse-prow', { hasText: 'Kiss Ilona' }).locator('.c-tasks')
+  const more = kissTasks.locator('.pl-more')
+  await expect(more).toHaveText(/^\+\d+$/)
+  const extra = Number((await more.innerText()).slice(1))
+  await expect(kissTasks).toContainText('további lejárt vagy elmaradt teendők:')
+  await kissTasks.hover()
+  const tip = page.locator('.pulse-tip')
+  await expect(tip).toBeVisible()
+  await expect(tip.locator('li')).toHaveCount(extra + 1)
+  await expect(tip).toContainText('Közérzet: az előző elmaradt')
 })
 
 test('az adatlapon a riasztás magyarázattal és eseménytörténettel látszik', async ({ page }) => {
@@ -58,6 +72,11 @@ test('az adatlapon a riasztás magyarázattal és eseménytörténettel látszik
   // Az adatlap részei (riasztások, kitöltések, mérések) külön kéréssel töltődnek
   // be, ezért az ellenőrzés addig vár, amíg a szöveg megjelenik (expect … toContainText).
   const main = page.locator('main')
+  // A státusz alatt okonként egy sor (UAT-javítás): miért jelez a rendszer.
+  const reasons = main.getByRole('list', { name: 'Ok', exact: true })
+  await expect(reasons.getByRole('listitem')).toHaveCount(2)
+  await expect(reasons).toContainText('Szisztolés 152 Hgmm (> 140), Diasztolés 95 Hgmm (> 90)')
+  await expect(reasons).toContainText('„Közérzet” kérdőív: 6/13 pont (figyelmeztető sáv)')
   // A seedben (M3, A4) a tartós eltérést az időablakos szabály jelzi: legalább 3
   // határsértő mérés 7 napon belül. A magyarázat az ablak összes kiváltó mérését
   // felsorolja (a negyedik ismételt aktiválódásként kapcsolódott hozzá).
@@ -111,20 +130,53 @@ test('mérés-folyamat, beteg: vérnyomás és pulzus rögzítése', async ({ pa
     .filter({ hasText: /^Vérnyomás$/ })
     .click()
 
+  // Laikusnak is érthető címkék, köztük „/” (UAT-javítás). A „152/94” egyben
+  // beillesztve a két mezőre bomlik; beírva a „/” a második mezőre lép.
+  const systolic = page.getByLabel('Szisztolés (felső érték)')
+  const diastolic = page.getByLabel('Diasztolés (alsó érték)')
+  await expect(page.locator('.pulse-bp-sep')).toHaveText('/')
+  const paste = (field: typeof systolic, text: string) =>
+    field.evaluate((input, value) => {
+      const data = new DataTransfer()
+      data.setData('text/plain', value)
+      input.dispatchEvent(
+        new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
+      )
+    }, text)
+  await paste(systolic, '152/94')
+  await expect(systolic).toHaveValue('152')
+  await expect(diastolic).toHaveValue('94')
+  // A második mezőbe, mértékegységgel beillesztve is a két mezőre bomlik.
+  await paste(diastolic, ' 148/91 Hgmm ')
+  await expect(systolic).toHaveValue('148')
+  await expect(diastolic).toHaveValue('91')
+  // Nem értelmezhető pár („/” van benne, de nem két egész): a mezők nem változnak,
+  // és a számjegyek sem fűződnek össze egy mezőbe.
+  await paste(systolic, '152/94/1')
+  await paste(diastolic, '152,5/94')
+  await expect(systolic).toHaveValue('148')
+  await expect(diastolic).toHaveValue('91')
+  await systolic.fill('')
+  await diastolic.fill('')
+  await systolic.pressSequentially('151/93')
+  await expect(diastolic).toBeFocused()
+  await expect(systolic).toHaveValue('151')
+  await expect(diastolic).toHaveValue('93')
+
   // Elgépelt érték (400 Hgmm): a felület nem írja át csendben 300-ra, hanem a
   // szerver elutasítja, és a beteg látja, miért; a mező tartalma megmarad.
-  await page.getByLabel('Szisztolés (Hgmm)').fill('400')
-  await page.getByLabel('Diasztolés (Hgmm)').fill('98')
+  await page.getByLabel('Szisztolés (felső érték)').fill('400')
+  await page.getByLabel('Diasztolés (alsó érték)').fill('98')
   await page.getByRole('button', { name: 'Mentés' }).click()
   await expect(
     page.getByText('A(z) Szisztolés értéke kívül esik a rögzíthető tartományon.'),
   ).toBeVisible()
-  await expect(page.getByLabel('Szisztolés (Hgmm)')).toHaveValue('400')
+  await expect(page.getByLabel('Szisztolés (felső érték)')).toHaveValue('400')
 
   // Többértékű mérés: a vérnyomás két értéke egy mérésben. Mentés után az űrlap
   // bezárul, a nyugta a teendők alatt marad.
-  await page.getByLabel('Szisztolés (Hgmm)').fill('165')
-  await page.getByLabel('Diasztolés (Hgmm)').fill('98')
+  await page.getByLabel('Szisztolés (felső érték)').fill('165')
+  await page.getByLabel('Diasztolés (alsó érték)').fill('98')
   await page.getByRole('button', { name: 'Mentés' }).click()
   await expect(page.getByText('A mérés elmentve.')).toBeVisible()
   await expect(page.getByText(/165\/98 Hgmm/)).toBeVisible()
@@ -165,6 +217,13 @@ test('kérdőív-folyamat, beteg: kitöltés és beküldés, a pontszám nem lá
   const wellbeingTask = page.locator('.pulse-task').filter({ hasText: 'Közérzet' })
   await expect(wellbeingTask).toContainText('Esedékes.')
 
+  // Az esedékes teendő egész kártyája kattintható (UAT-javítás): a szövegére kattintva
+  // is a kérdőív oldalára visz. Vissza, és utána a gombbal is.
+  await wellbeingTask.locator('.ts').click()
+  await expect(page).toHaveURL(/\/patient\/questionnaires\/[^/]+$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/patient$/)
+
   // A „Kitöltés” a kérdőív saját oldalára visz.
   await wellbeingTask.getByRole('button', { name: 'Kitöltés' }).click()
   await expect(page).toHaveURL(/\/patient\/questionnaires\/[^/]+$/)
@@ -189,6 +248,16 @@ test('kérdőív-folyamat, beteg: kitöltés és beküldés, a pontszám nem lá
   await expect(page.getByText('Köszönjük, a kitöltés beérkezett.')).toBeVisible()
   await expect(wellbeingTask).toContainText('Kész.')
 
+  // A fejléc összegzése (UAT-javítás): ha minden mai teendő kész, nem számol („1
+  // teendőd van, ebből 1 kész”), hanem kimondja. Hogy minden kész-e, a napszaktól
+  // függ (a seed mai mérései reggeliek), ezért a kártyák állapotához mérjük.
+  const total = await page.locator('.pulse-task').count()
+  const done = await page.locator('.pulse-task[data-state="done"]').count()
+  const summary = page.locator('.pulse-progress .pulse-meta')
+  await expect(summary).toHaveText(
+    done === total ? 'Mára nincs több teendőd.' : `Mára ${total} teendőd van, ebből ${done} kész.`,
+  )
+
   const text = await mainText(page)
   expect(text).not.toMatch(/\d+\s*(\/\s*\d+\s*)?pont/)
   expect(text).not.toContain('sáv')
@@ -198,6 +267,10 @@ test('kérdőív-folyamat, beteg: kitöltés és beküldés, a pontszám nem lá
   await page.goto(fillUrl)
   await expect(page.getByText(/Erre a hétre már kitöltötted/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mégis kitöltöm újra' })).toBeVisible()
+
+  // Kijelentkezés jellel és szóval (UAT-javítás): egyetlen látható gomb, a belépésre visz.
+  await page.getByRole('button', { name: 'Kijelentkezés' }).click()
+  await expect(page).toHaveURL(/\/login$/)
 })
 
 test('az orvos látja: Tóth Mária Súlyos, az ok a kritikus kérdőív', async ({ page }) => {
@@ -682,11 +755,11 @@ test('mérésjavítás, beteg: javítás az Előzményeim-ből, a felülírt sor
   // a mérés ideje nem módosítható (nincs időmező).
   const form = page.getByRole('region', { name: 'Javítás' })
   await expect(form).toContainText(/Javítás: a\(z\) .+-i vérnyomásmérés értékeit módosítod/)
-  await expect(form.getByLabel('Szisztolés (Hgmm)')).toHaveValue('186')
-  await expect(form.getByLabel('Diasztolés (Hgmm)')).toHaveValue('104')
+  await expect(form.getByLabel('Szisztolés (felső érték)')).toHaveValue('186')
+  await expect(form.getByLabel('Diasztolés (alsó érték)')).toHaveValue('104')
   await expect(form.getByLabel('A mérés ideje')).toHaveCount(0)
-  await form.getByLabel('Szisztolés (Hgmm)').fill('168')
-  await form.getByLabel('Diasztolés (Hgmm)').fill('99')
+  await form.getByLabel('Szisztolés (felső érték)').fill('168')
+  await form.getByLabel('Diasztolés (alsó érték)').fill('99')
   await form.getByRole('button', { name: 'Javítás mentése' }).click()
 
   // Megerősítés; az űrlap bezárul.
