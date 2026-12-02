@@ -1,4 +1,4 @@
-import { AppShell, Box, Burger, UnstyledButton } from '@mantine/core'
+import { AppShell, Box, Burger, Button } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import {
   Bell,
@@ -68,6 +68,32 @@ function useAlertsNav(enabled: boolean): Pick<NavItem, 'count'> {
   return { count: (alerts.data ?? []).filter((a) => !a.assigned_to).length }
 }
 
+/** Kijelentkezés jellel és szóval (a próbán az ikon magában nehezen volt megtalálható).
+ * Másodlagos, szürke gomb: az oldalsáv alján és telefonon a felső sáv jobb szélén. */
+function LogoutButton({
+  onClick,
+  className,
+  visibleFrom,
+}: {
+  onClick: () => void
+  className?: string
+  visibleFrom?: 'md'
+}) {
+  const { t } = useTranslation()
+  return (
+    <Button
+      variant="default"
+      size="xs"
+      className={className}
+      visibleFrom={visibleFrom}
+      leftSection={<SignOut size={16} aria-hidden="true" />}
+      onClick={onClick}
+    >
+      {t('layout.logout')}
+    </Button>
+  )
+}
+
 const initials = (name: string) =>
   name
     .replace(/^Dr\.\s*/, '')
@@ -131,6 +157,7 @@ export function AppLayout({ user, children }: { user: CurrentUser; children: Rea
       <AppShell.Header hiddenFrom="md" className="pulse-topbar">
         <Burger opened={opened} onClick={toggle} size="sm" aria-label={t('layout.openMenu')} />
         <Brand />
+        <LogoutButton onClick={logout} className="pulse-topbar-logout" />
       </AppShell.Header>
       <AppShell.Navbar className="pulse-side">
         <NavLink to={HOME_BY_ROLE[user.role]} className="pulse-brand-link" onClick={close}>
@@ -151,19 +178,15 @@ export function AppLayout({ user, children }: { user: CurrentUser; children: Rea
           ))}
         </nav>
         <div className="pulse-me">
-          <span className="pulse-avatar">{initials(name)}</span>
-          <span className="pulse-me-text">
-            <span className="pulse-me-name">{name}</span>
-            <span className="pulse-me-role">{t(`roles.${user.role}`)}</span>
-          </span>
-          <UnstyledButton
-            className="pulse-ibtn"
-            onClick={logout}
-            aria-label={t('layout.logout')}
-            title={t('layout.logout')}
-          >
-            <SignOut size={17} />
-          </UnstyledButton>
+          <div className="pulse-me-who">
+            <span className="pulse-avatar">{initials(name)}</span>
+            <span className="pulse-me-text">
+              <span className="pulse-me-name">{name}</span>
+              <span className="pulse-me-role">{t(`roles.${user.role}`)}</span>
+            </span>
+          </div>
+          {/* Telefonon a felső sávban van, ezért itt csak a széles nézetben. */}
+          <LogoutButton onClick={logout} className="pulse-me-logout" visibleFrom="md" />
         </div>
       </AppShell.Navbar>
       <AppShell.Main className="pulse-main">

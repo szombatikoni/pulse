@@ -377,3 +377,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* „+N” a Teendők oszlopban: kis, halk címke, rámutatva tooltip sorolja fel az összes
+   lejárt vagy elmaradt teendőt (UAT-javítás). A sor magassága nem változik. */
+.pl-row .pl-more {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pulse-raised);
+  color: var(--pulse-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: help;
+  white-space: nowrap;
+}

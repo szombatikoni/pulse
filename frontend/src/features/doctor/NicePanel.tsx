@@ -14,6 +14,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ApiError } from '../../api/client'
+import { InfoTip } from '../../components/Tip'
 import { type NiceEvaluation, type NiceResult, useNiceEvaluation } from '../../api/nice'
 import { formatDate, formatNumber, todayInput, unitLabel, formatRelative } from '../../format'
 import i18n from '../../i18n'
@@ -266,6 +267,12 @@ function Details({ evaluation }: { evaluation: NiceEvaluation }) {
   )
 }
 
+/** Mi a CQL-motor: kis „i” jel ott, ahol a felület a CQL-motort említi (UAT-javítás). */
+function CqlInfo() {
+  const { t } = useTranslation()
+  return <InfoTip label={t('doctor.nice.cqlInfoLabel')} text={t('doctor.nice.cqlInfo')} />
+}
+
 /** Az eredmény: alapból a CQL-motoré, a saját számítás a Részletekben. */
 function Result({ evaluation }: { evaluation: NiceEvaluation }) {
   const { t } = useTranslation()
@@ -308,6 +315,7 @@ function Result({ evaluation }: { evaluation: NiceEvaluation }) {
           {/* Eltérésnél a kiemelt szám csak az egyik számítás (a CQL-motor) értéke. */}
           <div className="pd-nice-val-sub">
             {t(mismatch ? 'doctor.nice.meanCql' : 'doctor.nice.mean')}
+            {mismatch && <CqlInfo />}
           </div>
         </div>
       )}
@@ -395,6 +403,7 @@ function Result({ evaluation }: { evaluation: NiceEvaluation }) {
         <p className="pd-nice-agree">
           <Check size={15} aria-hidden="true" />
           {t('doctor.nice.agree')}
+          <CqlInfo />
         </p>
       )}
       <Details evaluation={evaluation} />

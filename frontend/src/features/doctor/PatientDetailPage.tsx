@@ -24,7 +24,7 @@ import { MeasurementCharts } from './charts/MeasurementCharts'
 import { NicePanel } from './NicePanel'
 import { NOTE_FIELD_ID, NotesCard } from './NotesCard'
 import './patientDetail.css'
-import { reasonText } from './reasons'
+import { reasonText, uniqueReasons } from './reasons'
 import type { RuleTextContext } from './ruleText'
 import { RulesTab } from './RulesTab'
 import { SubmissionHistory } from './SubmissionHistory'
@@ -196,10 +196,15 @@ export function PatientDetailPage() {
     )
   const closed = all.filter((a) => a.status === 'closed')
   const assigned = open.filter((a) => a.status === 'assigned').length
+  // A státusz okai a lista „Ok” oszlopának mondataival (ugyanaz a forrás): a próbán nem
+  // volt azonnal látható, mi a gond a beteggel. Nyitott riasztásnál a darabszám után
+  // minden ok külön sorban; különben az első ok maga a mondat, a többi alatta.
+  const reasons = uniqueReasons(p.reasons)
   const sentence = open.length
     ? t('doctor.openAlerts', { count: open.length }) +
       (assigned ? t('doctor.detail.assignedPart', { count: assigned }) : '')
-    : reasonText(t, p.reasons[0])
+    : reasonText(t, reasons[0])
+  const reasonLines = open.length ? reasons : reasons.slice(1)
 
   return (
     <div className="pd-page">
@@ -233,6 +238,16 @@ export function PatientDetailPage() {
           <StatusLabel status={p.status} />
           <span className="why">{sentence}</span>
         </div>
+        {reasonLines.length > 0 && (
+          <ul className="pd-reasons" aria-label={t('doctor.columns.reason')}>
+            {reasonLines.map((r, i) => (
+              <li key={i}>
+                <StatusIcon status={r.status} size={16} />
+                <span>{reasonText(t, r)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {!p.is_active && (
           // Letiltott beteg (M3, A1): a korábbi adatai látszanak, az elmaradt adatai
           // nem számítanak elmulasztottnak.

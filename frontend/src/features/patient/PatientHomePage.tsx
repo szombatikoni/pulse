@@ -58,7 +58,10 @@ function Greeting({ patientId, name }: { patientId: string; name: string | null 
             ))}
           </div>
           <span className="pulse-meta">
-            {t('home.patient.progress', { count: list.length, done })}
+            {/* Ha minden kész, ne számoljon („1 teendőd van, ebből 1 kész”), hanem mondja ki. */}
+            {done === list.length
+              ? t('home.patient.allDone')
+              : t('home.patient.progress', { count: list.length, done })}
           </span>
         </div>
       )}

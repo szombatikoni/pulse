@@ -19,7 +19,16 @@ import {
   ScoreChart,
   type ScorePoint,
 } from './charts'
-import { BAND_STATUS, daysAgo, fmtNum, overKind, type Threshold, thresholdGroups } from './scale'
+import {
+  BAND_STATUS,
+  chartWindow,
+  daysAgo,
+  fmtDay,
+  fmtNum,
+  overKind,
+  type Threshold,
+  thresholdGroups,
+} from './scale'
 
 const PERIODS = [14, 30, 90]
 
@@ -217,7 +226,15 @@ export function MeasurementCharts({
   const bpCurrent = current(bpAll)
   const lastBP = bpCurrent[bpCurrent.length - 1]
   const mmHg = t('units.mmHg')
-  const rangeLabel = (title: string) => t('measurements.charts.rangeLabel', { title, count: days })
+  // A grafikon akadálymentes neve azt az időszakot mondja, amelyet ténylegesen rajzol:
+  // ha minden pont egy napra esik, a grafikon a köré eső 7 napot mutatja (chartWindow).
+  const rangeLabel = (title: string, points: { t: Date }[]) => {
+    const times = inRange(points).map((p) => p.t)
+    const win = chartWindow(times, days, now)
+    return win.days === days
+      ? t('measurements.charts.rangeLabel', { title, count: days })
+      : t('measurements.charts.rangeLabelDay', { title, count: win.days, date: fmtDay(times[0]) })
+  }
   const bpBody = !bp.length ? (
     <Empty>{t('measurements.charts.noBp')}</Empty>
   ) : table ? (
@@ -229,7 +246,7 @@ export function MeasurementCharts({
       doctor={doctor}
       days={days}
       height={270}
-      label={rangeLabel(t('measurementTypes.blood_pressure'))}
+      label={rangeLabel(t('measurementTypes.blood_pressure'), bpCurrent)}
       now={now}
     />
   )
@@ -270,7 +287,7 @@ export function MeasurementCharts({
             thresholds={thr}
             days={days}
             height={150}
-            label={rangeLabel(title)}
+            label={rangeLabel(title, full)}
             now={now}
           />
         )}
@@ -317,7 +334,7 @@ export function MeasurementCharts({
               points={full}
               days={days}
               height={150}
-              label={rangeLabel(title)}
+              label={rangeLabel(title, full)}
               now={now}
             />
           )}

@@ -42,6 +42,11 @@ test('NICE, valódi lánc: Szabó Jánosnál átlag, ítélet és egyezés a gom
   await expect(nice.locator('.pd-nice-verdict')).toHaveText(/^Cél (nem )?teljesül$/)
   await expect(nice).toContainText('Célérték: 135 / 85 Hgmm alatt')
   await expect(nice).toContainText('A CQL-motor és a saját számítás egyezik')
+  // A „CQL-motor” mellett kis „i” jel (UAT-javítás): a neve a rövid kérdés, a
+  // magyarázat a leírása.
+  const cqlInfo = nice.getByRole('button', { name: 'Mi a CQL-motor?', exact: true })
+  await expect(cqlInfo).toBeVisible()
+  await expect(cqlInfo).toHaveAccessibleDescription(/^Külön futó szolgáltatás, amely/)
   // A Részletek alapból csukva; kinyitva a két számítás mezőnként.
   const details = nice.locator('details')
   await expect(details).not.toHaveAttribute('open')

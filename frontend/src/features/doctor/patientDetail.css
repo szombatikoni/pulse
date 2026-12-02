@@ -107,6 +107,28 @@
 .pd-status .why {
   color: var(--pulse-ink-2);
 }
+/* A státusz okai a címke alatt, okonként egy sor a súlyosság jelével (UAT-javítás;
+   a beteglista „Ok” oszlopának mondatai). */
+.pd-reasons {
+  display: grid;
+  gap: 6px;
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-reasons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--pulse-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.pd-reasons li > :first-child {
+  margin-top: 2px;
+  flex: none;
+}
 
 /* elrendezés */
 .pd-grid-2 {
@@ -1706,4 +1728,11 @@
   margin-top: 14px !important;
   font-size: 12px;
   color: var(--pulse-ink-4);
+}
+/* A „Mi a CQL-motor?” jel a sor szürke ikonjai között is világosodjon rámutatva. */
+.pd-nice-agree .pulse-info svg {
+  color: inherit;
+}
+.pd-nice-val-sub .pulse-info {
+  margin-left: 4px;
 }

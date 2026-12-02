@@ -46,6 +46,7 @@ export const en: typeof hu = {
       greetEvening: 'Good evening, {{name}}!',
       progress_one: 'You have {{count}} task today, {{done}} done.',
       progress_other: 'You have {{count}} tasks today, {{done}} done.',
+      allDone: 'Nothing more to do today.',
       historyTitle: 'My history',
       historyIntro: 'The charts show your own measurements, without evaluation.',
       historyLink: 'My history and charts',
@@ -97,6 +98,10 @@ export const en: typeof hu = {
     newTitle: 'New measurement',
     freeTitle: 'Measurement outside the plan',
     freeHint: 'If you measured something beyond your tasks.',
+    fieldLabels: {
+      systolic: 'Systolic (upper number)',
+      diastolic: 'Diastolic (lower number)',
+    },
     logTitle: 'Measurement log',
     type: 'Measurement type',
     measuredAt: 'Measured at',
@@ -137,6 +142,8 @@ export const en: typeof hu = {
       chart: 'Chart',
       table: 'Table',
       rangeLabel: '{{title}}, last {{count}} days',
+      rangeLabelDay:
+        '{{title}}, {{count}} days around {{date}} (data on this day only in this period)',
       countInRange_one: '{{count}} measurement in this period',
       countInRange_other: '{{count}} measurements in this period',
       noneYet: 'No measurements yet. The chart appears after the first measurement.',
@@ -294,6 +301,7 @@ export const en: typeof hu = {
       dueToday: '{{name}}: due {{when}}',
       onTrack: 'tasks on track',
       more: '+{{count}}',
+      moreLabel: 'more overdue or missed tasks: {{list}}',
     },
     task: {
       doneMeasurement: 'recorded {{when}}',
@@ -541,6 +549,9 @@ export const en: typeof hu = {
       ageBelow: '(under {{limit}})',
       ageAtOrAbove: '({{limit}} or over)',
       agree: "The CQL engine and PULSE's own calculation agree",
+      cqlInfoLabel: 'What is the CQL engine?',
+      cqlInfo:
+        "A separate service that calculates the home blood pressure average according to the NICE NG136 guideline, from a rule written in the standard CQL language. PULSE also calculates the same itself and compares the two; the result is shown alongside the system's own rules for information only and does not change the status or alerts.",
       mismatch: 'The two calculations differ',
       mismatchText:
         "The CQL engine and PULSE's own result differ: {{fields}}. The result is therefore not classified.",

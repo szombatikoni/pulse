@@ -1,4 +1,4 @@
-import { Button, Loader, Text, Title } from '@mantine/core'
+import { Button, Loader, Text, Title, VisuallyHidden } from '@mantine/core'
 import { ArrowRight, CaretRight, MagnifyingGlass, Users } from '@phosphor-icons/react'
 import type { TFunction } from 'i18next'
 import { type ReactNode, useState } from 'react'
@@ -9,6 +9,7 @@ import { type PatientStatus, type PatientSummary, useDoctorPatients } from '../.
 import type { Task } from '../../api/tasks'
 import { DisabledMark } from '../../components/DisabledMark'
 import { StatusIcon, StatusLabel } from '../../components/StatusLabel'
+import { Tip } from '../../components/Tip'
 import { ageInYears, formatRelative, formatSoon, formatTime } from '../../format'
 import { reasonText, uniqueReasons } from './reasons'
 import './patientList.css'
@@ -32,9 +33,13 @@ const byUrgency = (a: PatientSummary, b: PatientSummary) =>
 type TaskTone = 'ok' | 'due' | 'late' | 'none'
 
 /** A teendők egy sorban: előbb ami lejárt vagy elmaradt, aztán a ma esedékes;
- * ha egyik sincs, „a teendők rendben". */
-function taskSummary(t: TFunction, tasks: Task[]): { tone: TaskTone; text: string } {
-  if (tasks.length === 0) return { tone: 'none', text: '—' }
+ * ha egyik sincs, „a teendők rendben". Több gondnál az első látszik, mellette „+N”,
+ * és a `problems` mindet felsorolja (a tooltiphez és a felolvasónak). */
+function taskSummary(
+  t: TFunction,
+  tasks: Task[],
+): { tone: TaskTone; text: string; problems: string[] } {
+  if (tasks.length === 0) return { tone: 'none', text: '—', problems: [] }
   const name = (task: Task) =>
     task.kind === 'measurement' ? t(`measurementTypes.${task.code}`) : task.name
   const late = tasks.filter((x) => x.state === 'late')
@@ -43,12 +48,11 @@ function taskSummary(t: TFunction, tasks: Task[]): { tone: TaskTone; text: strin
   const dueToday = tasks.filter(
     (x) => x.state === 'due' && new Date(x.due_at).toDateString() === today,
   )
-  const problems = late.length + missed.length
-  const more = problems > 1 ? ` ${t('doctor.tasks.more', { count: problems - 1 })}` : ''
-  if (late.length)
-    return { tone: 'late', text: t('doctor.tasks.late', { name: name(late[0]) }) + more }
-  if (missed.length)
-    return { tone: 'late', text: t('doctor.tasks.missed', { name: name(missed[0]) }) + more }
+  const problems = [
+    ...late.map((x) => t('doctor.tasks.late', { name: name(x) })),
+    ...missed.map((x) => t('doctor.tasks.missed', { name: name(x) })),
+  ]
+  if (problems.length) return { tone: 'late', text: problems[0], problems }
   if (dueToday.length)
     return {
       tone: 'due',
@@ -56,8 +60,48 @@ function taskSummary(t: TFunction, tasks: Task[]): { tone: TaskTone; text: strin
         name: name(dueToday[0]),
         when: formatSoon(t, dueToday[0].due_at),
       }),
+      problems: [],
     }
-  return { tone: 'ok', text: t('doctor.tasks.onTrack') }
+  return { tone: 'ok', text: t('doctor.tasks.onTrack'), problems: [] }
+}
+
+/** A Teendők oszlop. Ha több gond van, a „+N” mellé a tooltip mindet felsorolja (a
+ * próbán nem volt érthető, mit jelent a „+1”); a felolvasó rejtett szövegként kapja,
+ * mert a sor maga egy link, benne nem lehet külön fókuszálható elem. */
+function TaskCell({
+  summary,
+  focused,
+}: {
+  summary: ReturnType<typeof taskSummary>
+  /** A sor linkje billentyűzettel fókuszban van: a tooltip ilyenkor is látszik. */
+  focused: boolean
+}) {
+  const { t } = useTranslation()
+  const className = summary.tone === 'late' ? 'c-tasks late' : 'c-tasks'
+  const rest = summary.problems.slice(1)
+  if (!rest.length) return <span className={className}>{summary.text}</span>
+  return (
+    <Tip
+      opened={focused ? true : undefined}
+      label={
+        <ul>
+          {summary.problems.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      }
+    >
+      <span className={className}>
+        <span>
+          {summary.text}{' '}
+          <span className="pl-more" aria-hidden="true">
+            {t('doctor.tasks.more', { count: rest.length })}
+          </span>
+          <VisuallyHidden>{t('doctor.tasks.moreLabel', { list: rest.join(', ') })}</VisuallyHidden>
+        </span>
+      </span>
+    </Tip>
+  )
 }
 
 /** Szűrőcsempék: státuszonként a darabszám; a nullás csempe halvány és nem kattintható. */
@@ -112,8 +156,12 @@ function PatientRow({ p, loud }: { p: PatientSummary; loud?: boolean }) {
   const { t } = useTranslation()
   const [primary, ...others] = uniqueReasons(p.reasons)
   const tasks = taskSummary(t, p.tasks ?? [])
+  // Billentyűzettel a sorra lépve a „+N” tooltipje is megnyílik (egérrel rámutatásra).
+  const [focused, setFocused] = useState(false)
   return (
     <Link
+      onFocus={(e) => setFocused(e.currentTarget.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
       to={`/doctor/patients/${p.id}`}
       className={loud ? 'pulse-prow pl-row pl-cols loud' : 'pulse-prow pl-row pl-cols'}
       data-s={p.status}
@@ -137,7 +185,7 @@ function PatientRow({ p, loud }: { p: PatientSummary; loud?: boolean }) {
           </span>
         ))}
       </span>
-      <span className={tasks.tone === 'late' ? 'c-tasks late' : 'c-tasks'}>{tasks.text}</span>
+      <TaskCell summary={tasks} focused={focused} />
       <span className="c-fresh">
         {p.last_data_at ? formatRelative(t, p.last_data_at) : t('doctor.noData')}
       </span>

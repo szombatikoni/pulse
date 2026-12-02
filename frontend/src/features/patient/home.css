@@ -334,6 +334,32 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+/* Vérnyomás: a két mező között „/”, a mezőkkel egy magasságban. A két mező címkéje,
+   mezője és hibaüzenete közös sorokba kerül (subgrid), így akkor is egy vonalban
+   maradnak, ha keskeny kijelzőn csak az egyik címke törik két sorba. */
+.pulse-two.pulse-bp {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  row-gap: 2px;
+}
+.pulse-bp > .mantine-InputWrapper-root {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / span 3;
+}
+.pulse-bp > .mantine-InputWrapper-root > label {
+  align-self: end;
+}
+.pulse-bp-sep {
+  grid-row: 2;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  height: 64px;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--pulse-ink-3);
+}
 .pulse-mform .pulse-input-big {
   height: 64px;
   font-size: 30px;
@@ -618,4 +644,16 @@
 /* Előzményeim: a legutóbbi értékek egy sorban. */
 .pulse-history-page .pulse-latest {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Az esedékes teendő egész kártyája kattintható (UAT-javítás): mutatóra világosabb
+   keret, ugyanaz a jelzés, mint a méréstípus-választónál. */
+.pulse-task.is-actionable {
+  cursor: pointer;
+}
+.pulse-task.is-actionable:hover {
+  border-color: var(--pulse-ink-4);
+}
+.pulse-task.is-actionable .pulse-task-missed {
+  cursor: default;
 }
