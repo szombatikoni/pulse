@@ -36,6 +36,7 @@ try {
 
     # Táblázatok: vékony keret, a fejléc ismétlődik és nem szakad el; a címlap
     # kéthasábos (Készítette / Témavezető) táblázata keret nélkül marad
+    $kepfelirat = 0   # táblázat előtti képfeliratok (nem kapnak KeepWithNext-et)
     foreach ($t in @($doc.Tables)) {
         if ($t.Range.Text -like "*Készítette*") {
             $t.Borders.Enable = 0
@@ -57,12 +58,20 @@ try {
                 $t.Rows.Item($i).Range.ParagraphFormat.KeepWithNext = -1
             }
         }
-        # A táblázatot bevezető rövid bekezdés (pl. „Példa: …”) maradjon vele
+        # A táblázatot bevezető rövid bekezdés (pl. „Példa: …”) maradjon vele. Kivétel
+        # a képfelirat (a pandoc „Image Caption” stílusa, styleId: ImageCaption; egyéni
+        # stílus, a NameLocal magyar Wordben is ez): különben a kép, a felirat és a
+        # táblázat egy blokként ugorhatna új oldalra
         $elozo = $t.Range.Previous(4, 1)   # 4 = wdParagraph
         if ($elozo -and $elozo.Tables.Count -eq 0 -and $elozo.Text.Trim().Length -gt 0 -and $elozo.Text.Length -le 160) {
-            $elozo.ParagraphFormat.KeepWithNext = -1
+            if ([string]$elozo.Paragraphs.Item(1).Style.NameLocal -eq "Image Caption") {
+                $kepfelirat++
+            } else {
+                $elozo.ParagraphFormat.KeepWithNext = -1
+            }
         }
     }
+    Write-Output "Táblázat előtti képfelirat (KeepWithNext nélkül): $kepfelirat"
 
     # Tartalomjegyzék a jelölő bekezdés helyére (1–2. szint; a 3. szintű címek
     # számozottak maradnak, de a tartalomjegyzékben nem szerepelnek)
