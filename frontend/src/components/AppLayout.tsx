@@ -19,6 +19,7 @@ import { useDoctorAlerts } from '../api/alerts'
 import { type CurrentUser, HOME_BY_ROLE, type Role } from '../api/auth'
 import { useDoctorPatients } from '../api/patients'
 import { clearToken } from '../auth/token'
+import { ThemeToggle } from './ThemeToggle'
 
 type NavItem = {
   to: string
@@ -69,23 +70,15 @@ function useAlertsNav(enabled: boolean): Pick<NavItem, 'count'> {
 }
 
 /** Kijelentkezés jellel és szóval (a próbán az ikon magában nehezen volt megtalálható).
- * Másodlagos, szürke gomb: az oldalsáv alján és telefonon a felső sáv jobb szélén. */
-function LogoutButton({
-  onClick,
-  className,
-  visibleFrom,
-}: {
-  onClick: () => void
-  className?: string
-  visibleFrom?: 'md'
-}) {
+ * Másodlagos, szürke gomb: az oldalsáv alján és telefonon a felső sáv jobb szélén,
+ * mellette a témaváltó. */
+function LogoutButton({ onClick, className }: { onClick: () => void; className?: string }) {
   const { t } = useTranslation()
   return (
     <Button
       variant="default"
       size="xs"
       className={className}
-      visibleFrom={visibleFrom}
       leftSection={<SignOut size={16} aria-hidden="true" />}
       onClick={onClick}
     >
@@ -157,7 +150,10 @@ export function AppLayout({ user, children }: { user: CurrentUser; children: Rea
       <AppShell.Header hiddenFrom="md" className="pulse-topbar">
         <Burger opened={opened} onClick={toggle} size="sm" aria-label={t('layout.openMenu')} />
         <Brand />
-        <LogoutButton onClick={logout} className="pulse-topbar-logout" />
+        <div className="pulse-topbar-actions">
+          <ThemeToggle />
+          <LogoutButton onClick={logout} />
+        </div>
       </AppShell.Header>
       <AppShell.Navbar className="pulse-side">
         <NavLink to={HOME_BY_ROLE[user.role]} className="pulse-brand-link" onClick={close}>
@@ -185,8 +181,11 @@ export function AppLayout({ user, children }: { user: CurrentUser; children: Rea
               <span className="pulse-me-role">{t(`roles.${user.role}`)}</span>
             </span>
           </div>
-          {/* Telefonon a felső sávban van, ezért itt csak a széles nézetben. */}
-          <LogoutButton onClick={logout} className="pulse-me-logout" visibleFrom="md" />
+          {/* Telefonon a felső sávban vannak, ezért itt csak a széles nézetben. */}
+          <Box className="pulse-me-actions" visibleFrom="md">
+            <LogoutButton onClick={logout} className="pulse-me-logout" />
+            <ThemeToggle />
+          </Box>
         </div>
       </AppShell.Navbar>
       <AppShell.Main className="pulse-main">

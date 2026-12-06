@@ -69,7 +69,7 @@
 .pulse-pbar i {
   height: 6px;
   border-radius: 3px;
-  background: var(--pulse-raised);
+  background: var(--pulse-track);
 }
 .pulse-pbar i.on {
   background: var(--pulse-ok);
@@ -110,11 +110,12 @@
   height: 46px;
   border-radius: 8px;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
   flex: none;
 }
 .pulse-tico.ok {
   background: var(--pulse-ok);
+  color: var(--pulse-on-status);
 }
 .pulse-tico.due {
   /* inverz akcentus: a világos kitöltésen sötét a jel */
@@ -123,6 +124,7 @@
 }
 .pulse-tico.late {
   background: var(--pulse-warn);
+  color: var(--pulse-on-status);
 }
 .pulse-task-body {
   display: grid;
@@ -309,7 +311,7 @@
   color: var(--pulse-ink-3);
 }
 .pulse-typeseg label:hover {
-  border-color: #7b736a;
+  border-color: var(--pulse-ink-4);
   color: var(--pulse-ink-1);
 }
 .pulse-typeseg input {
@@ -334,21 +336,42 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-/* Vérnyomás: a két mező között „/”, a mezőkkel egy magasságban. A két mező címkéje,
-   mezője és hibaüzenete közös sorokba kerül (subgrid), így akkor is egy vonalban
-   maradnak, ha keskeny kijelzőn csak az egyik címke törik két sorba. */
+/* Vérnyomás (felületterv, 2026-12): a két címke egy sorban a mezők fölött, a két
+   mező egy sorban, köztük „/”, alattuk egyszer a mértékegység (Hgmm), legalul a
+   hibaüzenet. A két mező címkéje, mezője és hibaüzenete közös sorokba kerül
+   (subgrid), így akkor is egy vonalban maradnak, ha keskeny kijelzőn csak az egyik
+   címke törik két sorba. */
 .pulse-two.pulse-bp {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  row-gap: 2px;
+  grid-template-rows: auto auto auto auto;
+  row-gap: 4px;
 }
 .pulse-bp > .mantine-InputWrapper-root {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
+  /* rögzített oszlop: a teljes szélességű mértékegység-sor mellett is a helyén marad */
+  grid-column: 1;
+}
+.pulse-bp > .pulse-bp-sep ~ .mantine-InputWrapper-root {
+  grid-column: 3;
 }
 .pulse-bp > .mantine-InputWrapper-root > label {
+  grid-row: 1;
   align-self: end;
+}
+.pulse-bp > .mantine-InputWrapper-root > .mantine-Input-wrapper {
+  grid-row: 2;
+}
+.pulse-bp > .mantine-InputWrapper-root > .mantine-InputWrapper-error {
+  grid-row: 4;
+}
+.pulse-bp-unit {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pulse-ink-3);
 }
 .pulse-bp-sep {
   grid-row: 2;
@@ -453,7 +476,7 @@
   font-size: 16px;
 }
 .pulse-hchoice:hover {
-  border-color: #7b736a;
+  border-color: var(--pulse-ink-4);
 }
 .pulse-hchoice[aria-checked='true'] {
   background: var(--pulse-accent);

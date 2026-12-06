@@ -86,9 +86,11 @@ function Seg<T extends string | number>({
   )
 }
 
-const LegendDot = ({ color }: { color: string }) => (
-  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-    <circle cx="5" cy="5" r="4" fill={color} />
+/** Vonal ponttal: a vérnyomás két vonalának jele a jelmagyarázatban. */
+const LegendLine = ({ color }: { color: string }) => (
+  <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true">
+    <path d="M1 5h20" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    <circle cx="11" cy="5" r="3.5" fill={color} />
   </svg>
 )
 const LegendDash = ({ color }: { color: string }) => (
@@ -368,12 +370,12 @@ export function MeasurementCharts({
         {!table && bp.length > 0 && (
           <div className="pd-legend">
             <span className="k">
-              <LegendDot color="var(--pulse-ink-1)" />
-              {t('measurements.charts.systolicDot')}
+              <LegendLine color="var(--pulse-ink-1)" />
+              {t('measurements.charts.systolicLine')}
             </span>
             <span className="k">
-              <LegendDot color="var(--pulse-ink-3)" />
-              {t('measurements.charts.diastolicDot')}
+              <LegendLine color="var(--pulse-ink-3)" />
+              {t('measurements.charts.diastolicLine')}
             </span>
             {groups.mod && (
               <span className="k">

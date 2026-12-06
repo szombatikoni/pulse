@@ -1,9 +1,17 @@
 /* Belépés, felületterv 2026-10-30: balra a márka (mélyebb háttéren), jobbra az űrlap;
    telefonon egymás alatt. */
 .lg {
+  position: relative;
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+/* Témaváltó a jobb felső sarokban (telefonon a márka sávjának sarkában). */
+.lg-theme.mantine-ActionIcon-root {
+  position: absolute;
+  top: 20px;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  z-index: 1;
 }
 .lg-brand {
   display: flex;

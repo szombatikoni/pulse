@@ -11,7 +11,7 @@ export type Mark = 'done' | 'due' | 'late' | 'missed'
 
 const MARK_COLOR: Record<Mark, string> = {
   done: 'var(--pulse-ok)',
-  due: 'var(--mantine-color-dark-0)',
+  due: 'var(--pulse-ink-1)',
   late: 'var(--pulse-warn)',
   missed: 'var(--pulse-warn)',
 }
@@ -28,7 +28,7 @@ export function TaskIcon({ mark }: { mark: Mark }) {
           <path
             d="m4.8 8.2 2.2 2.2 4.2-4.4"
             fill="none"
-            stroke="var(--mantine-color-body)"
+            stroke="var(--pulse-bg)"
             strokeWidth="2.1"
             strokeLinecap="round"
             strokeLinejoin="round"

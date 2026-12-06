@@ -4,7 +4,7 @@
   background: var(--pulse-card);
   border: 1px solid var(--pulse-line-2);
   border-radius: 12px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--pulse-shadow-lg);
 }
 .pulse-relogin-head.mantine-Modal-header {
   background: var(--pulse-card);

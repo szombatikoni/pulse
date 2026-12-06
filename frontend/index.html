@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="hu">
+<html lang="hu" data-mantine-color-scheme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PULSE</title>
+    <script>
+      // A választott téma az első kirajzolás előtt, hogy világos témában se villanjon
+      // fel a sötét. Ugyanaz a kulcs és érték, amelyet a Mantine színséma-kezelője ír
+      // (theme.ts: THEME_STORAGE_KEY). Tiltott tárolónál marad a sötét alapértelmezés.
+      try {
+        if (localStorage.getItem('pulse-color-scheme') === 'light') {
+          document.documentElement.setAttribute('data-mantine-color-scheme', 'light')
+        }
+      } catch (e) {
+        /* a localStorage nem érhető el: sötét téma */
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

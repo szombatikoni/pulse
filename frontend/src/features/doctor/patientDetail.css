@@ -2,14 +2,8 @@
    (docs/design/felulet_2026-10-30, pulse.css „adatlap", „riasztás", „grafikonkártya"
    részei). A pd- előtag a régi pulse-* osztályokkal való ütközést kerüli. */
 
-/* A terv tokenjei közül azok, amelyek az index.css-ben még nincsenek. */
-:root {
-  --pulse-ink-4: #7b736a;
-  --pulse-grid: #2e2a26;
-  --pulse-data: #d6cec5;
-  --pulse-tip: #0e0d0c;
-  --pulse-done: #5a534c;
-}
+/* A terv itteni tokenjei (ink-4, grid, data, tip, done) 2026-12 óta az index.css-ben
+   vannak, a világos téma párjukkal együtt. */
 
 .pd-page {
   display: grid;
@@ -201,12 +195,13 @@
   padding: 0 6px;
   border-radius: 999px;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
   font-size: 11.5px;
   font-weight: 700;
 }
 .pd-badge-n.hot {
   background: var(--pulse-severe);
+  color: var(--pulse-on-status);
 }
 .pd-chip {
   display: inline-flex;
@@ -215,7 +210,7 @@
   padding: 0 9px;
   border-radius: 999px;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -345,7 +340,7 @@
 .pd-step.done .dot {
   border: 0;
   background: var(--pulse-done);
-  color: #fff;
+  color: var(--pulse-on-status);
 }
 .pd-step.done::before {
   background: var(--pulse-done);
@@ -491,7 +486,7 @@
 }
 .pd-seg button[aria-pressed='true'] {
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
 }
 .pd-seg button:focus-visible {
   outline: 2px solid var(--pulse-accent);
@@ -563,10 +558,6 @@
   stroke-width: 1;
   pointer-events: none;
 }
-.pd-chart .stem {
-  stroke: var(--pulse-ink-4);
-  stroke-linecap: round;
-}
 .pd-chart .dot {
   stroke: var(--pulse-card);
   stroke-width: 2;
@@ -605,6 +596,21 @@
   stroke: var(--pulse-ink-4);
   stroke-width: 1.5;
 }
+/* Vérnyomás két vonalként (2026-12): a szisztolés a fő szövegszín, a diasztolés a
+   halvány; a pontok ugyanígy (.dot.sys / .dot.dia). */
+.pd-chart .line.bp-sys {
+  stroke: var(--pulse-ink-1);
+}
+.pd-chart .line.bp-dia {
+  stroke: var(--pulse-ink-3);
+}
+/* A súlyos határ fölötti mérés értéke a pont fölött. */
+.pd-chart .vl {
+  fill: var(--pulse-ink-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
 .pd-chart .end {
   fill: var(--pulse-ink-1);
   stroke: var(--pulse-card);
@@ -638,7 +644,7 @@
   border-radius: 9px;
   background: var(--pulse-tip);
   border: 1px solid var(--pulse-line-2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--pulse-shadow);
   color: var(--pulse-ink-2);
   font-size: 12.5px;
   line-height: 1.4;
@@ -1019,7 +1025,7 @@
   height: 40px;
   border-radius: 8px;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
 }
 .pd-plan-item.past .pd-tico {
   background: var(--pulse-raised);
@@ -1355,7 +1361,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
-  color: #ff9fb4;
+  color: var(--pulse-severe-text);
 }
 .pd-checks {
   display: flex;
@@ -1429,7 +1435,7 @@
   padding: 0 9px;
   border-radius: 999px;
   background: var(--pulse-warn-pill);
-  color: #fff;
+  color: var(--pulse-on-status);
   font-size: 11.5px;
   font-weight: 700;
   vertical-align: middle;
@@ -1451,7 +1457,7 @@
   background: var(--pulse-card);
   border: 1px solid var(--pulse-line-2);
   border-radius: 12px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--pulse-shadow-lg);
 }
 .pd-modal-head.mantine-Modal-header {
   background: var(--pulse-card);

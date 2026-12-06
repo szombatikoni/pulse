@@ -13,6 +13,8 @@ import {
   type Margin,
   nice,
   overKind,
+  sevLabelIndex,
+  splitSegments,
   type Threshold,
   thresholdGroups,
   timeFrame,
@@ -30,10 +32,19 @@ export type BpPoint = {
 export type LinePoint = { id: string; t: Date; v: number; superseded?: boolean }
 export type ScorePoint = { id: string; t: Date; score: number; max: number; band: string }
 
-/** Vérnyomás „súlyzóként": napi pálca, fent a szisztolés, lent a diasztolés pont.
- * A határ fölötti pont a státusz színét kapja, a riasztást kiváltó mérés gyűrűt. A
- * gyűrű csak az orvosnál, de a határvonalaktól függetlenül látszik: azok a
- * szabálylistából külön töltődnek (M3, A8). */
+/** A vérnyomásvonal ennyi nap szünet fölött megszakad (mint a pulzusé). */
+const BP_GAP_DAYS = 3
+
+/** SVG-útvonal a pontokon át („M x,y L x,y …”). */
+const pathOf = (xs: number[], ys: number[]) =>
+  xs.map((x, i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${ys[i].toFixed(1)}`).join('')
+
+/** Vérnyomás két vonalként (felületterv, 2026-12, a „súlyzó” helyett): a szisztolés
+ * és a diasztolés külön vonal egy közös tengelyen, minden mérésnél ponttal. A határ
+ * fölötti pont a státusz színét kapja és nagyobb; a legmagasabb súlyos mérés értéke
+ * („182/104”) a pont fölött is olvasható (csak egy felirat, lásd sevLabelIndex). A
+ * riasztást kiváltó mérés gyűrűt kap. A gyűrű csak az orvosnál, de a határvonalaktól függetlenül látszik: azok a
+ * szabálylistából külön töltődnek (M3, A8). Hosszabb adathiánynál a vonal megszakad. */
 export function BpChart({
   points,
   thresholds,
@@ -52,9 +63,22 @@ export function BpChart({
   now: Date
 }) {
   const { t } = useTranslation()
-  const m: Margin = { l: 36, r: thresholds.length ? 40 : 24, t: 10, b: 26 }
   const groups = thresholdGroups(thresholds)
   const unit = t('units.mmHg')
+  const pts = points.filter((p) => daysAgo(p.t, now) < days)
+  const kinds = pts.map((p) => ({
+    sys: overKind(thresholds, 'systolic', p.sys),
+    dia: overKind(thresholds, 'diastolic', p.dia),
+  }))
+  const sevAt = kinds.map((k) => k.sys === 'sev' || k.dia === 'sev')
+  const labelAt = sevLabelIndex(pts, kinds)
+  // A súlyos érték felirata a pont fölött: ehhez felül több hely kell.
+  const m: Margin = {
+    l: 36,
+    r: thresholds.length ? 40 : 24,
+    t: labelAt >= 0 ? 24 : 10,
+    b: 26,
+  }
 
   return (
     <ChartShell
@@ -62,7 +86,6 @@ export function BpChart({
       label={label}
       margin={m}
       draw={(w) => {
-        const pts = points.filter((p) => daysAgo(p.t, now) < days)
         const win = chartWindow(
           pts.map((p) => p.t),
           days,
@@ -73,13 +96,14 @@ export function BpChart({
         const tv = thresholds.map((th) => th.value)
         const nk = nice(Math.min(...vals, ...tv) - 8, Math.max(...vals, ...tv) + 8, 5)
         const y = lin(nk.lo, nk.hi, height - m.b, m.t)
-        const r = Math.max(2.6, Math.min(4.5, f.dw * 0.3))
-        const sw = Math.max(1.5, Math.min(2, r * 0.45))
+        const r = Math.max(2.6, Math.min(4, f.dw * 0.3))
         const lines = thresholds.map((th) => ({
           value: th.value,
           kind: th.kind,
           label: fmtNum(th.value),
         }))
+        const segs = splitSegments(pts, BP_GAP_DAYS, now)
+        const X = (p: BpPoint) => f.xt(p.t)
         return {
           grid: (
             <>
@@ -88,43 +112,78 @@ export function BpChart({
               <ThresholdLines thresholds={lines} y={y} f={f} />
             </>
           ),
-          marks: (hot) =>
-            pts.map((p, i) => {
-              const X = f.xt(p.t).toFixed(1)
-              const cs = overKind(thresholds, 'systolic', p.sys)
-              const cd = overKind(thresholds, 'diastolic', p.dia)
-              return (
-                <g key={p.id}>
-                  <line
-                    className="stem"
-                    x1={X}
-                    x2={X}
-                    y1={y(p.sys).toFixed(1)}
-                    y2={y(p.dia).toFixed(1)}
-                    strokeWidth={sw}
-                  />
-                  <circle className={`dot dia ${cd}`} cx={X} cy={y(p.dia).toFixed(1)} r={r} />
-                  <circle
-                    className={`dot sys ${cs}${hot === i ? ' is-hot' : ''}`}
-                    cx={X}
-                    cy={y(p.sys).toFixed(1)}
-                    r={r}
-                  />
-                  {p.trig && doctor && (
-                    <circle className="trig" cx={X} cy={y(p.sys).toFixed(1)} r={r + 3.5} />
-                  )}
-                </g>
-              )
-            }),
+          marks: (hot) => (
+            <>
+              {segs
+                .filter((s) => s.length > 1)
+                .map((s) => (
+                  <g key={s[0].id}>
+                    <path
+                      className="line bp-dia"
+                      d={pathOf(
+                        s.map(X),
+                        s.map((p) => y(p.dia)),
+                      )}
+                    />
+                    <path
+                      className="line bp-sys"
+                      d={pathOf(
+                        s.map(X),
+                        s.map((p) => y(p.sys)),
+                      )}
+                    />
+                  </g>
+                ))}
+              {pts.map((p, i) => {
+                const cx = X(p).toFixed(1)
+                const { sys: cs, dia: cd } = kinds[i]
+                const h = hot === i ? ' is-hot' : ''
+                return (
+                  <g key={p.id}>
+                    <circle
+                      className={`dot dia ${cd}${h}`}
+                      cx={cx}
+                      cy={y(p.dia).toFixed(1)}
+                      r={cd ? r + 1 : r}
+                    />
+                    <circle
+                      className={`dot sys ${cs}${h}`}
+                      cx={cx}
+                      cy={y(p.sys).toFixed(1)}
+                      r={cs ? r + 1 : r}
+                    />
+                    {p.trig && doctor && (
+                      <circle className="trig" cx={cx} cy={y(p.sys).toFixed(1)} r={r + 4.5} />
+                    )}
+                  </g>
+                )
+              })}
+              {/* Egyetlen értékfelirat, a többi pont után, hogy semmi ne takarja. */}
+              {labelAt >= 0 &&
+                (() => {
+                  const p = pts[labelAt]
+                  return (
+                    <text
+                      className="vl"
+                      x={X(p).toFixed(1)}
+                      y={(y(p.sys) - r - (p.trig && doctor ? 10 : 7)).toFixed(1)}
+                      textAnchor="middle"
+                    >
+                      {p.sys}/{p.dia}
+                    </text>
+                  )
+                })()}
+            </>
+          ),
           xs: pts.map((p) => f.xt(p.t)),
           ys: pts.map((p) => y(p.sys)),
           tip: (i) => {
             const p = pts[i]
-            const sev = overKind(thresholds, 'systolic', p.sys) === 'sev'
-            const mod =
-              !sev &&
-              (overKind(thresholds, 'systolic', p.sys) !== '' ||
-                overKind(thresholds, 'diastolic', p.dia) !== '')
+            // Ugyanaz a döntés, mint a pont színénél és a felirata: súlyos, ha bármelyik
+            // összetevő a súlyos határ fölött van (a felirat a súlyos határokat mind
+            // felsorolja, pl. „180/110”, így diasztolés átlépésnél is igaz).
+            const sev = sevAt[i]
+            const mod = !sev && (kinds[i].sys !== '' || kinds[i].dia !== '')
             return (
               <>
                 <span className="tl">{fmtDayLong(p.t)}</span>
@@ -201,16 +260,7 @@ export function LineChart({
         const pad = Math.max(span * 0.3, dec ? 1 : 4)
         const nk = nice(Math.min(...vs) - pad, Math.max(...vs) + pad, 3)
         const y = lin(nk.lo, nk.hi, height - m.b, m.t)
-        const segs: LinePoint[][] = []
-        let cur: LinePoint[] = []
-        pts.forEach((p, i) => {
-          if (i && daysAgo(pts[i - 1].t, now) - daysAgo(p.t, now) > gap) {
-            segs.push(cur)
-            cur = []
-          }
-          cur.push(p)
-        })
-        if (cur.length) segs.push(cur)
+        const segs = splitSegments(pts, gap, now)
         const dots = gap > 3
         const last = pts[pts.length - 1]
         const lines = thresholds.map((th) => ({

@@ -7,6 +7,7 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { currentUserQuery, HOME_BY_ROLE, login, type Role } from '../../api/auth'
 import { accountDisabled, ApiError } from '../../api/client'
 import { getToken, setToken } from '../../auth/token'
+import { ThemeToggle } from '../../components/ThemeToggle'
 import './login.css'
 
 // A bemutató fiókok (backend/seed): a gomb csak az e-mail-címet tölti ki, a jelszót nem.
@@ -77,6 +78,8 @@ export function LoginPage() {
 
   return (
     <div className="lg">
+      {/* A témaváltó a jobb felső sarokban, belépés előtt is elérhető. */}
+      <ThemeToggle className="lg-theme" size={34} />
       <section className="lg-brand">
         <div className="lg-hero">
           <h1 className="lg-word">PULSE</h1>
