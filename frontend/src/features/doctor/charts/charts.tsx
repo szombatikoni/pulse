@@ -41,10 +41,12 @@ const pathOf = (xs: number[], ys: number[]) =>
 
 /** Vérnyomás két vonalként (felületterv, 2026-12, a „súlyzó” helyett): a szisztolés
  * és a diasztolés külön vonal egy közös tengelyen, minden mérésnél ponttal. A határ
- * fölötti pont a státusz színét kapja és nagyobb; a legmagasabb súlyos mérés értéke
- * („182/104”) a pont fölött is olvasható (csak egy felirat, lásd sevLabelIndex). A
- * riasztást kiváltó mérés gyűrűt kap. A gyűrű csak az orvosnál, de a határvonalaktól függetlenül látszik: azok a
- * szabálylistából külön töltődnek (M3, A8). Hosszabb adathiánynál a vonal megszakad. */
+ * fölötti pont a státusz színét kapja és nagyobb. A súlyos mérések közül egyetlen
+ * kap értékfeliratot a pont fölött („182/104”): a legnagyobb szisztolés értékű,
+ * amelynél a szisztolés lépte át a súlyos határt, ilyen híján a legnagyobb diasztolés
+ * értékű, egyezésnél a legutóbbi (lásd sevLabelIndex). A riasztást kiváltó mérés
+ * gyűrűt kap. A gyűrű csak az orvosnál, de a határvonalaktól függetlenül látszik: azok
+ * a szabálylistából külön töltődnek (M3, A8). Hosszabb adathiánynál a vonal megszakad. */
 export function BpChart({
   points,
   thresholds,
