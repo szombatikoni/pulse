@@ -64,7 +64,7 @@
   height: 36px;
   padding: 0 12px 0 34px;
   border-radius: 6px;
-  border: 1px solid var(--pulse-line-2);
+  border: 1px solid var(--pulse-input-line);
   background: var(--pulse-bg);
   color: var(--pulse-ink-1);
   font: inherit;
@@ -75,11 +75,11 @@
     box-shadow 0.15s;
 }
 .pl-input::placeholder {
-  color: #7b736a;
+  color: var(--pulse-ink-4);
 }
 .pl-input:focus {
   border-color: var(--pulse-ink-3);
-  box-shadow: 0 0 0 3px rgba(242, 237, 230, 0.12);
+  box-shadow: 0 0 0 3px var(--pulse-focus-ring);
 }
 
 /* szűrőcsempék: Mind + az öt státusz */
@@ -128,7 +128,7 @@
   height: 26px;
   border-radius: 6px;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
 }
 .pl-tile-n {
   font-size: 22px;
@@ -145,7 +145,7 @@
   cursor: default;
 }
 .pl-tile.zero .pl-tile-n {
-  color: #7b736a;
+  color: var(--pulse-ink-4);
 }
 .pl-tile.zero:hover {
   border-color: var(--pulse-line);
@@ -221,10 +221,10 @@
 }
 /* Súlyos sor: halvány keret a Súlyos színében */
 .pulse-prow.pl-row.loud[data-s='severe'] {
-  border-color: rgba(207, 44, 85, 0.45);
+  border-color: var(--pulse-severe-line);
 }
 .pulse-prow.pl-row.loud[data-s='severe']:hover {
-  border-color: rgba(207, 44, 85, 0.75);
+  border-color: var(--pulse-severe-line-hover);
 }
 .pl-plist {
   background: var(--pulse-card);
@@ -308,7 +308,7 @@
   white-space: nowrap;
 }
 .pl-row .c-chev {
-  color: #7b736a;
+  color: var(--pulse-ink-4);
   display: flex;
 }
 .pl-row:hover .c-chev {

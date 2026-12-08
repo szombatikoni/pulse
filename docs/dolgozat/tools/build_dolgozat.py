@@ -70,6 +70,12 @@ MELLEKLET = re.compile(r"^([A-Z])\. melléklet: \S")
 MELLEKLET_GYANUS = re.compile(r"(?i)^[A-Z]\.? ?melléklet")
 # a forrásfájl fejlécének kulcssora, pl. „**Cím:** …”
 KULCSSOR = re.compile(r"^\*\*[^*]+:\*\*")
+# ábrasor: ![Aláírás](kep.png), azonosítóval ![Aláírás](kep.png){#abra:kulcs}, az
+# azonosító után szélességgel ![Aláírás](kep.png){#abra:kulcs width=60%}; a kódblokkon
+# kívüli, „![”-vel kezdődő, de ennek nem megfelelő sor miatt a generálás megáll
+ABRA = re.compile(r"^!\[(.*)\]\((.+?)\)(\{#(abra:[\w-]+)(?: width=(\d+%))?\})?\s*$")
+# a feloldatlan ábrahivatkozás jele a kimenetben (lásd szamoz, abra_hiv)
+FELOLDATLAN = re.compile(r"\[\?\?(abra:[^\]]*)\]")
 
 
 def include(m):
@@ -113,12 +119,14 @@ def forrasok():
     return f
 
 
-def szamoz(t):
+def szamoz(t, hol=None):
     """Fejezet- és ábraszámozás, ábrahivatkozások; a kódblokkok érintetlenek.
     Számozott 1. szintű cím: 1., 2. ...; az ábrák fejezetszám.sorszám alakúak.
     Melléklet (MELLEKLET minta): a fejezetszám helyén a melléklet betűje áll.
     Más számozatlan 1. szintű cím (Motiváció, Irodalomjegyzék stb.) nem nullázza
-    a számlálókat. Visszaadja a szöveget és az ábrakulcs -> szám szótárat."""
+    a számlálókat. A hibás ábrasor (ABRA minta) miatt megáll; a hol(sor) függvény,
+    ha megadták, a sort tartalmazó fájl nevét adja a hibaüzenethez.
+    Visszaadja a szöveget és az ábrakulcs -> szám szótárat."""
     out, h1, h2, h3, abra = [], 0, 0, 0, 0
     betu = None   # a melléklet betűje, ha éppen mellékletben vagyunk
     betuk = []    # az eddigi mellékletek betűi (A, B, C sorrend ellenőrzéséhez)
@@ -165,7 +173,14 @@ def szamoz(t):
                     h3 += 1; szam = f"{fej}.{h2}.{h3}."
             out.append(f"{m.group(1)} {szam} {cim} {{-}}"); continue
         # Az azonosító után szélesség is megadható: {#abra:kulcs width=60%}
-        m = re.match(r"^!\[(.*)\]\((.+?)\)(\{#(abra:[\w-]+)(?: width=(\d+%))?\})?\s*$", s)
+        m = ABRA.match(s)
+        if not m and s.startswith("!["):
+            # különben szám nélkül menne át, a rá mutató hivatkozás pedig [??…] lenne
+            honnan = hol(s) if hol else None
+            sys.exit(f"Hibás ábrasor{f' ({honnan})' if honnan else ''}: „{s}”. Az elvárt alak: "
+                     "„![Aláírás](kep.png)”, „![Aláírás](kep.png){#abra:kulcs}” vagy "
+                     "„![Aláírás](kep.png){#abra:kulcs width=60%}” (egy szóköz, a szélesség "
+                     "százalékban, azonosító nélkül szélesség nem adható meg).")
         if m:
             abra += 1
             if betu:
@@ -196,6 +211,15 @@ def szamoz(t):
     return t, abrak
 
 
+def feloldatlan(t):
+    """A kimenő szövegben nem maradhat feloldatlan ábrahivatkozás ([??abra:kulcs]):
+    elgépelt vagy hiányzó ábrakulcs esetén a generálás megáll."""
+    kulcsok = sorted(set(FELOLDATLAN.findall(t)))
+    if kulcsok:
+        sys.exit("Feloldatlan ábrahivatkozás: " + ", ".join("@" + k for k in kulcsok)
+                 + ". Nincs ilyen azonosítójú ábra ({#abra:kulcs}), vagy az ábrasor hibás.")
+
+
 def hivatkozas(t, f):
     """Forráshivatkozások: [@a] vagy [@a; @b] -> [1] / [1, 2]. A sorszám a teljes
     szövegbeli első előfordulás szerint alakul, és az irodalomjegyzék csak ezután
@@ -222,6 +246,7 @@ def onellenorzes():
     minta = "\n".join([
         "# Motiváció {-}",
         "![Bevezető kép](a.png){#abra:m}",
+        "![Széles](a.png){#abra:x width=60%}",
         "# Első",
         "## Alfejezet",
         "![Egy](a.png){#abra:egy}",
@@ -250,12 +275,13 @@ def onellenorzes():
     ])
     t, abrak = szamoz(minta)
     t, sorrend = hivatkozas(t, {"x": "X forrás", "y": "Y forrás"})
-    vart_abrak = {"abra:m": "1.", "abra:egy": "1.1.", "abra:ketto": "2.1.",
+    vart_abrak = {"abra:m": "1.", "abra:x": "2.", "abra:egy": "1.1.", "abra:ketto": "2.1.",
                   "abra:ma": "A.1.", "abra:ma2": "A.2.", "abra:mb": "B.1."}
     hibak = []
     if abrak != vart_abrak:
         hibak.append(f"ábraszámok: {abrak}")
     for resz in ["# 1. Első {-}", "## 1.1. Alfejezet {-}", "# 2. Második {-}",
+                 "![2. ábra – Széles](a.png){width=60%}",   # a szélesség átmegy
                  "![2.2. ábra – Aláírás](a.png)",   # számozatlan cím nem nulláz
                  "# A. melléklet: Részletek {-}", "## A.1. Táblák {-}", "### A.1.1. Al {-}",
                  "![A.1. ábra – Melléklet A](a.png)", "![B.1. ábra – Melléklet B](a.png)",
@@ -295,6 +321,22 @@ def onellenorzes():
     if megall(szamoz, "# Elektronikus melléklet {-}\n# Mellékletek {-}"):
         hibak.append("hamis riasztás a nem melléklet címekre")
 
+    # hibás ábrasor: a generálás megáll (kódblokkban nem)
+    for rossz in ["![Kép](a.png){#abra:k width=10cm}",   # a szélesség nem százalék
+                  "![Kép](a.png){width=60%}",            # szélesség azonosító nélkül
+                  "![Kép](a.png){#abra:k  width=60%}",   # két szóköz
+                  "![Kép](a.png){#kep}",                 # nem abra: azonosító
+                  "![Kép](a.png) szöveg"]:
+        if not megall(szamoz, rossz):
+            hibak.append(f"nem állt meg: {rossz!r}")
+    if megall(szamoz, "```\n![Kép](a.png){width=60%}\n```"):
+        hibak.append("hamis riasztás a kódblokkban álló ábrasorra")
+    # feloldatlan ábrahivatkozás: a generálás megáll
+    if not megall(feloldatlan, szamoz("# Egy\nLásd az @abra:nincs.")[0]):
+        hibak.append("nem állt meg a feloldatlan ábrahivatkozásnál")
+    if megall(feloldatlan, t):
+        hibak.append("hamis riasztás feloldatlan ábrahivatkozásra")
+
     # include: csak a fejléc esik ki, a „**Példa: …**” bekezdés megmarad
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -326,20 +368,26 @@ def onellenorzes():
 
 
 def main(vazlat):
-    szoveg = []
+    fajlok = []   # (fájlnév, szöveg az include-okkal), a hibaüzenetek helymegadásához
     for nev, kesz in FEJEZETEK:
         if kesz or vazlat:
-            szoveg.append((D / nev).read_text(encoding="utf-8-sig"))
-    t = "\n\n".join(szoveg)
-    t = re.sub(r"\{\{include ([^}]+)\}\}", include, t)
+            szoveg = (D / nev).read_text(encoding="utf-8-sig")
+            fajlok.append((nev, re.sub(r"\{\{include ([^}]+)\}\}", include, szoveg)))
+    t = "\n\n".join(szoveg for _, szoveg in fajlok)
     if not vazlat:
         # A „> **Jóváhagyandó…**" blokkok belső jegyzetek, a leadott változatba nem kellenek.
         t = re.sub(r"(?m)^> \*\*Jóváhagyandó.*\n(?:>.*\n)*\n?", "", t)
 
-    t, abrak = szamoz(t)
+    def hol(sor):
+        """Az első fájl neve, amelyben a sor előfordul (include-dal behúzott sornál
+        az include-ot tartalmazó fejezeté)."""
+        return next((nev for nev, szoveg in fajlok if sor in szoveg.splitlines()), None)
+
+    t, abrak = szamoz(t, hol)
     t, sorrend = hivatkozas(t, forrasok())
     t = t.replace("{{oldaltores}}", OLDALTORES)
     t = t.replace("{{tartalomjegyzek}}", TOC_JEL)
+    feloldatlan(t)
 
     BUILD.mkdir(exist_ok=True)
     md = BUILD / "PULSE_szakdolgozat.md"

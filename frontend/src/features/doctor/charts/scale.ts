@@ -108,6 +108,50 @@ export const BAND_STATUS: Record<string, PatientStatus> = {
   critical: 'severe',
 }
 
+/** A pontsor szakaszokra bontva: új szakasz kezdődik, ha két egymást követő mérés
+ * között több nap telt el, mint a `gap`. A vonal a szakaszok között megszakad, hogy
+ * az adathiányos időszakot ne kösse át folytonosnak látszó görbe. */
+export function splitSegments<P extends { t: Date }>(pts: P[], gap: number, now: Date): P[][] {
+  const segs: P[][] = []
+  let cur: P[] = []
+  pts.forEach((p, i) => {
+    if (i && daysAgo(pts[i - 1].t, now) - daysAgo(p.t, now) > gap) {
+      segs.push(cur)
+      cur = []
+    }
+    cur.push(p)
+  })
+  if (cur.length) segs.push(cur)
+  return segs
+}
+
+/** Melyik pont kapja az egyetlen értékfeliratot („186/104”): a súlyos mérések közül
+ * a legnagyobb szisztolés értékű, amelynél a szisztolés lépte át a súlyos határt; ha
+ * ilyen nincs (csak a diasztolés miatt súlyos), a legnagyobb diasztolés értékű súlyos
+ * mérés. Egyezésnél a legutóbbi (a pontok időrendben jönnek). -1, ha nincs súlyos
+ * mérés. A többi súlyos pont kiemelt színű marad, az értéke a tooltipben látszik. */
+export function sevLabelIndex(
+  pts: { sys: number; dia: number }[],
+  kinds: { sys: string; dia: string }[],
+): number {
+  const pick = (ok: (i: number) => boolean, value: (i: number) => number) => {
+    let best = -1
+    pts.forEach((_, i) => {
+      if (ok(i) && (best < 0 || value(i) >= value(best))) best = i
+    })
+    return best
+  }
+  const bySys = pick(
+    (i) => kinds[i].sys === 'sev',
+    (i) => pts[i].sys,
+  )
+  if (bySys >= 0) return bySys
+  return pick(
+    (i) => kinds[i].dia === 'sev',
+    (i) => pts[i].dia,
+  )
+}
+
 /** A határok felirata: a közepesek egy csoportban („140/90"), a súlyosak külön. */
 export function thresholdGroups(thresholds: Threshold[]) {
   const values = (kind: 'mod' | 'sev') =>

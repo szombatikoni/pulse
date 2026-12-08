@@ -1,7 +1,13 @@
 /* ---------- Felületterv, 2026-10-30 (docs/design/felulet_2026-10-30) ----------
-   Csak sötét téma, meleg szürke rétegek. A kártya egy árnyalattal világosabb a
-   háttérnél, a határt hajszálvonal adja. Szín csak jelentéssel: akció, státusz,
-   határérték. Ember = serif (nevek, oldalcímek), adat = groteszk. */
+   Meleg szürke rétegek. A kártya egy árnyalattal világosabb a háttérnél (világos
+   témában: a kártya a legvilágosabb), a határt hajszálvonal adja. Szín csak
+   jelentéssel: akció, státusz, határérték. Ember = serif (nevek, oldalcímek), adat =
+   groteszk.
+
+   Két téma: az alap a sötét (:root); a világos a <html data-mantine-color-scheme="light">
+   alatt írja felül ugyanezeket a tokeneket (a jóváhagyott világos paletta, 2026-12).
+   Az attribútumot az index.html szkriptje az első kirajzolás előtt, utána a Mantine
+   színséma-kezelője állítja. A státuszszínek mindkét témában azonosak. */
 :root {
   --pulse-bg: #1a1816;
   --pulse-sunk: #141210;
@@ -9,21 +15,76 @@
   --pulse-raised: #2a2724;
   --pulse-fill: #3a3531; /* semleges, teli másodlagos gomb */
   --pulse-fill-hover: #46403b;
+  --pulse-on-fill: #ffffff; /* felirat és jel a semleges kitöltésen */
   --pulse-line: #2f2b27;
   --pulse-line-2: #413b36;
+  --pulse-input-line: #413b36; /* a beviteli mezők kerete */
   --pulse-ink-1: #f4efe9;
   --pulse-ink-2: #d6cec5;
   --pulse-ink-3: #aaa198;
+  --pulse-ink-4: #7b736a;
   --pulse-accent: #f2ede6; /* a fő gomb: teli törtfehér */
   --pulse-accent-hover: #ffffff;
   --pulse-on-accent: #141210;
   --pulse-severe: #cf2c55;
+  --pulse-severe-line: rgba(207, 44, 85, 0.45); /* a Súlyos sor halvány kerete */
+  --pulse-severe-line-hover: rgba(207, 44, 85, 0.75);
+  --pulse-severe-text: #ff9fb4; /* hibaszöveg a hátteren (nem címke) */
   --pulse-warn: #b88300;
   --pulse-warn-pill: #9a6c00; /* a teli címkén: fehér felirat 4,6:1 */
   --pulse-nodata: #7a736b;
   --pulse-handled: #3d74c2;
   --pulse-ok: #2e8540;
+  --pulse-on-status: #ffffff; /* jel és szó a teli státuszszínen */
+  --pulse-grid: #2e2a26;
+  --pulse-data: #d6cec5;
+  --pulse-tip: #0e0d0c;
+  --pulse-done: #5a534c;
+  --pulse-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --pulse-shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --pulse-selection: rgba(242, 237, 230, 0.16);
+  --pulse-focus-ring: rgba(242, 237, 230, 0.12);
+  --pulse-flash: rgba(229, 72, 77, 0.16); /* az épp mentett sor felvillanása */
+  --pulse-count-on-accent: rgba(20, 18, 16, 0.14); /* számláló az aktív menüponton */
+  --pulse-track: #2a2724; /* a haladásjelző üres szakasza (= raised) */
   --pulse-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+}
+/* Világos téma: a jóváhagyott világos paletta. Ahol a palettában nincs megfelelő
+   (rámutatás, tooltip, árnyék, kijelölés, kész lépés, hibaszöveg), a meglévő
+   tokenekből levezetve. */
+:root[data-mantine-color-scheme='light'] {
+  --pulse-bg: #f4f1ec;
+  --pulse-sunk: #ebe6df;
+  --pulse-card: #fdfcfa;
+  --pulse-raised: #f0ebe4;
+  --pulse-fill: #e3ddd4;
+  --pulse-fill-hover: #d8d1c7;
+  --pulse-on-fill: #1a1816;
+  --pulse-line: #e0dad1;
+  --pulse-line-2: #c9c1b6;
+  --pulse-input-line: #8a8279;
+  --pulse-ink-1: #1a1816;
+  --pulse-ink-2: #3d3833;
+  --pulse-ink-3: #655e56;
+  --pulse-ink-4: #766f66;
+  --pulse-accent: #221f1c; /* a fő gomb itt sötét, világos felirattal */
+  --pulse-accent-hover: #3d3833;
+  --pulse-on-accent: #f7f3ed;
+  --pulse-severe-line: rgba(207, 44, 85, 0.55);
+  --pulse-severe-line-hover: rgba(207, 44, 85, 0.85);
+  --pulse-severe-text: #b3204a; /* 6,4:1 a kártyán */
+  --pulse-warn: #9a6c00;
+  --pulse-grid: #ece7df;
+  --pulse-data: #3d3833;
+  --pulse-tip: #ffffff;
+  --pulse-done: #8a8279;
+  --pulse-shadow: 0 12px 32px rgba(26, 24, 22, 0.16);
+  --pulse-shadow-lg: 0 30px 80px rgba(26, 24, 22, 0.22);
+  --pulse-selection: rgba(34, 31, 28, 0.14);
+  --pulse-focus-ring: rgba(34, 31, 28, 0.12);
+  --pulse-flash: rgba(207, 44, 85, 0.12);
+  --pulse-count-on-accent: rgba(247, 243, 237, 0.18);
+  --pulse-track: #e3ddd4;
 }
 
 body {
@@ -35,7 +96,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 ::selection {
-  background: rgba(242, 237, 230, 0.16);
+  background: var(--pulse-selection);
 }
 .mantine-Title-root {
   color: var(--pulse-ink-1);
@@ -51,6 +112,10 @@ body {
    semleges szürke, fehér felirattal; a harmadlagos csak szöveg. */
 .mantine-Button-root {
   font-weight: 600;
+  /* Egyforma gombok (2026-12, a jóváhagyott terv .btn szabálya): a szélesség ne a
+     felirat hosszától függjön. A fő, a másodlagos és a csak szöveges gomb is kapja;
+     az ikongomb (ActionIcon) külön elem, arra nem vonatkozik. */
+  min-width: 6.5em;
 }
 .mantine-Button-root:not([data-variant]) {
   /* a Mantine a változót a gombon soron belül fehérre állítja, ezért !important */
@@ -62,7 +127,7 @@ body {
 }
 .mantine-Button-root:not([data-variant])[data-disabled] {
   background: var(--pulse-raised);
-  color: var(--mantine-color-dark-3);
+  color: var(--pulse-ink-4);
 }
 
 /* Státusz: teli kör, fehér jel (StatusIcon); teli címke (StatusLabel). */
@@ -71,16 +136,21 @@ body {
   place-items: center;
   flex: none;
   border-radius: 50%;
-  color: #fff;
+  color: var(--pulse-on-status);
 }
 .pulse-pill {
   display: inline-flex;
   align-items: center;
+  /* Egyforma címkék (2026-12): a leghosszabb felirathoz (Adathiány, angolul
+     Attention) mért közös szélesség, a jel és a szó középre zárva. */
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 8.4em;
   gap: 6px;
   height: 28px;
   padding: 0 12px 0 5px;
   border-radius: 999px;
-  color: #fff;
+  color: var(--pulse-on-status);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -92,7 +162,7 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pulse-on-status);
 }
 
 /* Keret: oldalsáv, telefonon felső sáv */
@@ -182,15 +252,16 @@ body {
   place-items: center;
   border-radius: 999px;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
   font-size: 11.5px;
   font-weight: 700;
 }
 .pulse-count.hot {
   background: var(--pulse-severe);
+  color: var(--pulse-on-status);
 }
 .pulse-nav a.active .pulse-count:not(.hot) {
-  background: rgba(20, 18, 16, 0.14);
+  background: var(--pulse-count-on-accent);
   color: var(--pulse-on-accent);
 }
 .pulse-me {
@@ -208,11 +279,12 @@ body {
   gap: 10px;
   min-width: 0;
 }
-/* Kijelentkezés: jel és szó, a teljes szélességben (UAT-javítás). */
-.pulse-me-logout.mantine-Button-root {
-  width: 100%;
-}
-.pulse-topbar-logout.mantine-Button-root {
+/* Kijelentkezés: jel és szó, a sor maradék szélességében (UAT-javítás); mellette a
+   témaváltó. Telefonon a felső sáv jobb szélén ugyanez a kettő. */
+.pulse-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
 }
 .pulse-avatar {
@@ -223,7 +295,7 @@ body {
   flex: none;
   border-radius: 50%;
   background: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
   font-size: 12.5px;
   font-weight: 700;
 }
@@ -272,7 +344,7 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--mantine-color-dark-5);
+  border-top: 1px solid var(--pulse-fill);
 }
 .pulse-history li {
   display: grid;
@@ -280,15 +352,15 @@ body {
   gap: 12px;
   align-items: baseline;
   padding: 8px 4px;
-  border-bottom: 1px solid var(--mantine-color-dark-5);
+  border-bottom: 1px solid var(--pulse-fill);
   transition: background-color 1s ease;
 }
 .pulse-history li.flash {
-  background: rgba(229, 72, 77, 0.16);
+  background: var(--pulse-flash);
 }
 .pulse-history .tm,
 .pulse-history .ty {
-  color: var(--mantine-color-dark-2);
+  color: var(--pulse-ink-3);
   font-size: 14px;
 }
 .pulse-history .vl {
@@ -298,7 +370,7 @@ body {
 .pulse-history .unit {
   font-weight: 400;
   font-size: 13px;
-  color: var(--mantine-color-dark-2);
+  color: var(--pulse-ink-3);
 }
 
 /* Felülírt (javított) mérés (M3, A7): szürkén, áthúzott értékkel, „javítva” címkével. */
@@ -336,7 +408,7 @@ body {
 }
 
 .pulse-task-missed {
-  border-top: 1px solid var(--mantine-color-dark-5);
+  border-top: 1px solid var(--pulse-fill);
   padding-top: 8px;
 }
 
@@ -350,20 +422,22 @@ body {
   border-color: var(--pulse-line);
 }
 .mantine-AppShell-header {
-  background-color: var(--mantine-color-dark-8);
+  background-color: var(--pulse-sunk);
   border-bottom-color: transparent;
 }
-.mantine-Button-root[data-variant='default'] {
+.mantine-Button-root[data-variant='default'],
+.mantine-ActionIcon-root[data-variant='default'] {
   border-color: transparent;
   background-color: var(--pulse-fill);
-  color: #fff;
+  color: var(--pulse-on-fill);
 }
-.mantine-Button-root[data-variant='default']:hover {
+.mantine-Button-root[data-variant='default']:hover,
+.mantine-ActionIcon-root[data-variant='default']:hover {
   background-color: var(--pulse-fill-hover);
 }
 .mantine-Button-root[data-variant='default'][aria-pressed='true'] {
-  background-color: var(--mantine-color-dark-5);
-  box-shadow: inset 0 -2px 0 var(--mantine-color-dark-0);
+  background-color: var(--pulse-fill);
+  box-shadow: inset 0 -2px 0 var(--pulse-ink-1);
 }
 /* A riasztást kiváltó mérés jele az orvosi előzményekben. */
 .pulse-history .vl .over {
@@ -375,16 +449,16 @@ body {
   vertical-align: middle;
 }
 
-/* Tooltip (felületterv .tip): sötét réteg hajszálkerettel. A Mantine Tooltip a
-   components/Tip.tsx-ből kapja ezt az osztályt. A --pulse-tip és a --pulse-ink-4 a
-   patientDetail.css :root-jában van; az oldalak nincsenek külön töltve (nincs lazy
-   import), így a build egyetlen CSS-fájljában mindenhol elérhetők. */
+/* Tooltip (felületterv .tip): sötét témában mélyebb réteg, világosban a kártyánál is
+   világosabb, hajszálkerettel. A Mantine Tooltip a components/Tip.tsx-ből kapja ezt az
+   osztályt. A --pulse-tip a fenti tokenek között van (a világos téma miatt került át
+   a patientDetail.css-ből). */
 .pulse-tip {
   padding: 9px 11px;
   border-radius: 9px;
   background: var(--pulse-tip);
   border: 1px solid var(--pulse-line-2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--pulse-shadow);
   color: var(--pulse-ink-2);
   font-size: 12.5px;
   line-height: 1.4;
@@ -410,4 +484,33 @@ body {
 .pulse-info:focus-visible {
   background: var(--pulse-raised);
   color: var(--pulse-ink-1);
+}
+
+/* ---------- Világos téma: a Mantine-elemek (2026-12) ----------
+   A beviteli mező háttere a lap háttere, a kerete a terv mezőkerete (3:1 fölött a
+   kártyán). A Mantine a saját változóit a színséma-attribútum alatt állítja, ezért a
+   felülírás is ott, erősebb kiválasztóval. A sötét téma mezői változatlanok. */
+:root[data-mantine-color-scheme='light'] .mantine-Input-wrapper[data-variant='default'] {
+  --input-bg: var(--pulse-bg);
+  --input-bd: var(--pulse-input-line);
+}
+
+/* A bejelölt jelölőnégyzet és rádiógomb az akciószínnel tölt ki; a jel ezért az
+   akciószín feliratszínét kapja (a Mantine fehérje a törtfehér kitöltésen nem látszik). */
+.mantine-Checkbox-icon,
+.mantine-Radio-icon {
+  color: var(--pulse-on-accent);
+}
+
+/* Témaváltó: a kijelentkezés mellett (oldalsáv, telefonon a felső sáv) és a
+   belépőoldal sarkában. */
+.pulse-me-actions {
+  display: flex;
+  gap: 8px;
+}
+.pulse-me-actions .pulse-me-logout.mantine-Button-root {
+  flex: 1;
+}
+.pulse-theme-toggle {
+  flex: none;
 }

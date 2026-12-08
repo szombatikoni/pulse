@@ -328,7 +328,8 @@ export function MeasurementForm({
                 onPasteCapture={isBp ? onBpPaste : undefined}
                 // A teendők kártyájáról (pl. „Pótlás”) érkezve rögtön ide kerül a fókusz.
                 autoFocus={i === 0 && (!!preset || !!correction)}
-                // Az egység a mező jobb szélén látszik; a felolvasó a címkében is hallja.
+                // Az egység a mező jobb szélén látszik (vérnyomásnál egyszer, a két mező
+                // alatt); a felolvasó a címkében is hallja.
                 label={
                   <>
                     {label}
@@ -336,11 +337,13 @@ export function MeasurementForm({
                   </>
                 }
                 rightSection={
-                  <Text size="sm" c="dimmed" pr="xs">
-                    {unit}
-                  </Text>
+                  isBp ? undefined : (
+                    <Text size="sm" c="dimmed" pr="xs">
+                      {unit}
+                    </Text>
+                  )
                 }
-                rightSectionWidth={68}
+                rightSectionWidth={isBp ? undefined : 68}
                 rightSectionPointerEvents="none"
                 classNames={{ input: 'pulse-input-big', label: 'pulse-field-label' }}
                 hideControls
@@ -364,6 +367,13 @@ export function MeasurementForm({
             </Fragment>
           )
         })}
+        {/* Vérnyomás: a közös mértékegység egyszer, a két mező alatt (felületterv,
+            2026-12). A felolvasó a mezők címkéjében hallja, ezért itt rejtett. */}
+        {isBp && type && (
+          <span className="pulse-bp-unit" aria-hidden="true">
+            {unitLabel(t, type.components[0].unit)}
+          </span>
+        )}
       </div>
       {/* A mérés ideje balra, a Mentés vele egy sorban a jobb szélen (a fő gomb
             mindig a terület jobb szélén áll). */}

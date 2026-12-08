@@ -24,6 +24,9 @@ export const hu = {
     logout: 'Kijelentkezés',
     openMenu: 'Menü megnyitása',
     nav: 'Menü',
+    // A témaváltó gomb hozzáférhető neve: azt mondja, mire vált.
+    toLight: 'Váltás világos témára',
+    toDark: 'Váltás sötét témára',
   },
   // Lejárt munkamenet: újrabelépés helyben (M3, A8 D3).
   session: {
@@ -150,8 +153,8 @@ export const hu = {
       noBp: 'Ebben az időszakban nincs vérnyomásmérés.',
       noneInRange: 'Nincs mérés ebben az időszakban.',
       noSubmissionInRange: 'Nincs kitöltés ebben az időszakban.',
-      systolicDot: 'Szisztolés (felső pont)',
-      diastolicDot: 'Diasztolés (alsó pont)',
+      systolicLine: 'Szisztolés (felső vonal)',
+      diastolicLine: 'Diasztolés (alsó vonal)',
       modLimit: '{{value}}, közepes határ',
       limitsUnavailable: 'A határvonalak most nem tölthetők be.',
       sevLimit: '{{value}}, súlyos határ',
