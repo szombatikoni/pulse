@@ -7,7 +7,7 @@ bizonyítékok a backend tesztfájljai (`backend/tests/`) és a böngészős
 folyamattesztek (`e2e/`, hat fájlban 34 teszt). A táblázatok sorszámai a fő
 fájlra (`m2_folyamatok.spec.ts`) hivatkoznak, amely a felületen 18 lépésben
 viszi végig a folyamatokat. A NICE-panelt (5 teszt), a kérdőívszerkesztőt
-(3 teszt), a megjegyzést és a küszöbvonalat (3 teszt) az admin felületet (2 teszt) és a témaváltót (3 teszt) külön fájl ellenőrzi. Az első hat lépés a mérés és a kérdőív
+(3 teszt), a megjegyzést és a küszöbvonalat (3 teszt), az admin felületet (2 teszt) és a témaváltót (3 teszt) külön fájl ellenőrzi. Az első hat lépés a mérés és a kérdőív
 alapfolyamata, vagyis az
 orvosi lista (1.), a riasztás magyarázata (2.), idegen beteg adatlapja (3.),
 mérés rögzítése (4.), kérdőív kitöltése (5.) és a jelzés az orvosnál (6.). A
@@ -39,7 +39,7 @@ mérésjavítás (17–18.).
 
 | Az. | Követelmény | Állapot | Mi bizonyítja, mi hiányzik |
 |-------|----------------------------|-------------|------------------------------|
-| F9 | Priorizált beteglista öt státusszal (Súlyos, Figyelem, Adathiány, Kezelve, Rendben), egy mondatos indoklással. Sem a lezárás, sem az adathiány nem ad Rendben státuszt. | bemutatható | öt státusz indoklással, státusz szerinti szűréssel, név szerinti kereséssel és a teendők állapotával (`test_status.py`, `test_tasks.py`, `test_alert_lifecycle.py`, böngészős teszt 1., 6. és 15.) |
+| F9 | Priorizált beteglista öt státusszal (Súlyos, Figyelem, Adathiány, Kezelve, Rendben), egy mondatos indoklással. Sem a lezárás, sem az adathiány nem ad Rendben státuszt (egy ismert kivétel: F. melléklet). | bemutatható | öt státusz indoklással, státusz szerinti szűréssel, név szerinti kereséssel és a teendők állapotával (`test_status.py`, `test_tasks.py`, `test_alert_lifecycle.py`, böngészős teszt 1., 6. és 15.) |
 | F10 | A beteg adatlapja: grafikonok küszöbvonalakkal, mérések, kitöltések, riasztások magyarázattal, megjegyzések. | bemutatható | a riasztások magyarázattal és idővonallal, a teendők teljesítése, a mérések (a riasztást kiváltók jelölve), a kitöltések és a grafikonok a szabályok határvonalaival kész (böngészős teszt 2. és 6.), a megjegyzés (`test_notes_api.py`), a grafikon küszöbvonala és a megjegyzés a felületen (böngészős teszt `m3_a8_megjegyzes.spec.ts`) |
 | F11 | Négy, betegenként paraméterezhető szabálytípus (egyszeri küszöbátlépés, időablakos ismétlődés, kérdőív-pontszám határa vagy romló trendje, elmaradt adatküldés). | bemutatható | mind a négy típus és a beállító felület (`test_rules.py`, `test_rule_types.py`, `test_questionnaires.py`, `test_rules_api.py`, böngészős teszt 11. és 12.) |
 | F12 | Minden szabálymódosítás új, megváltoztathatatlan verziót hoz létre, a riasztás a keletkezéskori verzióra hivatkozik. | bemutatható | az adatbázisban triggerrel védve (`test_rules.py`), a módosítás a felületről új verziót hoz létre (`test_rules_api.py`, böngészős teszt 11.) |
@@ -69,7 +69,7 @@ mérésjavítás (17–18.).
 | NF1 | Biztonság: JWT-alapú hitelesítés, hashelt jelszó, szerveroldali jogosultság, célzott tesztekkel. | bemutatható | Argon2-hash, `test_security.py`, `test_auth_api.py`, `test_access.py`, valamint a követelményekből függetlenül írt tesztek (`independent_*`) |
 | NF2 | Auditálhatóság: a verziók megváltoztathatatlanok, a riasztásokhoz teljes eseménytörténet tartozik. | bemutatható | a verziók és az események adatbázis-triggerrel védettek (`test_rules.py`, `test_questionnaires.py`), a riasztás-életút minden váltása esemény (`test_alert_lifecycle.py`) |
 | NF3 | Tesztelés: pytest, legalább 70% lefedettség, kiemelt határesetekkel. | bemutatható | 881 backend-tesztfüggvény (futáskor 1212 eset). A CI 70% alatti lefedettségnél hibát jelez, a böngészős folyamatteszt is a CI-ban fut |
-| NF4 | Teljesítmény: a kiértékelés és a fő végpontok ideje mérve, növekvő adatmennyiségnél. | bemutatható | a mérés eredményei az 5.3. alfejezetben és az F. mellékletben. A listák lekérdezéseinek számát teszt rögzíti (`test_patient_list_queries.py`, `test_alert_list_queries.py`) |
+| NF4 | Teljesítmény: a kiértékelés és a fő végpontok ideje mérve, növekvő adatmennyiségnél. | bemutatható | a mérés eredményei az 5.3. alfejezetben és az F. mellékletben. Azt, hogy a listák lekérdezéseinek száma nem nő a betegszámmal, teszt ellenőrzi (`test_patient_list_queries.py`, `test_alert_list_queries.py`) |
 | NF5 | Telepíthetőség: Docker, GitHub Actions CI/CD, nyilvános demókörnyezet. | bemutatható | Docker és CI kész (a CI a böngészős tesztet a Dockerben indított rendszeren futtatja). A `main` ág változása sikeres CI után automatikusan települ a nyilvános demókörnyezetbe, hiba esetén visszaáll az előző változatra (`deploy.yml`) |
 | NF6 | Dokumentáltság: OpenAPI/Swagger, fejlesztői dokumentáció a repóban. | bemutatható | Swagger (`/api/docs`), a README indítási leírása |
 | NF7 | Nemzetköziesítés: magyar és angol felület. | részben | a felület szövegei kétnyelvűek, nyelvváltó nincs a felületen |
@@ -135,7 +135,7 @@ kettő egyezik-e. Az eredmény nem tárolódik, a státuszt és a riasztásokat 
 változtatja. A grafikonon a szabályok határai szaggatott vonalként, a
 riasztást kiváltó mérések bekarikázva jelennek meg.
 
-![A NICE-panel kiértékelés után és a vérnyomás grafikonja a határvonalakkal](images/kepernyo_08_adatlap_nice_grafikon.png){#abra:kep_nice}
+![A NICE-panel kiértékelés után és a vérnyomás grafikonja a határvonalakkal](images/kepernyo_08_adatlap_nice_grafikon.png){#abra:kep_nice width=85%}
 
 A Riasztások oldal (@abra:kep_riasztasok) az orvos összes betegének nyitott
 riasztásait mutatja egy listában, elöl a súlyosabbal, állapot szerint
@@ -290,7 +290,8 @@ használja, mert ott az eredeti értéknek is látszania kell.
 A státusz számított érték (lásd a 3.1.
 alfejezetet). Az Adathiányhoz a rendszernek előírásonként a legutóbbi lezárt
 alkalmat kell ismernie (`backend/app/services/status.py`,
-`latest_closed_occurrences`).
+`latest_closed_occurrences_by_patient`, itt egy betegre egyszerűsítve, a
+letiltott időszakot kizáró feltétel nélkül).
 
 ```python
 today = now.astimezone(settings.tz).date()
@@ -674,7 +675,7 @@ esetként jelennek meg, ezért a lefuttatott esetek száma ennél nagyobb.
 | pytest | demóadat, a 3. fejezet dátumozott példái | `test_seed`, `test_dated_examples` | 29 |
 | pytest | a kiértékelés regressziós tesztje | `test_evaluation` | 21 |
 | pytest | **összesen** | | **881** |
-| node --test | CQL-szolgáltatás | `integration/` | 38 |
+| `node --test` | CQL-szolgáltatás | `integration/` | 38 |
 | Playwright | böngészős folyamatok | `e2e/tests/`, hat fájl | 34 |
 
 **A jogosultság tesztjei**
@@ -731,20 +732,19 @@ viszont Rendben vagy Kezelve volt. Itt a kódot igazítottam a dolgozathoz. A
 megmaradt eltérés szóhasználati. Az alkalom-táblázat 3. sora a határidő után
 „elmulasztva" állapotot ír, a kódban viszont ez az alkalom a pótlási idő
 végéig esedékes, és csak utána lesz végleg elmulasztott. A státusz ilyenkor
-már a dolgozat szerint Adathiány. Ez az eltérés nyitott, vagy a 3.2.
-alfejezet szövege, vagy a kód változik.
+már a dolgozat szerint Adathiány. Ezt ismert szóhasználati eltérésként hagytam
+meg, a tesztben `xfail` jelöli.
 
 **Ismert hibák és korlátok**
 
 A tesztek és az átnézések nem szüntettek meg minden eltérést. Az alábbiak a
-mai állapotban is fennállnak. A javításuk a véglegesítés része, vagy ismert
-korlátként maradnak.
+mai állapotban is fennállnak. Ezek a leadott állapot ismert korlátai.
 
 | Terület | Jelenség |
 |--------------|-----------------------------------------------------------|
 | Követési terv | Ha az orvos egy ma véget érő előírást a mai határidő után vesz fel, a beteg azonnal Adathiányt kap, mert az előírás egyetlen alkalma már lejárt. |
 | Követési terv | Ha az orvos módosításkor korábbra hozza a határidőt, és az új határidő aznap már elmúlt, a beteg azonnal Adathiányt kap, akkor is, ha a régi határidőhöz képest nem késett. |
-| Státusz | Egy lejárt előírás el nem végzett utolsó alkalma éjfélkor kikerül a státuszból, a beteg adat nélkül Rendbenre vált, pedig az alkalom még pótolható. |
+| Státusz | Egy lejárt előírás el nem végzett utolsó alkalma éjfélkor kikerül a státuszból, innentől a 7 napos frissesség dönt, így a beteg az elmaradt alkalom ellenére Rendben lehet, pedig az alkalom még pótolható. |
 | Felület | A még pótolható alkalmat a felület „Elmulasztott alkalom" felirattal mutatja, holott a rendszerben az elmulasztott a végleges állapot. |
 | Kérdőívszerkesztő | Nem figyelmeztet nem mentett módosításra, más oldalra lépve vagy a lapot bezárva a módosítás elvész. A mentés visszajelzése a további szerkesztés közben is látszik. Az azonos feliratú válaszok tiltása másképp kódolt vagy láthatatlan karakterekkel megkerülhető. |
 | API | A nem létező erőforrásra adott válasz nem egységes, a betegnél, a riasztásnál és a szabálynál 403, az előírásnál és a kérdőívnél 404. Idegen adatot ez nem fed fel, mert az előírást a rendszer csak a beteghez való hozzáférés ellenőrzése után keresi meg. |

@@ -113,7 +113,7 @@ csomagot használom Argon2 algoritmussal (részletesen a 3.7.1. szakasz).
 | Statikus build nginx-szel | Fejlesztői szerver a konténerben | Éles környezetben is így futna. Egyetlen cím, nincs CORS. |
 | Háttérfolyamat külön konténerben | Időzítő a webszerver folyamatában | Független a webszerver újraindításától és példányszámától. |
 | uv | pip és `requirements.txt` | A lockfájl minden csomag pontos verzióját rögzíti, így a telepítés bárhol ugyanaz. |
-| Mantine | MUI | A lekerekítés egy beállítással kikapcsolható, a sötét téma beépített. A grafikonok végül saját SVG-rajzok lettek, a Mantine Recharts-alapú grafikonjai helyett. |
+| Mantine | MUI | A megjelenés (sarkok, színek, betűk) egy helyen állítható, a sötét és a világos téma beépített. A grafikonok végül saját SVG-rajzok lettek, a Mantine Recharts-alapú grafikonjai helyett. |
 
 ## Architektúra
 
@@ -181,7 +181,7 @@ ugyanazzal a backend-kóddal. Beállítható időközönként (alapértelmezés
 szerint óránként) létrehozza a soron következő alkalmakat, és
 elmulasztottnak jelöli a lejártakat. Az ellenőrzés egyetlen függvény, amely
 ismételt futtatásra sem hoz létre dupla alkalmat vagy riasztást. Ugyanezt
-hívják a tesztek szimulált idővel és a bemutatón egy kézi indítás. A 15 perces
+hívják a tesztek szimulált idővel és a bemutatón egy kézi indítás. Az eredetileg tervezett 15 perces
 ütem helyett azért lett óránkénti, mert a határidők napi léptékűek. A
 helyességet nem az ütem adja, hanem az, hogy az ellenőrzés ismételhető, és
 kézzel bármikor elindítható.

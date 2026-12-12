@@ -43,7 +43,7 @@ mellett döntöttem. Az első hét így is kódmunka nélkül telt el, ezért ok
 28-án újraütemeztem, és a tartalék elfogyott. Egy tervjavaslat például
 tényként állította, hogy nem kell új adatbázis-migráció, a megvalósításkor
 mégis kellett. Ha újrakezdeném, bővebb becslést adnék, mert jobb, ha a feladat
-előbb készül el, mint fordítva. A becslés különösen nehéz, amikor addig nem
+a tervezettnél előbb készül el. A becslés különösen nehéz, amikor addig nem
 használt technológiát kell alkalmazni, és az utólagos ellenőrzésekre is több
 időt kellett volna szánnom.
 
@@ -53,8 +53,8 @@ egyenként összevetettem őket a tesztekkel. A három eltérésnek egy közös 
 volt. A kódban a státusz csak a pótlási idő lejárta után váltott Adathiányra,
 a leírt szabály szerint már a határidő után. A kódot igazítottam a
 dolgozathoz, mert a szabályokat a témavezetőmmel egyeztetve építettem fel, és
-amit ő elfogadott, azt nem akartam felborítani. Egy szóhasználati eltérés még
-nyitott (4.4.4. szakasz).
+amit ő elfogadott, azt nem akartam felborítani. Egy szóhasználati eltérés
+megmaradt (4.4.4. szakasz).
 
 A kód és a dolgozat közben többször elvált egymástól. Az első
 fejezettervezeteket egy független átnézés vetette össze a kóddal, és például
