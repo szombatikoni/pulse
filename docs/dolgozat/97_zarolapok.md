@@ -26,4 +26,8 @@ Aláírás
 
 # Köszönetnyilvánítás {-}
 
-[KÉSŐBB: a dolgozat véglegesítésekor]
+Köszönöm témavezetőmnek, Dr. Bilicki Vilmosnak a munka során kapott részletes
+visszajelzéseket és a szakmai iránymutatást.
+
+Köszönöm annak az öt résztvevőnek is, akik kipróbálták a rendszert, és az
+észrevételeikkel segítettek jobbá tenni a felületet.

@@ -2,9 +2,9 @@
 
 > **Figyelmeztetés.** A PULSE demonstrációs rendszer, kizárólag mesterséges adatokkal működik, nem orvostechnikai eszköz, és nem pótolja az orvosi döntést. A forgatókönyvek a szoftver viselkedését mutatják, nem klinikai validálás.
 
-Generálva: 2026-11-27; commit: e375f00 (a munkapéldány nem commitolt módosításaival). A fájlt a `backend/evaluation` eszközei írják; kézzel ne szerkeszd.
+Generálva: 2026-12-10; commit: e586504. A fájlt a `backend/evaluation` eszközei írják; kézzel ne szerkeszd.
 
-A mért kódállapot (az eredményfájlokban rögzítve): forgatókönyvek: e375f00 + módosítások; teljesítmény: e375f00 + módosítások; beteglista utána: e375f00 + módosítások, mért kód: munkapéldány; beteglista előtte: e375f00 + módosítások, mért kód: c234004; riasztáslista utána: e375f00 + módosítások, mért kód: munkapéldány; riasztáslista előtte: e375f00 + módosítások, mért kód: e375f00.
+A mért kódállapot (az eredményfájlokban rögzítve): forgatókönyvek: e586504; teljesítmény: e586504; beteglista utána: e586504, mért kód: munkapéldány; beteglista előtte: e586504, mért kód: c234004; riasztáslista utána: e586504, mért kód: munkapéldány; riasztáslista előtte: e586504, mért kód: e375f00.
 
 Újra előállítás (a backend mappából; az adatbázisok a pulse-e2e konténerben):
 
@@ -14,7 +14,7 @@ docker exec pulse-e2e-db-1 psql -U pulse -d postgres -c "CREATE DATABASE pulse_e
 docker exec pulse-e2e-db-1 psql -U pulse -d postgres -c "DROP DATABASE IF EXISTS pulse_eval_perf" -c "CREATE DATABASE pulse_eval_perf"
 
 uv run python -m evaluation.run_scenarios   # forgatókönyvek (kb. 30 mp)
-uv run python -m evaluation.perf            # teljesítmény (kb. 10 perc)
+uv run python -m evaluation.perf            # teljesítmény (kb. 20 perc)
 uv run python -m evaluation.report          # csak ez a fájl és az ábrák
 
 # előtte-utána mérések (a perf után, ugyanazon az adatbázison)
@@ -182,8 +182,8 @@ Az NF4 követelmény szó szerint (docs/M1/02_kovetelmenyek.md, 103-105. sor): �
 
 Mérőkörnyezet:
 
-- mért kód: commit e375f00 (a munkapéldány nem commitolt módosításaival)
-- dátum: 2026-11-27T14:27:19+01:00; gép: Windows-11-10.0.26300-SP0, AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD, 16 logikai mag
+- mért kód: commit e586504
+- dátum: 2026-12-10T20:32:00+01:00; gép: Windows-11-10.0.26300-SP0, AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD, 16 logikai mag
 - Python 3.12.10, SQLAlchemy 2.1.1, FastAPI 0.142.2
 - PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2), 127.0.0.1:5432 (Docker-konténer ugyanazon a gépen)
 - HTTP: folyamaton belüli ASGI-hívás (fastapi.testclient), hálózat nélkül; egy kérés egyszerre (párhuzamos terhelés nincs)
@@ -192,10 +192,10 @@ Mérőkörnyezet:
 Hogyan olvasandók a számok:
 
 - Mindkét szám mást mutat. Az SQL-utasítások száma a lekérdezések szerkezetét (gépfüggetlen: nő-e a betegek vagy riasztások számával); az idő a teljes munkát ezen a gépen (lekérdezések, betöltött és sorosított sorok).
-- Egy üres lekérdezés (`select 1`) oda-vissza ideje ezen a gépen medián 0,61 ms, p95 0,70 ms (n = 500). Az alkalmazás és az adatbázis között itt a Windows-gép és a Docker Desktop konténere áll.
-- A régi beteglista-kódnál (c234004) az idő nagyjából az utasításszámmal arányos: utasításonként 0,83 és 0,87 ms között (medián idő / utasításszám, minden lépcsőn).
-- Az új kódnál (egyszerű kohorsz) az utasításszám 10, 100 és 1000 betegnél 26, 26 és 31, az idő 32,2, 78,3 és 620,7 ms: az idő nem az utasításszámmal, hanem nagyjából a betöltött és sorosított sorok számával nő, 100 és 1000 beteg között betegenként kb. 0,60 ms.
-- Az új kódnál (vegyes kohorsz) az utasításszám 10, 100 és 1000 betegnél 35, 53 és 238, az idő 43,4, 111,9 és 989,6 ms: az idő nem az utasításszámmal, hanem nagyjából a betöltött és sorosított sorok számával nő, 100 és 1000 beteg között betegenként kb. 0,98 ms.
+- Egy üres lekérdezés (`select 1`) oda-vissza ideje ezen a gépen medián 0,57 ms, p95 0,64 ms (n = 500). Az alkalmazás és az adatbázis között itt a Windows-gép és a Docker Desktop konténere áll.
+- A régi beteglista-kódnál (c234004) az idő nagyjából az utasításszámmal arányos: utasításonként 0,77 és 0,93 ms között (medián idő / utasításszám, minden lépcsőn).
+- Az új kódnál (egyszerű kohorsz) az utasításszám 10, 100 és 1000 betegnél 26, 26 és 31, az idő 31,8, 70,7 és 634,2 ms: az idő nem az utasításszámmal, hanem nagyjából a betöltött és sorosított sorok számával nő, 100 és 1000 beteg között betegenként kb. 0,63 ms.
+- Az új kódnál (vegyes kohorsz) az utasításszám 10, 100 és 1000 betegnél 35, 53 és 238, az idő 39,9, 103,2 és 951,3 ms: az idő nem az utasításszámmal, hanem nagyjából a betöltött és sorosított sorok számával nő, 100 és 1000 beteg között betegenként kb. 0,94 ms.
 - A compose-telepítésben (api és db közös Docker-hálózaton) az abszolút értékek mások lesznek.
 - Az író kérések és a háttérfolyamat egy visszagörgetett külső tranzakcióban futnak, így minden ismétlés ugyanazt az adatállapotot látja. A végpont commitja ekkor RELEASE SAVEPOINT (nincs WAL-írás), tehát a commit költsége nincs a számokban.
 
@@ -219,15 +219,15 @@ A zárásos háttérfolyamat-futás előkészítése (nem mért, visszagörgetve
 |---|---|---|---|
 | **SQL-utasítás, beteglista (1. / 2. hívás)** | **26 / 26** | **26 / 26** | **31 / 31** |
 | **SQL-utasítás, riasztáslista** | 12 | 12 | 16 |
-| GET /api/doctor/patients (beteglista) (n = 30; medián / p95) | 29,6 / 32,5 | 65,9 / 98,8 | 546,4 / 579,1 |
-| GET /api/alerts (riasztáslista) (n = 30; medián / p95) | 16,6 / 22,4 | 26,8 / 52,6 | 161,0 / 192,2 |
-| háttérfolyamat, nyugalmi futás (n = 20; medián / p95) | 7,0 / 7,8 | 29,0 / 57,3 | 286,8 / 349,9 |
-| háttérfolyamat, zárással (lásd lent) (n = 20; medián / p95) | 125,2 / 138,2 | 1208,6 / 1287,8 | 11954,0 / 12136,3 |
+| GET /api/doctor/patients (beteglista) (n = 30; medián / p95) | 29,4 / 31,8 | 69,8 / 94,5 | 527,5 / 630,4 |
+| GET /api/alerts (riasztáslista) (n = 30; medián / p95) | 16,0 / 16,8 | 25,3 / 50,0 | 162,5 / 207,1 |
+| háttérfolyamat, nyugalmi futás (n = 20; medián / p95) | 6,9 / 7,3 | 28,2 / 50,1 | 287,9 / 335,3 |
+| háttérfolyamat, zárással (lásd lent) (n = 20; medián / p95) | 125,3 / 138,0 | 1176,5 / 1246,3 | 11730,6 / 12102,8 |
 | a zárásos futás: elmulasztottra zárt alkalom / új riasztás | 20 / 10 | 200 / 100 | 2000 / 1000 |
 | státuszok a listán | Súlyos 1, Figyelem 3, Rendben 6 | Súlyos 10, Figyelem 30, Rendben 60 | Súlyos 100, Figyelem 300, Rendben 600 |
 | riasztás a riasztáslistán | 5 | 44 | 434 |
 | betegek összesen az adatbázisban | 10 | 110 | 1110 |
-| betöltés ideje (mp) | 1,6 | 15,8 | 154,4 |
+| betöltés ideje (mp) | 1,6 | 15,1 | 154,5 |
 
 **Vegyes kohorsz**
 
@@ -235,15 +235,15 @@ A zárásos háttérfolyamat-futás előkészítése (nem mért, visszagörgetve
 |---|---|---|---|
 | **SQL-utasítás, beteglista (1. / 2. hívás)** | **35 / 35** | **53 / 53** | **238 / 238** |
 | **SQL-utasítás, riasztáslista** | 12 | 12 | 14 |
-| GET /api/doctor/patients (beteglista) (n = 30; medián / p95) | 44,5 / 52,0 | 104,5 / 132,7 | 971,8 / 1037,2 |
-| GET /api/alerts (riasztáslista) (n = 30; medián / p95) | 17,4 / 18,1 | 24,7 / 50,5 | 133,9 / 164,3 |
-| háttérfolyamat, nyugalmi futás (n = 20; medián / p95) | 321,9 / 368,4 | 332,3 / 357,1 | 604,7 / 692,1 |
-| háttérfolyamat, zárással (lásd lent) (n = 20; medián / p95) | 422,6 / 473,0 | 1512,8 / 1595,6 | 12231,9 / 12584,5 |
+| GET /api/doctor/patients (beteglista) (n = 30; medián / p95) | 38,8 / 41,2 | 98,3 / 122,1 | 952,6 / 995,3 |
+| GET /api/alerts (riasztáslista) (n = 30; medián / p95) | 15,0 / 15,4 | 23,7 / 49,8 | 127,7 / 145,1 |
+| háttérfolyamat, nyugalmi futás (n = 20; medián / p95) | 279,8 / 311,7 | 301,6 / 328,3 | 571,0 / 598,8 |
+| háttérfolyamat, zárással (lásd lent) (n = 20; medián / p95) | 401,5 / 427,2 | 1417,8 / 1451,3 | 12170,9 / 12661,7 |
 | a zárásos futás: elmulasztottra zárt alkalom / új riasztás | 20 / 10 | 200 / 100 | 2000 / 1000 |
 | státuszok a listán | Súlyos 1, Figyelem 2, Adathiány 2, Kezelve 2, Rendben 3 | Súlyos 10, Figyelem 23, Adathiány 14, Kezelve 20, Rendben 33 | Súlyos 100, Figyelem 233, Adathiány 134, Kezelve 200, Rendben 333 |
 | riasztás a riasztáslistán | 4 | 37 | 367 |
 | betegek összesen az adatbázisban | 1120 | 1220 | 2220 |
-| betöltés ideje (mp) | 2,3 | 16,3 | 156,7 |
+| betöltés ideje (mp) | 2,2 | 15,9 | 152,6 |
 
 A beteglista utasításszáma a vegyes kohorszban a Kezelve-jelöltek számával nő (2 jelölt: 35 utasítás, 20 jelölt: 53 utasítás, 200 jelölt: 238 utasítás): lezárt riasztásonként (amelynek szabályán nincs nyitott riasztás) egy lekérdezés marad, a status.py handled_reasons → ok_data_since hívása (jött-e a lezárás óta rendben lévő adat). Az egyszerű kohorszban ilyen beteg nincs; ott a szám 10 és 100 beteg között nem változik, 1000 betegnél kissé nagyobb (lásd lent).
 
@@ -265,7 +265,7 @@ Az egyszerű kohorszban 1000 betegnél azért több az utasítás, mert a SQLAlc
 
 ### A beteglista előtte és utána
 
-Előtte: c234004 (git archive, külön munkapéldányban, --app-root); utána: munkapéldány (e375f00 és a nem commitolt módosítások). Mindkettő ugyanazon, teljesen betöltött adatbázison fut, egymás után, 10 ismétléssel; az 1. hívás itt már nem nyit új alkalmat (a betöltés megnyitotta őket).
+Előtte: c234004 (git archive, külön munkapéldányban, --app-root); utána: munkapéldány (e586504). Mindkettő ugyanazon, teljesen betöltött adatbázison fut, egymás után, 10 ismétléssel; az 1. hívás itt már nem nyit új alkalmat (a betöltés megnyitotta őket).
 
 **Egyszerű kohorsz**
 
@@ -273,8 +273,8 @@ Előtte: c234004 (git archive, külön munkapéldányban, --app-root); utána: m
 |---|---|---|---|
 | **SQL-utasítás előtte (2. hívás)** | **216** | **2103** | **20973** |
 | **SQL-utasítás utána (2. hívás)** | **26** | **26** | **31** |
-| válaszidő előtte, ms (n = 10; medián / max) | 186,4 / 209,6 | 1739,9 / 1792,6 | 17763,8 / 18351,0 |
-| válaszidő utána, ms (n = 10; medián / max) | 32,2 / 36,3 | 78,3 / 93,0 | 620,7 / 673,8 |
+| válaszidő előtte, ms (n = 10; medián / max) | 201,0 / 212,7 | 1751,2 / 1875,3 | 18064,5 / 18944,1 |
+| válaszidő utána, ms (n = 10; medián / max) | 31,8 / 36,2 | 70,7 / 91,9 | 634,2 / 671,7 |
 
 **Vegyes kohorsz**
 
@@ -282,8 +282,8 @@ Előtte: c234004 (git archive, külön munkapéldányban, --app-root); utána: m
 |---|---|---|---|
 | **SQL-utasítás előtte (2. hívás)** | **237** | **2322** | **23172** |
 | **SQL-utasítás utána (2. hívás)** | **35** | **53** | **238** |
-| válaszidő előtte, ms (n = 10; medián / max) | 198,8 / 200,4 | 2008,7 / 2134,1 | 19891,3 / 20732,3 |
-| válaszidő utána, ms (n = 10; medián / max) | 43,4 / 49,0 | 111,9 / 140,3 | 989,6 / 1109,2 |
+| válaszidő előtte, ms (n = 10; medián / max) | 181,5 / 201,8 | 1854,4 / 1952,7 | 18430,4 / 19214,0 |
+| válaszidő utána, ms (n = 10; medián / max) | 39,9 / 46,2 | 103,2 / 127,3 | 951,3 / 979,0 |
 
 Az új időszak utáni első hívást (amely még hiányzó alkalmakat nyit) itt nem mértük, mert a betöltés már megnyitja az alkalmakat.
 
@@ -304,8 +304,8 @@ A válaszok összevetése (SHA-256 ujjlenyomat, a hat lépcsőn):
 | riasztás a listán | 5 | 44 | 434 |
 | **SQL-utasítás előtte** | **31** | **226** | **2176** |
 | **SQL-utasítás utána** | **12** | **12** | **16** |
-| válaszidő előtte, ms (n = 10; medián / max) | 32,9 / 34,3 | 218,9 / 246,1 | 1997,6 / 2022,0 |
-| válaszidő utána, ms (n = 10; medián / max) | 17,4 / 18,0 | 25,8 / 46,2 | 157,2 / 204,3 |
+| válaszidő előtte, ms (n = 10; medián / max) | 32,1 / 32,7 | 209,8 / 237,3 | 1916,4 / 2095,6 |
+| válaszidő utána, ms (n = 10; medián / max) | 16,3 / 16,5 | 25,7 / 38,6 | 142,9 / 159,2 |
 
 **Vegyes kohorsz**
 
@@ -314,8 +314,8 @@ A válaszok összevetése (SHA-256 ujjlenyomat, a hat lépcsőn):
 | riasztás a listán | 4 | 37 | 367 |
 | **SQL-utasítás előtte** | **26** | **191** | **1841** |
 | **SQL-utasítás utána** | **12** | **12** | **14** |
-| válaszidő előtte, ms (n = 10; medián / max) | 28,9 / 29,7 | 180,5 / 205,4 | 1748,4 / 1784,2 |
-| válaszidő utána, ms (n = 10; medián / max) | 16,6 / 39,1 | 24,7 / 46,0 | 134,9 / 142,6 |
+| válaszidő előtte, ms (n = 10; medián / max) | 28,9 / 29,6 | 182,7 / 200,4 | 1589,6 / 1669,1 |
+| válaszidő utána, ms (n = 10; medián / max) | 15,2 / 31,4 | 23,5 / 41,1 | 121,4 / 136,5 |
 
 ### Mérések száma egy betegnél
 
@@ -326,29 +326,29 @@ A határsértő POST a már nyitott időablakos riasztásba fut, tehát az ismé
 | Mérés | 100 mérés | 1 000 mérés | 10 000 mérés | 100 000 mérés |
 |---|---|---|---|---|
 | **SQL-utasítás: fejléc / előzmény / riasztások** | **26 / 8 / 16** | **26 / 8 / 16** | **26 / 8 / 16** | **26 / 8 / 16** |
-| GET /api/patients/{id} (adatlap fejléce) (n = 30; medián / p95) | 25,6 / 28,3 | 26,6 / 30,4 | 30,5 / 33,5 | 57,1 / 63,1 |
-| GET /api/patients/{id}/measurements?limit=500 (grafikon) (n = 30; medián / p95) | 14,0 / 14,4 | 30,8 / 78,8 | 31,3 / 62,9 | 36,2 / 71,2 |
-| GET /api/patients/{id}/alerts?include_closed=true (n = 30; medián / p95) | 18,2 / 19,0 | 18,6 / 19,2 | 18,9 / 20,3 | 18,8 / 20,1 |
-| POST mérés, rendben lévő érték (n = 30; medián / p95) | 23,6 / 28,4 | 24,4 / 25,4 | 25,1 / 27,4 | 25,2 / 26,6 |
-| POST mérés, határsértő, ismételt aktiválódás (n = 30; medián / p95) | 34,4 / 38,0 | 35,8 / 66,1 | 35,8 / 63,5 | 41,6 / 73,1 |
-| POST mérés, határsértő, új riasztás (n = 30; medián / p95) | 34,9 / 43,7 | 39,7 / 66,9 | 37,3 / 65,0 | 44,7 / 71,0 |
-| szolgáltatás: evaluate_measurement, rendben lévő (n = 50; medián / p95) | 13,1 / 13,8 | 11,7 / 12,2 | 11,9 / 12,6 | 12,2 / 12,8 |
-| szolgáltatás: evaluate_measurement, határsértő (n = 50; medián / p95) | 22,6 / 23,8 | 22,3 / 50,0 | 22,9 / 50,9 | 27,5 / 57,2 |
-| szolgáltatás: record_measurement, határsértő (n = 50; medián / p95) | 27,1 / 29,0 | 28,7 / 55,8 | 30,2 / 61,2 | 33,4 / 62,5 |
+| GET /api/patients/{id} (adatlap fejléce) (n = 30; medián / p95) | 26,4 / 34,7 | 26,4 / 28,2 | 29,0 / 30,1 | 54,6 / 59,8 |
+| GET /api/patients/{id}/measurements?limit=500 (grafikon) (n = 30; medián / p95) | 14,4 / 14,8 | 29,1 / 49,9 | 29,1 / 50,9 | 33,4 / 64,0 |
+| GET /api/patients/{id}/alerts?include_closed=true (n = 30; medián / p95) | 18,3 / 18,8 | 18,2 / 19,4 | 17,9 / 18,5 | 18,0 / 18,5 |
+| POST mérés, rendben lévő érték (n = 30; medián / p95) | 24,5 / 26,6 | 24,2 / 26,3 | 25,0 / 27,1 | 23,9 / 24,8 |
+| POST mérés, határsértő, ismételt aktiválódás (n = 30; medián / p95) | 32,5 / 34,2 | 34,2 / 60,3 | 34,9 / 62,3 | 40,1 / 69,5 |
+| POST mérés, határsértő, új riasztás (n = 30; medián / p95) | 33,7 / 35,5 | 35,8 / 60,4 | 36,5 / 61,7 | 40,8 / 69,8 |
+| szolgáltatás: evaluate_measurement, rendben lévő (n = 50; medián / p95) | 12,6 / 13,0 | 13,0 / 13,7 | 11,8 / 13,1 | 11,7 / 13,2 |
+| szolgáltatás: evaluate_measurement, határsértő (n = 50; medián / p95) | 22,3 / 23,4 | 22,0 / 44,1 | 22,3 / 46,7 | 26,4 / 53,2 |
+| szolgáltatás: record_measurement, határsértő (n = 50; medián / p95) | 26,5 / 29,6 | 28,1 / 49,4 | 28,7 / 53,0 | 32,7 / 61,3 |
 | előzmény válasza (bájt) | 31243 | 156043 | 156043 | 156043 |
-| betöltés ideje (mp) | 1,4 | 1,5 | 2,1 | 8,6 |
+| betöltés ideje (mp) | 1,7 | 1,5 | 2,1 | 8,8 |
 
 Két ugrás a táblázatban:
 
-- Mérési előzmény, 100 → 1 000 mérés: a válasz 31243 bájtról 156043 bájtra nő (100 helyett a limit szerinti 500 sor), az utasításszám változatlan; a többletidő a nagyobb válasz előállítása (500 mérés betöltése és JSON-sorosítása). 1 000 felett a válasz mérete már nem nő; az idő (medián) 1 000 mérésnél 30,8 ms, 10 000 mérésnél 31,3 ms, 100 000 mérésnél 36,2 ms, vagyis 1 000 és 100 000 mérés között 30,8 ms-ról 36,2 ms-ra, 18%-kal nő.
-- Adatlap fejléce, 10 000 → 100 000 mérés: a leglassabb utasítás a státusz „legutóbbi adat” lekérdezése (status.py last_data_by_patient: a beteg nem felülírt méréseinek legnagyobb mérési ideje), egy hívásban 3,5 ms, illetve 29,5 ms. A beteg minden mérés-sorát beolvassa, mert a measurements táblán csak a patient_id egyoszlopos indexe van, (patient_id, measured_at) összetett index nincs; így az idő a beteg méréseinek számával lineárisan nő. Ugyanez igaz az időablakos szabály lekérdezésére (window_violations: beteg, típus, measured_at tartomány): a 7 napos ablakon kívüli sorokat is be kell olvasnia, majd kiszűrnie; ez magyarázza a határsértő kiértékelés növekedését. A pontos végrehajtási terv a tábla statisztikáitól függ (más adatbázison más tervet is kaphat); a mért tervek: `teljesitmeny/explain_m100000_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m100000_idoablak.txt`, `teljesitmeny/explain_m10000_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m10000_idoablak.txt`, `teljesitmeny/explain_m1000_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m1000_idoablak.txt`, `teljesitmeny/explain_m100_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m100_idoablak.txt`. Ezen nem változtattunk; az index a hallgató döntése.
+- Mérési előzmény, 100 → 1 000 mérés: a válasz 31243 bájtról 156043 bájtra nő (100 helyett a limit szerinti 500 sor), az utasításszám változatlan; a többletidő a nagyobb válasz előállítása (500 mérés betöltése és JSON-sorosítása). 1 000 felett a válasz mérete már nem nő; az idő (medián) 1 000 mérésnél 29,1 ms, 10 000 mérésnél 29,1 ms, 100 000 mérésnél 33,4 ms, vagyis 1 000 és 100 000 mérés között 29,1 ms-ról 33,4 ms-ra, 15%-kal nő.
+- Adatlap fejléce, 10 000 → 100 000 mérés: a leglassabb utasítás a státusz „legutóbbi adat” lekérdezése (status.py last_data_by_patient: a beteg nem felülírt méréseinek legnagyobb mérési ideje), egy hívásban 3,4 ms, illetve 28,9 ms. A beteg minden mérés-sorát beolvassa, mert a measurements táblán csak a patient_id egyoszlopos indexe van, (patient_id, measured_at) összetett index nincs; így az idő a beteg méréseinek számával lineárisan nő. Ugyanez igaz az időablakos szabály lekérdezésére (window_violations: beteg, típus, measured_at tartomány): a 7 napos ablakon kívüli sorokat is be kell olvasnia, majd kiszűrnie; ez magyarázza a határsértő kiértékelés növekedését. A pontos végrehajtási terv a tábla statisztikáitól függ (más adatbázison más tervet is kaphat); a mért tervek: `teljesitmeny/explain_m100000_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m100000_idoablak.txt`, `teljesitmeny/explain_m10000_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m10000_idoablak.txt`, `teljesitmeny/explain_m1000_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m1000_idoablak.txt`, `teljesitmeny/explain_m100_fejlec_legutobbi_adat.txt`, `teljesitmeny/explain_m100_idoablak.txt`. Ezen nem változtattunk; az index a hallgató döntése.
 
-A háttérfolyamat nyugalmi futása a teljes betöltés után (minden beteg, az óránkénti mérésekkel együtt): medián 641,8, p95 703,7 ms (n = 20).
+A háttérfolyamat nyugalmi futása a teljes betöltés után (minden beteg, az óránkénti mérésekkel együtt): medián 583,0, p95 696,6 ms (n = 20).
 
 ### NF4
 
-A kiértékelés és a fő végpontok ideje minden lépcsőn mérve és itt dokumentálva (táblázat és ábra). A követelmény számszerű határt nem ad, ezért megfelelőségről nem állítunk semmit. A legnagyobb mért 95. percentilis a végpontoknál: 1037,2 ms (beteglista, 1000 beteg, vegyes kohorsz).
+A kiértékelés és a fő végpontok ideje minden lépcsőn mérve és itt dokumentálva (táblázat és ábra). A követelmény számszerű határt nem ad, ezért megfelelőségről nem állítunk semmit. A legnagyobb mért 95. percentilis a végpontoknál: 995,3 ms (beteglista, 1000 beteg, vegyes kohorsz).
 
-A háttérfolyamat zárásos futása (nem végpont) 1000 betegnél, vegyes kohorsz: medián 12231,9 ms (2000 elmulasztott alkalom, 1000 új riasztás egy futásban).
+A háttérfolyamat zárásos futása (nem végpont) 1000 betegnél, vegyes kohorsz: medián 12170,9 ms (2000 elmulasztott alkalom, 1000 új riasztás egy futásban).
 
 Ábrák: `abrak/valaszido_betegszam.png`, `abrak/hatterfolyamat_nyugalmi.png` (az adatbázis összes betegszáma szerint), `abrak/hatterfolyamat_zarassal.png`, `abrak/valaszido_meresszam.png`, `abrak/kiertekeles_meresszam.png`, `abrak/utasitasszam_beteglista.png`.

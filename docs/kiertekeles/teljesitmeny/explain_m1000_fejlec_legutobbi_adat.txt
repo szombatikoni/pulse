@@ -1,4 +1,4 @@
--- m1000, fejlec_legutobbi_adat; commit e375f00, munkapéldány módosított: True
+-- m1000, fejlec_legutobbi_adat; commit e586504, munkapéldány módosított: False
 -- SQL:
 SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 
 FROM measurements 
@@ -6,20 +6,20 @@ WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SEL
 FROM measurements AS measurements_1 
 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id
 
-GroupAggregate  (cost=4.82..224.04 rows=1 width=24) (actual time=0.427..0.428 rows=1 loops=1)
+GroupAggregate  (cost=4.83..235.62 rows=1 width=24) (actual time=0.465..0.466 rows=1 loops=1)
   Buffers: shared hit=2015
-  ->  Nested Loop Anti Join  (cost=4.82..223.95 rows=30 width=24) (actual time=0.017..0.399 rows=1000 loops=1)
+  ->  Nested Loop Anti Join  (cost=4.83..235.54 rows=31 width=24) (actual time=0.016..0.437 rows=1000 loops=1)
         Buffers: shared hit=2015
-        ->  Bitmap Heap Scan on measurements  (cost=4.53..107.17 rows=30 width=40) (actual time=0.014..0.056 rows=1000 loops=1)
-              Recheck Cond: (patient_id = '69fcead0-0077-4098-8211-65fbe074e6c9'::uuid)
+        ->  Bitmap Heap Scan on measurements  (cost=4.53..110.30 rows=31 width=40) (actual time=0.013..0.056 rows=1000 loops=1)
+              Recheck Cond: (patient_id = '04c7ae92-4122-467f-9c11-db1a8f6604e2'::uuid)
               Heap Blocks: exact=13
               Buffers: shared hit=15
-              ->  Bitmap Index Scan on ix_measurements_patient_id  (cost=0.00..4.52 rows=30 width=0) (actual time=0.010..0.011 rows=1000 loops=1)
-                    Index Cond: (patient_id = '69fcead0-0077-4098-8211-65fbe074e6c9'::uuid)
+              ->  Bitmap Index Scan on ix_measurements_patient_id  (cost=0.00..4.53 rows=31 width=0) (actual time=0.010..0.010 rows=1000 loops=1)
+                    Index Cond: (patient_id = '04c7ae92-4122-467f-9c11-db1a8f6604e2'::uuid)
                     Buffers: shared hit=2
-        ->  Index Only Scan using uq_measurements_corrected_from on measurements measurements_1  (cost=0.29..3.78 rows=1 width=16) (actual time=0.000..0.000 rows=0 loops=1000)
+        ->  Index Only Scan using uq_measurements_corrected_from on measurements measurements_1  (cost=0.29..3.92 rows=1 width=16) (actual time=0.000..0.000 rows=0 loops=1000)
               Index Cond: (corrected_from = measurements.id)
               Heap Fetches: 0
               Buffers: shared hit=2000
-Planning Time: 0.063 ms
-Execution Time: 0.441 ms
+Planning Time: 0.095 ms
+Execution Time: 0.478 ms

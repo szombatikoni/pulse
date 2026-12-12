@@ -1,13 +1,13 @@
 {
   "kornyezet": {
-    "commit": "e375f00",
-    "munkapeldany_modositott": true,
+    "commit": "e586504",
+    "munkapeldany_modositott": false,
     "select_1": {
       "n": 500,
-      "median_ms": 0.606,
-      "p95_ms": 0.698
+      "median_ms": 0.567,
+      "p95_ms": 0.635
     },
-    "datum": "2026-11-27T14:27:19+01:00",
+    "datum": "2026-12-10T20:32:00+01:00",
     "os": "Windows-11-10.0.26300-SP0",
     "processzor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
     "logikai_magok": 16,
@@ -54,32 +54,32 @@
         },
         "ido": {
           "n": 30,
-          "median_ms": 29.63,
-          "p95_ms": 32.52,
-          "min_ms": 27.9,
-          "max_ms": 32.67
+          "median_ms": 29.45,
+          "p95_ms": 31.79,
+          "min_ms": 28.81,
+          "max_ms": 52.59
         }
       },
       "riasztaslista": {
         "riasztasok": 5,
         "utasitas": 12,
-        "valasz_sha256": "a36e90226ed1ed41",
-        "valasz_sha256_id_szerint": "2a75863504599abf",
+        "valasz_sha256": "7dbcb81f1c728fa2",
+        "valasz_sha256_id_szerint": "a5245d37524b1f1b",
         "ido": {
           "n": 30,
-          "median_ms": 16.57,
-          "p95_ms": 22.44,
-          "min_ms": 15.3,
-          "max_ms": 22.6
+          "median_ms": 15.98,
+          "p95_ms": 16.84,
+          "min_ms": 15.54,
+          "max_ms": 18.05
         }
       },
       "hatterfolyamat": {
         "ido": {
           "n": 20,
-          "median_ms": 7.01,
-          "p95_ms": 7.76,
-          "min_ms": 6.81,
-          "max_ms": 7.99
+          "median_ms": 6.93,
+          "p95_ms": 7.3,
+          "min_ms": 6.73,
+          "max_ms": 7.35
         }
       },
       "hatterfolyamat_zarassal": {
@@ -87,10 +87,10 @@
         "uj_riasztasok": 10,
         "ido": {
           "n": 20,
-          "median_ms": 125.23,
-          "p95_ms": 138.23,
-          "min_ms": 121.15,
-          "max_ms": 138.91
+          "median_ms": 125.29,
+          "p95_ms": 138.01,
+          "min_ms": 123.59,
+          "max_ms": 138.84
         }
       }
     },
@@ -98,7 +98,7 @@
       "kohorsz": "egyszeru",
       "betegek_orvosonkent": 100,
       "betegek_osszesen": 110,
-      "betoltes_mp": 15.8,
+      "betoltes_mp": 15.1,
       "beteglista": {
         "betegek": 100,
         "statuszok": {
@@ -122,32 +122,32 @@
         },
         "ido": {
           "n": 30,
-          "median_ms": 65.9,
-          "p95_ms": 98.8,
-          "min_ms": 63.08,
-          "max_ms": 106.16
+          "median_ms": 69.79,
+          "p95_ms": 94.52,
+          "min_ms": 67.78,
+          "max_ms": 96.11
         }
       },
       "riasztaslista": {
         "riasztasok": 44,
         "utasitas": 12,
-        "valasz_sha256": "ead582d9828e797f",
-        "valasz_sha256_id_szerint": "3c90b4632a620785",
+        "valasz_sha256": "1740f1b2317fe4eb",
+        "valasz_sha256_id_szerint": "0d75bb5fe1c4d356",
         "ido": {
           "n": 30,
-          "median_ms": 26.83,
-          "p95_ms": 52.63,
-          "min_ms": 25.68,
-          "max_ms": 61.57
+          "median_ms": 25.33,
+          "p95_ms": 50.04,
+          "min_ms": 24.49,
+          "max_ms": 50.2
         }
       },
       "hatterfolyamat": {
         "ido": {
           "n": 20,
-          "median_ms": 29.04,
-          "p95_ms": 57.3,
-          "min_ms": 28.42,
-          "max_ms": 58.61
+          "median_ms": 28.22,
+          "p95_ms": 50.07,
+          "min_ms": 27.68,
+          "max_ms": 52.32
         }
       },
       "hatterfolyamat_zarassal": {
@@ -155,10 +155,10 @@
         "uj_riasztasok": 100,
         "ido": {
           "n": 20,
-          "median_ms": 1208.58,
-          "p95_ms": 1287.83,
-          "min_ms": 1121.12,
-          "max_ms": 1289.74
+          "median_ms": 1176.49,
+          "p95_ms": 1246.29,
+          "min_ms": 1125.15,
+          "max_ms": 1272.4
         }
       }
     },
@@ -166,7 +166,7 @@
       "kohorsz": "egyszeru",
       "betegek_orvosonkent": 1000,
       "betegek_osszesen": 1110,
-      "betoltes_mp": 154.4,
+      "betoltes_mp": 154.5,
       "beteglista": {
         "betegek": 1000,
         "statuszok": {
@@ -192,32 +192,32 @@
         },
         "ido": {
           "n": 30,
-          "median_ms": 546.43,
-          "p95_ms": 579.09,
-          "min_ms": 509.71,
-          "max_ms": 671.75
+          "median_ms": 527.45,
+          "p95_ms": 630.44,
+          "min_ms": 505.42,
+          "max_ms": 641.55
         }
       },
       "riasztaslista": {
         "riasztasok": 434,
         "utasitas": 16,
-        "valasz_sha256": "78686c3e83e55c97",
-        "valasz_sha256_id_szerint": "d875b1454550f2fc",
+        "valasz_sha256": "a973b0a1811865f2",
+        "valasz_sha256_id_szerint": "29c1bd65b6ab46e5",
         "ido": {
           "n": 30,
-          "median_ms": 160.97,
-          "p95_ms": 192.25,
-          "min_ms": 144.82,
-          "max_ms": 193.28
+          "median_ms": 162.46,
+          "p95_ms": 207.13,
+          "min_ms": 139.68,
+          "max_ms": 217.44
         }
       },
       "hatterfolyamat": {
         "ido": {
           "n": 20,
-          "median_ms": 286.83,
-          "p95_ms": 349.85,
-          "min_ms": 276.75,
-          "max_ms": 405.37
+          "median_ms": 287.87,
+          "p95_ms": 335.31,
+          "min_ms": 269.98,
+          "max_ms": 361.57
         }
       },
       "hatterfolyamat_zarassal": {
@@ -225,10 +225,10 @@
         "uj_riasztasok": 1000,
         "ido": {
           "n": 20,
-          "median_ms": 11953.99,
-          "p95_ms": 12136.27,
-          "min_ms": 11647.51,
-          "max_ms": 12306.46
+          "median_ms": 11730.62,
+          "p95_ms": 12102.8,
+          "min_ms": 10754.57,
+          "max_ms": 12269.57
         }
       }
     },
@@ -236,7 +236,7 @@
       "kohorsz": "vegyes",
       "betegek_orvosonkent": 10,
       "betegek_osszesen": 1120,
-      "betoltes_mp": 2.3,
+      "betoltes_mp": 2.2,
       "beteglista": {
         "betegek": 10,
         "statuszok": {
@@ -266,32 +266,32 @@
         },
         "ido": {
           "n": 30,
-          "median_ms": 44.5,
-          "p95_ms": 51.99,
-          "min_ms": 43.11,
-          "max_ms": 87.13
+          "median_ms": 38.76,
+          "p95_ms": 41.25,
+          "min_ms": 37.88,
+          "max_ms": 65.67
         }
       },
       "riasztaslista": {
         "riasztasok": 4,
         "utasitas": 12,
-        "valasz_sha256": "7a010c7b96007d77",
-        "valasz_sha256_id_szerint": "ac3ff3672a92bdb2",
+        "valasz_sha256": "4c6581411b27cdc6",
+        "valasz_sha256_id_szerint": "547eca5101cac5e4",
         "ido": {
           "n": 30,
-          "median_ms": 17.4,
-          "p95_ms": 18.1,
-          "min_ms": 16.55,
-          "max_ms": 18.19
+          "median_ms": 14.98,
+          "p95_ms": 15.39,
+          "min_ms": 14.51,
+          "max_ms": 15.92
         }
       },
       "hatterfolyamat": {
         "ido": {
           "n": 20,
-          "median_ms": 321.94,
-          "p95_ms": 368.45,
-          "min_ms": 298.08,
-          "max_ms": 370.58
+          "median_ms": 279.77,
+          "p95_ms": 311.68,
+          "min_ms": 270.66,
+          "max_ms": 322.28
         }
       },
       "hatterfolyamat_zarassal": {
@@ -299,10 +299,10 @@
         "uj_riasztasok": 10,
         "ido": {
           "n": 20,
-          "median_ms": 422.61,
-          "p95_ms": 473.02,
-          "min_ms": 403.02,
-          "max_ms": 479.1
+          "median_ms": 401.54,
+          "p95_ms": 427.25,
+          "min_ms": 391.79,
+          "max_ms": 428.21
         }
       }
     },
@@ -310,7 +310,7 @@
       "kohorsz": "vegyes",
       "betegek_orvosonkent": 100,
       "betegek_osszesen": 1220,
-      "betoltes_mp": 16.3,
+      "betoltes_mp": 15.9,
       "beteglista": {
         "betegek": 100,
         "statuszok": {
@@ -340,32 +340,32 @@
         },
         "ido": {
           "n": 30,
-          "median_ms": 104.52,
-          "p95_ms": 132.73,
-          "min_ms": 99.9,
-          "max_ms": 144.67
+          "median_ms": 98.34,
+          "p95_ms": 122.06,
+          "min_ms": 94.3,
+          "max_ms": 123.68
         }
       },
       "riasztaslista": {
         "riasztasok": 37,
         "utasitas": 12,
-        "valasz_sha256": "c571721fe630b33e",
-        "valasz_sha256_id_szerint": "7c37d0183310523f",
+        "valasz_sha256": "b8591cccdab9ba42",
+        "valasz_sha256_id_szerint": "d0541daf59a1031d",
         "ido": {
           "n": 30,
-          "median_ms": 24.72,
-          "p95_ms": 50.54,
-          "min_ms": 23.91,
-          "max_ms": 53.82
+          "median_ms": 23.7,
+          "p95_ms": 49.83,
+          "min_ms": 22.97,
+          "max_ms": 51.73
         }
       },
       "hatterfolyamat": {
         "ido": {
           "n": 20,
-          "median_ms": 332.32,
-          "p95_ms": 357.05,
-          "min_ms": 304.21,
-          "max_ms": 359.31
+          "median_ms": 301.55,
+          "p95_ms": 328.26,
+          "min_ms": 289.97,
+          "max_ms": 332.88
         }
       },
       "hatterfolyamat_zarassal": {
@@ -373,10 +373,10 @@
         "uj_riasztasok": 100,
         "ido": {
           "n": 20,
-          "median_ms": 1512.8,
-          "p95_ms": 1595.61,
-          "min_ms": 1443.89,
-          "max_ms": 1617.64
+          "median_ms": 1417.81,
+          "p95_ms": 1451.34,
+          "min_ms": 1375.35,
+          "max_ms": 1480.54
         }
       }
     },
@@ -384,7 +384,7 @@
       "kohorsz": "vegyes",
       "betegek_orvosonkent": 1000,
       "betegek_osszesen": 2220,
-      "betoltes_mp": 156.7,
+      "betoltes_mp": 152.6,
       "beteglista": {
         "betegek": 1000,
         "statuszok": {
@@ -416,32 +416,32 @@
         },
         "ido": {
           "n": 30,
-          "median_ms": 971.79,
-          "p95_ms": 1037.24,
-          "min_ms": 944.5,
-          "max_ms": 1054.24
+          "median_ms": 952.62,
+          "p95_ms": 995.29,
+          "min_ms": 913.0,
+          "max_ms": 1007.19
         }
       },
       "riasztaslista": {
         "riasztasok": 367,
         "utasitas": 14,
-        "valasz_sha256": "481b0030f0e83f02",
-        "valasz_sha256_id_szerint": "1283263913aeed6a",
+        "valasz_sha256": "f9f5c6d553ecc0bd",
+        "valasz_sha256_id_szerint": "a3b8cb47a81da0a3",
         "ido": {
           "n": 30,
-          "median_ms": 133.91,
-          "p95_ms": 164.28,
-          "min_ms": 120.36,
-          "max_ms": 192.33
+          "median_ms": 127.69,
+          "p95_ms": 145.08,
+          "min_ms": 119.74,
+          "max_ms": 165.01
         }
       },
       "hatterfolyamat": {
         "ido": {
           "n": 20,
-          "median_ms": 604.71,
-          "p95_ms": 692.12,
-          "min_ms": 564.37,
-          "max_ms": 705.21
+          "median_ms": 570.97,
+          "p95_ms": 598.78,
+          "min_ms": 559.77,
+          "max_ms": 612.25
         }
       },
       "hatterfolyamat_zarassal": {
@@ -449,10 +449,10 @@
         "uj_riasztasok": 1000,
         "ido": {
           "n": 20,
-          "median_ms": 12231.87,
-          "p95_ms": 12584.46,
-          "min_ms": 11934.9,
-          "max_ms": 12668.03
+          "median_ms": 12170.94,
+          "p95_ms": 12661.68,
+          "min_ms": 11624.85,
+          "max_ms": 12871.83
         }
       }
     }
@@ -460,7 +460,7 @@
   "meresek": [
     {
       "meresek_beteg": 100,
-      "betoltes_mp": 1.4,
+      "betoltes_mp": 1.7,
       "meresek": 100,
       "riasztasok": 2,
       "adatlap_fejlec": {
@@ -468,16 +468,16 @@
         "valasz_bajt": 1916,
         "leglassabb_utasitas": [
           {
-            "ms": 0.99,
+            "ms": 1.05,
             "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 25.64,
-          "p95_ms": 28.26,
-          "min_ms": 23.81,
-          "max_ms": 35.27
+          "median_ms": 26.43,
+          "p95_ms": 34.74,
+          "min_ms": 25.53,
+          "max_ms": 42.99
         }
       },
       "meresi_elozmeny_500": {
@@ -486,15 +486,15 @@
         "leglassabb_utasitas": [
           {
             "ms": 1.13,
-            "sql": "SELECT measurements.corrected_from, measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_at FROM measurements WHERE measurements.corrected_from IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_"
+            "sql": "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.value FROM measurement_values WHERE measurement_values.measurement_id IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_4)s::UUID, %(pri"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 14.0,
-          "p95_ms": 14.41,
-          "min_ms": 13.36,
-          "max_ms": 14.78
+          "median_ms": 14.41,
+          "p95_ms": 14.83,
+          "min_ms": 14.09,
+          "max_ms": 15.65
         }
       },
       "riasztasok_lezartakkal": {
@@ -502,70 +502,70 @@
         "valasz_bajt": 3661,
         "leglassabb_utasitas": [
           {
-            "ms": 1.16,
+            "ms": 1.21,
             "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 18.2,
-          "p95_ms": 19.02,
-          "min_ms": 17.79,
-          "max_ms": 20.05
+          "median_ms": 18.28,
+          "p95_ms": 18.82,
+          "min_ms": 17.87,
+          "max_ms": 19.06
         }
       },
       "rogzites_rendben": {
         "ido": {
           "n": 30,
-          "median_ms": 23.61,
-          "p95_ms": 28.35,
-          "min_ms": 22.43,
-          "max_ms": 54.6
+          "median_ms": 24.46,
+          "p95_ms": 26.6,
+          "min_ms": 23.72,
+          "max_ms": 26.7
         }
       },
       "rogzites_hatarserto": {
         "ido": {
           "n": 30,
-          "median_ms": 34.38,
-          "p95_ms": 38.03,
-          "min_ms": 31.03,
-          "max_ms": 62.74
+          "median_ms": 32.48,
+          "p95_ms": 34.25,
+          "min_ms": 31.45,
+          "max_ms": 57.4
         }
       },
       "rogzites_uj_riasztas": {
         "ido": {
           "n": 30,
-          "median_ms": 34.86,
-          "p95_ms": 43.74,
-          "min_ms": 33.78,
-          "max_ms": 68.25
+          "median_ms": 33.66,
+          "p95_ms": 35.53,
+          "min_ms": 32.83,
+          "max_ms": 62.24
         }
       },
       "kiertekeles_rendben": {
         "ido": {
           "n": 50,
-          "median_ms": 13.1,
-          "p95_ms": 13.8,
-          "min_ms": 11.34,
-          "max_ms": 13.83
+          "median_ms": 12.55,
+          "p95_ms": 12.97,
+          "min_ms": 11.18,
+          "max_ms": 13.28
         }
       },
       "kiertekeles_hatarserto": {
         "ido": {
           "n": 50,
-          "median_ms": 22.63,
-          "p95_ms": 23.84,
-          "min_ms": 20.37,
-          "max_ms": 53.02
+          "median_ms": 22.27,
+          "p95_ms": 23.36,
+          "min_ms": 20.48,
+          "max_ms": 49.79
         }
       },
       "rogzites_szolgaltatas_hatarserto": {
         "ido": {
           "n": 50,
-          "median_ms": 27.06,
-          "p95_ms": 28.97,
-          "min_ms": 26.48,
-          "max_ms": 71.29
+          "median_ms": 26.46,
+          "p95_ms": 29.61,
+          "min_ms": 25.68,
+          "max_ms": 53.29
         }
       }
     },
@@ -579,16 +579,16 @@
         "valasz_bajt": 1917,
         "leglassabb_utasitas": [
           {
-            "ms": 0.97,
-            "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
+            "ms": 1.01,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 26.6,
-          "p95_ms": 30.39,
-          "min_ms": 26.13,
-          "max_ms": 36.7
+          "median_ms": 26.41,
+          "p95_ms": 28.22,
+          "min_ms": 25.86,
+          "max_ms": 36.99
         }
       },
       "meresi_elozmeny_500": {
@@ -596,16 +596,16 @@
         "valasz_bajt": 156043,
         "leglassabb_utasitas": [
           {
-            "ms": 3.02,
+            "ms": 2.57,
             "sql": "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.value FROM measurement_values WHERE measurement_values.measurement_id IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_4)s::UUID, %(pri"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 30.76,
-          "p95_ms": 78.83,
-          "min_ms": 28.51,
-          "max_ms": 79.24
+          "median_ms": 29.1,
+          "p95_ms": 49.94,
+          "min_ms": 27.77,
+          "max_ms": 50.2
         }
       },
       "riasztasok_lezartakkal": {
@@ -613,70 +613,70 @@
         "valasz_bajt": 3661,
         "leglassabb_utasitas": [
           {
-            "ms": 1.06,
+            "ms": 1.05,
             "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 18.55,
-          "p95_ms": 19.2,
-          "min_ms": 17.76,
-          "max_ms": 19.21
+          "median_ms": 18.17,
+          "p95_ms": 19.4,
+          "min_ms": 17.83,
+          "max_ms": 19.83
         }
       },
       "rogzites_rendben": {
         "ido": {
           "n": 30,
-          "median_ms": 24.43,
-          "p95_ms": 25.37,
-          "min_ms": 23.98,
-          "max_ms": 25.42
+          "median_ms": 24.24,
+          "p95_ms": 26.32,
+          "min_ms": 23.63,
+          "max_ms": 27.28
         }
       },
       "rogzites_hatarserto": {
         "ido": {
           "n": 30,
-          "median_ms": 35.82,
-          "p95_ms": 66.12,
-          "min_ms": 33.87,
-          "max_ms": 66.6
+          "median_ms": 34.17,
+          "p95_ms": 60.29,
+          "min_ms": 33.43,
+          "max_ms": 67.13
         }
       },
       "rogzites_uj_riasztas": {
         "ido": {
           "n": 30,
-          "median_ms": 39.74,
-          "p95_ms": 66.86,
-          "min_ms": 36.1,
-          "max_ms": 74.28
+          "median_ms": 35.79,
+          "p95_ms": 60.43,
+          "min_ms": 34.96,
+          "max_ms": 61.48
         }
       },
       "kiertekeles_rendben": {
         "ido": {
           "n": 50,
-          "median_ms": 11.74,
-          "p95_ms": 12.18,
-          "min_ms": 11.06,
-          "max_ms": 12.59
+          "median_ms": 13.03,
+          "p95_ms": 13.68,
+          "min_ms": 11.64,
+          "max_ms": 42.4
         }
       },
       "kiertekeles_hatarserto": {
         "ido": {
           "n": 50,
-          "median_ms": 22.27,
-          "p95_ms": 50.01,
-          "min_ms": 21.45,
-          "max_ms": 51.27
+          "median_ms": 22.03,
+          "p95_ms": 44.09,
+          "min_ms": 21.18,
+          "max_ms": 53.7
         }
       },
       "rogzites_szolgaltatas_hatarserto": {
         "ido": {
           "n": 50,
-          "median_ms": 28.71,
-          "p95_ms": 55.76,
-          "min_ms": 27.45,
-          "max_ms": 57.72
+          "median_ms": 28.1,
+          "p95_ms": 49.39,
+          "min_ms": 27.39,
+          "max_ms": 54.59
         }
       }
     },
@@ -690,16 +690,16 @@
         "valasz_bajt": 1918,
         "leglassabb_utasitas": [
           {
-            "ms": 3.52,
+            "ms": 3.35,
             "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 30.48,
-          "p95_ms": 33.54,
-          "min_ms": 29.09,
-          "max_ms": 40.7
+          "median_ms": 29.03,
+          "p95_ms": 30.11,
+          "min_ms": 28.48,
+          "max_ms": 39.01
         }
       },
       "meresi_elozmeny_500": {
@@ -707,16 +707,127 @@
         "valasz_bajt": 156043,
         "leglassabb_utasitas": [
           {
-            "ms": 3.73,
+            "ms": 2.47,
             "sql": "SELECT measurement_values.measurement_id, measurement_values.id, measurement_values.component_id, measurement_values.value FROM measurement_values WHERE measurement_values.measurement_id IN (%(primary_keys_1)s::UUID, %(primary_keys_2)s::UUID, %(primary_keys_3)s::UUID, %(primary_keys_4)s::UUID, %(pri"
           }
         ],
         "ido": {
           "n": 30,
-          "median_ms": 31.29,
-          "p95_ms": 62.86,
-          "min_ms": 29.21,
-          "max_ms": 87.75
+          "median_ms": 29.1,
+          "p95_ms": 50.88,
+          "min_ms": 28.08,
+          "max_ms": 52.23
+        }
+      },
+      "riasztasok_lezartakkal": {
+        "utasitas": 16,
+        "valasz_bajt": 3661,
+        "leglassabb_utasitas": [
+          {
+            "ms": 1.01,
+            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 17.93,
+          "p95_ms": 18.46,
+          "min_ms": 17.4,
+          "max_ms": 18.61
+        }
+      },
+      "rogzites_rendben": {
+        "ido": {
+          "n": 30,
+          "median_ms": 25.0,
+          "p95_ms": 27.07,
+          "min_ms": 23.47,
+          "max_ms": 27.94
+        }
+      },
+      "rogzites_hatarserto": {
+        "ido": {
+          "n": 30,
+          "median_ms": 34.94,
+          "p95_ms": 62.26,
+          "min_ms": 33.62,
+          "max_ms": 67.34
+        }
+      },
+      "rogzites_uj_riasztas": {
+        "ido": {
+          "n": 30,
+          "median_ms": 36.47,
+          "p95_ms": 61.71,
+          "min_ms": 35.57,
+          "max_ms": 63.08
+        }
+      },
+      "kiertekeles_rendben": {
+        "ido": {
+          "n": 50,
+          "median_ms": 11.78,
+          "p95_ms": 13.11,
+          "min_ms": 11.3,
+          "max_ms": 13.28
+        }
+      },
+      "kiertekeles_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 22.3,
+          "p95_ms": 46.67,
+          "min_ms": 21.58,
+          "max_ms": 51.16
+        }
+      },
+      "rogzites_szolgaltatas_hatarserto": {
+        "ido": {
+          "n": 50,
+          "median_ms": 28.7,
+          "p95_ms": 52.99,
+          "min_ms": 27.82,
+          "max_ms": 57.8
+        }
+      }
+    },
+    {
+      "meresek_beteg": 100000,
+      "betoltes_mp": 8.8,
+      "meresek": 100000,
+      "riasztasok": 2,
+      "adatlap_fejlec": {
+        "utasitas": 26,
+        "valasz_bajt": 1919,
+        "leglassabb_utasitas": [
+          {
+            "ms": 28.94,
+            "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 54.64,
+          "p95_ms": 59.81,
+          "min_ms": 54.07,
+          "max_ms": 64.83
+        }
+      },
+      "meresi_elozmeny_500": {
+        "utasitas": 8,
+        "valasz_bajt": 156043,
+        "leglassabb_utasitas": [
+          {
+            "ms": 5.79,
+            "sql": "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_at, measurements.corrected_from FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID ORDER BY measurements.measured_at DESC, measurements.recorded_at DESC, measu"
+          }
+        ],
+        "ido": {
+          "n": 30,
+          "median_ms": 33.42,
+          "p95_ms": 63.98,
+          "min_ms": 31.84,
+          "max_ms": 73.23
         }
       },
       "riasztasok_lezartakkal": {
@@ -730,175 +841,64 @@
         ],
         "ido": {
           "n": 30,
-          "median_ms": 18.93,
-          "p95_ms": 20.3,
-          "min_ms": 17.73,
-          "max_ms": 46.42
+          "median_ms": 17.97,
+          "p95_ms": 18.47,
+          "min_ms": 17.39,
+          "max_ms": 19.06
         }
       },
       "rogzites_rendben": {
         "ido": {
           "n": 30,
-          "median_ms": 25.09,
-          "p95_ms": 27.36,
-          "min_ms": 23.33,
-          "max_ms": 27.4
+          "median_ms": 23.9,
+          "p95_ms": 24.83,
+          "min_ms": 23.24,
+          "max_ms": 25.72
         }
       },
       "rogzites_hatarserto": {
         "ido": {
           "n": 30,
-          "median_ms": 35.81,
-          "p95_ms": 63.52,
-          "min_ms": 34.42,
-          "max_ms": 69.11
+          "median_ms": 40.1,
+          "p95_ms": 69.47,
+          "min_ms": 37.92,
+          "max_ms": 72.1
         }
       },
       "rogzites_uj_riasztas": {
         "ido": {
           "n": 30,
-          "median_ms": 37.34,
-          "p95_ms": 64.95,
-          "min_ms": 35.74,
-          "max_ms": 76.21
+          "median_ms": 40.75,
+          "p95_ms": 69.78,
+          "min_ms": 39.35,
+          "max_ms": 70.3
         }
       },
       "kiertekeles_rendben": {
         "ido": {
           "n": 50,
-          "median_ms": 11.95,
-          "p95_ms": 12.56,
-          "min_ms": 11.28,
-          "max_ms": 12.6
+          "median_ms": 11.74,
+          "p95_ms": 13.21,
+          "min_ms": 11.35,
+          "max_ms": 13.73
         }
       },
       "kiertekeles_hatarserto": {
         "ido": {
           "n": 50,
-          "median_ms": 22.88,
-          "p95_ms": 50.91,
-          "min_ms": 21.8,
-          "max_ms": 58.47
+          "median_ms": 26.41,
+          "p95_ms": 53.17,
+          "min_ms": 25.86,
+          "max_ms": 58.12
         }
       },
       "rogzites_szolgaltatas_hatarserto": {
         "ido": {
           "n": 50,
-          "median_ms": 30.18,
-          "p95_ms": 61.19,
-          "min_ms": 27.9,
-          "max_ms": 69.27
-        }
-      }
-    },
-    {
-      "meresek_beteg": 100000,
-      "betoltes_mp": 8.6,
-      "meresek": 100000,
-      "riasztasok": 2,
-      "adatlap_fejlec": {
-        "utasitas": 26,
-        "valasz_bajt": 1919,
-        "leglassabb_utasitas": [
-          {
-            "ms": 29.51,
-            "sql": "SELECT measurements.patient_id, max(measurements.measured_at) AS max_1 FROM measurements WHERE measurements.patient_id IN (%(patient_id_1_1)s::UUID) AND NOT (EXISTS (SELECT * FROM measurements AS measurements_1 WHERE measurements_1.corrected_from = measurements.id)) GROUP BY measurements.patient_id"
-          }
-        ],
-        "ido": {
-          "n": 30,
-          "median_ms": 57.07,
-          "p95_ms": 63.09,
-          "min_ms": 54.45,
-          "max_ms": 72.56
-        }
-      },
-      "meresi_elozmeny_500": {
-        "utasitas": 8,
-        "valasz_bajt": 156043,
-        "leglassabb_utasitas": [
-          {
-            "ms": 5.72,
-            "sql": "SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_at, measurements.corrected_from FROM measurements WHERE measurements.patient_id = %(patient_id_1)s::UUID ORDER BY measurements.measured_at DESC, measurements.recorded_at DESC, measu"
-          }
-        ],
-        "ido": {
-          "n": 30,
-          "median_ms": 36.25,
-          "p95_ms": 71.25,
-          "min_ms": 33.27,
-          "max_ms": 77.39
-        }
-      },
-      "riasztasok_lezartakkal": {
-        "utasitas": 16,
-        "valasz_bajt": 3661,
-        "leglassabb_utasitas": [
-          {
-            "ms": 1.08,
-            "sql": "SELECT users.id, users.email, users.password_hash, users.role, users.is_active, users.created_at, users.last_login_at FROM users WHERE users.id = %(pk_1)s::UUID"
-          }
-        ],
-        "ido": {
-          "n": 30,
-          "median_ms": 18.8,
-          "p95_ms": 20.1,
-          "min_ms": 17.88,
-          "max_ms": 47.77
-        }
-      },
-      "rogzites_rendben": {
-        "ido": {
-          "n": 30,
-          "median_ms": 25.17,
-          "p95_ms": 26.61,
-          "min_ms": 23.83,
-          "max_ms": 26.62
-        }
-      },
-      "rogzites_hatarserto": {
-        "ido": {
-          "n": 30,
-          "median_ms": 41.6,
-          "p95_ms": 73.1,
-          "min_ms": 40.0,
-          "max_ms": 81.95
-        }
-      },
-      "rogzites_uj_riasztas": {
-        "ido": {
-          "n": 30,
-          "median_ms": 44.67,
-          "p95_ms": 71.0,
-          "min_ms": 41.12,
-          "max_ms": 81.46
-        }
-      },
-      "kiertekeles_rendben": {
-        "ido": {
-          "n": 50,
-          "median_ms": 12.23,
-          "p95_ms": 12.84,
-          "min_ms": 11.57,
-          "max_ms": 12.93
-        }
-      },
-      "kiertekeles_hatarserto": {
-        "ido": {
-          "n": 50,
-          "median_ms": 27.48,
-          "p95_ms": 57.18,
-          "min_ms": 25.64,
-          "max_ms": 60.47
-        }
-      },
-      "rogzites_szolgaltatas_hatarserto": {
-        "ido": {
-          "n": 50,
-          "median_ms": 33.44,
-          "p95_ms": 62.47,
-          "min_ms": 31.71,
-          "max_ms": 65.35
+          "median_ms": 32.67,
+          "p95_ms": 61.27,
+          "min_ms": 31.87,
+          "max_ms": 62.6
         }
       }
     }
@@ -906,10 +906,10 @@
   "hatterfolyamat_vegso": {
     "ido": {
       "n": 20,
-      "median_ms": 641.77,
-      "p95_ms": 703.69,
-      "min_ms": 597.49,
-      "max_ms": 775.06
+      "median_ms": 583.01,
+      "p95_ms": 696.57,
+      "min_ms": 563.7,
+      "max_ms": 767.37
     }
   }
 }

@@ -1,14 +1,13 @@
 # A. melléklet: A követelmények részletes állapota {-}
 
-A táblázatok utolsó két oszlopa a 2026. december 5-i állapotot mutatja.
+A táblázatok utolsó két oszlopa a 2026. december 10-i állapotot mutatja.
 **Bemutatható**, ha elejétől végéig működik, és teszt ellenőrzi. **Részben**, ha
 egy része kész, a cella megnevezi a hiányzó részt. **Terv**, ha még nem készült el. A
 bizonyítékok a backend tesztfájljai (`backend/tests/`) és a böngészős
-folyamattesztek (`e2e/`, öt fájlban 31 teszt). A táblázatok sorszámai a fő
+folyamattesztek (`e2e/`, hat fájlban 34 teszt). A táblázatok sorszámai a fő
 fájlra (`m2_folyamatok.spec.ts`) hivatkoznak, amely a felületen 18 lépésben
 viszi végig a folyamatokat. A NICE-panelt (5 teszt), a kérdőívszerkesztőt
-(3 teszt), a megjegyzést és a küszöbvonalat (3 teszt) és az admin felületet
-(2 teszt) külön fájl ellenőrzi. Az első hat lépés a mérés és a kérdőív
+(3 teszt), a megjegyzést és a küszöbvonalat (3 teszt) az admin felületet (2 teszt) és a témaváltót (3 teszt) külön fájl ellenőrzi. Az első hat lépés a mérés és a kérdőív
 alapfolyamata, vagyis az
 orvosi lista (1.), a riasztás magyarázata (2.), idegen beteg adatlapja (3.),
 mérés rögzítése (4.), kérdőív kitöltése (5.) és a jelzés az orvosnál (6.). A
@@ -69,7 +68,7 @@ mérésjavítás (17–18.).
 |-------|----------------------------|-------------|------------------------------|
 | NF1 | Biztonság: JWT-alapú hitelesítés, hashelt jelszó, szerveroldali jogosultság, célzott tesztekkel. | bemutatható | Argon2-hash, `test_security.py`, `test_auth_api.py`, `test_access.py`, valamint a követelményekből függetlenül írt tesztek (`independent_*`) |
 | NF2 | Auditálhatóság: a verziók megváltoztathatatlanok, a riasztásokhoz teljes eseménytörténet tartozik. | bemutatható | a verziók és az események adatbázis-triggerrel védettek (`test_rules.py`, `test_questionnaires.py`), a riasztás-életút minden váltása esemény (`test_alert_lifecycle.py`) |
-| NF3 | Tesztelés: pytest, legalább 70% lefedettség, kiemelt határesetekkel. | bemutatható | 848 backend-tesztfüggvény (futáskor 1170 eset). A CI 70% alatti lefedettségnél hibát jelez, a böngészős folyamatteszt is a CI-ban fut |
+| NF3 | Tesztelés: pytest, legalább 70% lefedettség, kiemelt határesetekkel. | bemutatható | 881 backend-tesztfüggvény (futáskor 1212 eset). A CI 70% alatti lefedettségnél hibát jelez, a böngészős folyamatteszt is a CI-ban fut |
 | NF4 | Teljesítmény: a kiértékelés és a fő végpontok ideje mérve, növekvő adatmennyiségnél. | bemutatható | a mérés eredményei az 5.3. alfejezetben és az F. mellékletben. A listák lekérdezéseinek számát teszt rögzíti (`test_patient_list_queries.py`, `test_alert_list_queries.py`) |
 | NF5 | Telepíthetőség: Docker, GitHub Actions CI/CD, nyilvános demókörnyezet. | bemutatható | Docker és CI kész (a CI a böngészős tesztet a Dockerben indított rendszeren futtatja). A `main` ág változása sikeres CI után automatikusan települ a nyilvános demókörnyezetbe, hiba esetén visszaáll az előző változatra (`deploy.yml`) |
 | NF6 | Dokumentáltság: OpenAPI/Swagger, fejlesztői dokumentáció a repóban. | bemutatható | Swagger (`/api/docs`), a README indítási leírása |
@@ -107,8 +106,8 @@ megadható.
 
 Az Előzményeim oldalon (@abra:kep_elozmenyek) a beteg a legutóbbi értékeit
 és a méréseit grafikonon látja 14, 30 vagy 90 napra, és táblázatnézetre is
-válthat. A vérnyomás egy függőleges szakasz, a felső pont a szisztolés, az
-alsó a diasztolés érték. A grafikon értékelés nélkül mutatja a méréseket,
+válthat. A vérnyomás két vonal, a felső a szisztolés, az alsó a diasztolés
+érték. A grafikon értékelés nélkül mutatja a méréseket,
 ahogy az oldal felirata is jelzi.
 
 ![A beteg előzményei a vérnyomás grafikonjával](images/kepernyo_04_beteg_elozmenyek.png){#abra:kep_elozmenyek}
@@ -650,8 +649,7 @@ keretén kívül esik.
 
 **A tesztek száma**
 
-A táblázat a tesztfüggvényeket számolja területenként, a 2026. november 27-i
-kódállapot (e375f00) fájljai alapján. A paraméterezett tesztek (például egy határeset több értékkel) futáskor több
+A táblázat a tesztfüggvényeket számolja területenként, a 2026. december 10-i kódállapot (e586504) fájljai alapján. A paraméterezett tesztek (például egy határeset több értékkel) futáskor több
 esetként jelennek meg, ezért a lefuttatott esetek száma ennél nagyobb.
 
 | Szint | Terület | Fájlok | Tesztfüggvény |
@@ -664,12 +662,13 @@ esetként jelennek meg, ezért a lefuttatott esetek száma ennél nagyobb.
 | pytest | e-mail-kézbesítés, megjegyzés | `test_deliveries`, `test_notes_api` | 42 |
 | pytest | kérdőív, pontozás, szerkesztő | `test_questionnaires`, `test_questionnaire_api`, `test_questionnaire_editor_api` | 54 |
 | pytest | követési terv, alkalmak, státusz, teendők, háttérfolyamat, letiltott beteg | `test_occurrences`, `test_plan_changes`, `test_plans_api`, `test_status`, `test_tasks`, `test_worker`, `test_disabled_patient` | 197 |
-| pytest | beteg- és orvosi lekérdezések | `test_patient_api`, `test_patient_list_queries` | 25 |
+| pytest | beteg- és orvosi lekérdezések | `test_patient_api`, `test_patient_list_queries`, `test_alert_list_queries` | 31 |
 | pytest | FHIR-kiadás, NICE-kiértékelés, CQL-kliens | `test_fhir`, `test_nice`, `test_nice_api`, `test_cql_client` | 78 |
-| pytest | demóadat, a 3. fejezet dátumozott példái | `test_seed`, `test_dated_examples` | 23 |
-| pytest | **összesen** | | **848** |
+| pytest | demóadat, a 3. fejezet dátumozott példái | `test_seed`, `test_dated_examples` | 29 |
+| pytest | a kiértékelés regressziós tesztje | `test_evaluation` | 21 |
+| pytest | **összesen** | | **881** |
 | node --test | CQL-szolgáltatás | `integration/` | 38 |
-| Playwright | böngészős folyamatok | `e2e/tests/`, öt fájl | 31 |
+| Playwright | böngészős folyamatok | `e2e/tests/`, hat fájl | 34 |
 
 **A jogosultság tesztjei**
 
@@ -757,11 +756,11 @@ fejlécben a beteg méréseinek száma).
 
 | Művelet | 100 | 1000 | 10 000 | 100 000 |
 |----------------------------------|:----:|:----:|:----:|:----:|
-| beteg adatlapjának fejléce | 25,6 | 26,6 | 30,5 | 57,1 |
-| mérési előzmény (grafikon) | 14,0 | 30,8 | 31,3 | 36,2 |
-| mérés rögzítése, rendben lévő érték | 23,6 | 24,4 | 25,1 | 25,2 |
-| mérés rögzítése, új riasztással | 34,9 | 39,7 | 37,3 | 44,7 |
-| a határsértő mérés kiértékelése | 22,6 | 22,3 | 22,9 | 27,5 |
+| beteg adatlapjának fejléce | 26,4 | 26,4 | 29,0 | 54,6 |
+| mérési előzmény (grafikon) | 14,4 | 29,1 | 29,1 | 33,4 |
+| mérés rögzítése, rendben lévő érték | 24,5 | 24,2 | 25,0 | 23,9 |
+| mérés rögzítése, új riasztással | 33,7 | 35,8 | 36,5 | 40,8 |
+| a határsértő mérés kiértékelése | 22,3 | 22,0 | 22,3 | 26,4 |
 
 **A felhasználói kipróbálás értékelései.** Az állítások értékelése (1 = egyáltalán nem értek egyet, 5 = teljesen
 egyetértek).

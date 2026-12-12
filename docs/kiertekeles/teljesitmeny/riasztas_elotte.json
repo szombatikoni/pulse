@@ -2,87 +2,87 @@
   "kod": "e375f00",
   "kulso_app_mappa": true,
   "kornyezet": {
-    "commit": "e375f00",
-    "munkapeldany_modositott": true
+    "commit": "e586504",
+    "munkapeldany_modositott": false
   },
   "ismetles": 10,
   "riasztas": {
     "p10": {
       "riasztasok": 5,
       "utasitas": 31,
-      "valasz_sha256": "1f3b24e221e68f91",
-      "valasz_sha256_id_szerint": "2a75863504599abf",
+      "valasz_sha256": "230223879d928572",
+      "valasz_sha256_id_szerint": "a5245d37524b1f1b",
       "ido": {
         "n": 10,
-        "median_ms": 32.91,
-        "p95_ms": 34.31,
-        "min_ms": 32.28,
-        "max_ms": 34.31
+        "median_ms": 32.11,
+        "p95_ms": 32.67,
+        "min_ms": 31.61,
+        "max_ms": 32.67
       }
     },
     "p100": {
       "riasztasok": 44,
       "utasitas": 226,
-      "valasz_sha256": "1ce34633e4165adf",
-      "valasz_sha256_id_szerint": "3c90b4632a620785",
+      "valasz_sha256": "d39171c8e374b0d9",
+      "valasz_sha256_id_szerint": "0d75bb5fe1c4d356",
       "ido": {
         "n": 10,
-        "median_ms": 218.89,
-        "p95_ms": 246.1,
-        "min_ms": 212.82,
-        "max_ms": 246.1
+        "median_ms": 209.79,
+        "p95_ms": 237.34,
+        "min_ms": 198.77,
+        "max_ms": 237.34
       }
     },
     "p1000": {
       "riasztasok": 434,
       "utasitas": 2176,
-      "valasz_sha256": "08be21a2c786c633",
-      "valasz_sha256_id_szerint": "d875b1454550f2fc",
+      "valasz_sha256": "d55f2b1f39b714a8",
+      "valasz_sha256_id_szerint": "29c1bd65b6ab46e5",
       "ido": {
         "n": 10,
-        "median_ms": 1997.56,
-        "p95_ms": 2021.97,
-        "min_ms": 1940.83,
-        "max_ms": 2021.97
+        "median_ms": 1916.39,
+        "p95_ms": 2095.63,
+        "min_ms": 1807.16,
+        "max_ms": 2095.63
       }
     },
     "v10": {
       "riasztasok": 4,
       "utasitas": 26,
-      "valasz_sha256": "ff7a3298181bab09",
-      "valasz_sha256_id_szerint": "ac3ff3672a92bdb2",
+      "valasz_sha256": "e96f29e961324c9b",
+      "valasz_sha256_id_szerint": "547eca5101cac5e4",
       "ido": {
         "n": 10,
-        "median_ms": 28.89,
-        "p95_ms": 29.69,
-        "min_ms": 28.17,
-        "max_ms": 29.69
+        "median_ms": 28.92,
+        "p95_ms": 29.63,
+        "min_ms": 28.46,
+        "max_ms": 29.63
       }
     },
     "v100": {
       "riasztasok": 37,
       "utasitas": 191,
-      "valasz_sha256": "4b78d1f630e08ad4",
-      "valasz_sha256_id_szerint": "7c37d0183310523f",
+      "valasz_sha256": "eb94120b56e80608",
+      "valasz_sha256_id_szerint": "d0541daf59a1031d",
       "ido": {
         "n": 10,
-        "median_ms": 180.47,
-        "p95_ms": 205.44,
-        "min_ms": 178.42,
-        "max_ms": 205.44
+        "median_ms": 182.74,
+        "p95_ms": 200.37,
+        "min_ms": 176.51,
+        "max_ms": 200.37
       }
     },
     "v1000": {
       "riasztasok": 367,
       "utasitas": 1841,
-      "valasz_sha256": "326153453e09a2b4",
-      "valasz_sha256_id_szerint": "1283263913aeed6a",
+      "valasz_sha256": "50468aa97218a92e",
+      "valasz_sha256_id_szerint": "a3b8cb47a81da0a3",
       "ido": {
         "n": 10,
-        "median_ms": 1748.42,
-        "p95_ms": 1784.17,
-        "min_ms": 1698.0,
-        "max_ms": 1784.17
+        "median_ms": 1589.56,
+        "p95_ms": 1669.07,
+        "min_ms": 1501.88,
+        "max_ms": 1669.07
       }
     }
   }

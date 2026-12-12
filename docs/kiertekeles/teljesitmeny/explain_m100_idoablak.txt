@@ -1,4 +1,4 @@
--- m100, idoablak; commit e375f00, munkapéldány módosított: True
+-- m100, idoablak; commit e586504, munkapéldány módosított: False
 -- SQL:
 SELECT measurements.id, measurements.patient_id, measurements.type_id, measurements.measured_at, measurements.recorded_at, measurements.corrected_from 
 FROM measurements 
@@ -6,23 +6,23 @@ WHERE measurements.patient_id = %(patient_id_1)s::UUID AND measurements.type_id 
 FROM measurements AS measurements_1 
 WHERE measurements_1.corrected_from = measurements.id)) ORDER BY measurements.measured_at, measurements.id
 
-Sort  (cost=141.85..141.86 rows=6 width=80) (actual time=0.065..0.068 rows=100 loops=1)
+Sort  (cost=141.85..141.86 rows=6 width=80) (actual time=0.067..0.070 rows=100 loops=1)
   Sort Key: measurements.measured_at, measurements.id
   Sort Method: quicksort  Memory: 32kB
   Buffers: shared hit=205
-  ->  Nested Loop Anti Join  (cost=4.81..141.77 rows=6 width=80) (actual time=0.012..0.054 rows=100 loops=1)
+  ->  Nested Loop Anti Join  (cost=4.81..141.77 rows=6 width=80) (actual time=0.014..0.056 rows=100 loops=1)
         Buffers: shared hit=205
-        ->  Bitmap Heap Scan on measurements  (cost=4.52..107.23 rows=6 width=80) (actual time=0.009..0.018 rows=100 loops=1)
-              Recheck Cond: (patient_id = '2bf14cb2-81f1-4f5d-b60f-b8de2219da90'::uuid)
-              Filter: ((measured_at >= '2026-11-20 13:46:08.472076+00'::timestamp with time zone) AND (measured_at <= '2026-11-27 13:46:08.472076+00'::timestamp with time zone) AND (type_id = '69c320b6-86a8-4e45-b861-57ea1dd1c60e'::uuid))
+        ->  Bitmap Heap Scan on measurements  (cost=4.52..107.23 rows=6 width=80) (actual time=0.010..0.019 rows=100 loops=1)
+              Recheck Cond: (patient_id = '0b753724-55e0-4e80-8544-6358ab3e4c15'::uuid)
+              Filter: ((measured_at >= '2026-12-03 19:50:26.397864+00'::timestamp with time zone) AND (measured_at <= '2026-12-10 19:50:26.397864+00'::timestamp with time zone) AND (type_id = '7f4f9fc8-b9b0-47f1-b6ff-626db6d649ad'::uuid))
               Heap Blocks: exact=3
               Buffers: shared hit=5
               ->  Bitmap Index Scan on ix_measurements_patient_id  (cost=0.00..4.52 rows=30 width=0) (actual time=0.006..0.006 rows=167 loops=1)
-                    Index Cond: (patient_id = '2bf14cb2-81f1-4f5d-b60f-b8de2219da90'::uuid)
+                    Index Cond: (patient_id = '0b753724-55e0-4e80-8544-6358ab3e4c15'::uuid)
                     Buffers: shared hit=2
         ->  Index Only Scan using uq_measurements_corrected_from on measurements measurements_1  (cost=0.29..4.98 rows=1 width=16) (actual time=0.000..0.000 rows=0 loops=100)
               Index Cond: (corrected_from = measurements.id)
               Heap Fetches: 0
               Buffers: shared hit=200
-Planning Time: 0.070 ms
-Execution Time: 0.080 ms
+Planning Time: 0.065 ms
+Execution Time: 0.082 ms

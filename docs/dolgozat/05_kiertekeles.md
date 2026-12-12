@@ -126,8 +126,7 @@ tartozó mérések száma (100 és 100 000 között).
 A mérés egy gépen futott (Windows 11, 16 logikai magos processzor), az
 adatbázis (PostgreSQL 17) ugyanazon a gépen, Docker-konténerben. A kérések
 hálózat nélkül, folyamaton belül mentek, egyszerre egy. Minden értéket három
-bemelegítő hívás után 30 ismétlésből számoltam. A számok a 2026. november
-27-i kódállapotra és erre a gépre vonatkoznak. Más környezetben az abszolút
+bemelegítő hívás után 30 ismétlésből számoltam. A számok a 2026. december 10-i kódállapotra és erre a gépre vonatkoznak. Más környezetben az abszolút
 értékek mások, a növekedés jellege a lényeges.
 
 **Betegek száma.** A táblázat a medián válaszidőt mutatja ezredmásodpercben
@@ -136,14 +135,14 @@ státusz előfordul.
 
 | Végpont | 10 beteg | 100 beteg | 1000 beteg |
 |----------------------|:----------:|:------------:|:-------------:|
-| orvosi beteglista | 44,5 (52,0) | 104,5 (132,7) | 971,8 (1037,2) |
-| riasztáslista | 17,4 (18,1) | 24,7 (50,5) | 133,9 (164,3) |
+| orvosi beteglista | 38,8 (41,2) | 98,3 (122,1) | 952,6 (995,3) |
+| riasztáslista | 15,0 (15,4) | 23,7 (49,8) | 127,7 (145,1) |
 
 A mérés első futása hibát tárt fel. A beteglista betegenként, a riasztáslista
 riasztásonként külön lekérdezéseket indított. 1000 betegnél a beteglista
-23 172 SQL-utasítást adott ki, és a válasz 19,9 másodpercig tartott. A
+23 172 SQL-utasítást adott ki, és a válasz 18,4 másodpercig tartott. A
 lekérdezések összevonása után ugyanez 238 utasítás és 1,0 másodperc. A
-riasztáslistánál 1841 utasításból 14 lett, 1,7 másodpercből 0,13. A javított
+riasztáslistánál 1841 utasításból 14 lett, 1,6 másodpercből 0,12. A javított
 kódnál az idő már nem az utasítások számával, hanem a betöltött sorok
 számával nő.
 
@@ -151,12 +150,11 @@ A háttérfolyamat legrosszabb esete, amikor egy futásban 1000 betegnél 2000
 alkalmat zár elmulasztottra és 1000 új riasztást nyit, 12,2 másodpercig tart.
 Ez nem felhasználói kérés, és óránként egyszer fut.
 
-**Mérések száma egy betegnél.** Egy mérés rögzítése és kiértékelése (24 és
-45 ezredmásodperc között) gyakorlatilag nem függ attól, hány mérése van a
+**Mérések száma egy betegnél.** Egy mérés rögzítése és kiértékelése (24 és 41 ezredmásodperc között) gyakorlatilag nem függ attól, hány mérése van a
 betegnek. Az adatlap fejléce 100 000 mérésnél lassul. A legutóbbi adat
 időpontját kereső lekérdezés ilyenkor a beteg minden mérését beolvassa, mert a mérések
 tábláján csak a beteg azonosítójára van index, a beteg és a mérési idő
-együttesére nincs (25,6 helyett 57,1 ezredmásodperc). Óránkénti mérésnél
+együttesére nincs (26,4 helyett 54,6 ezredmásodperc). Óránkénti mérésnél
 100 000 mérés több mint tíz évnyi adat, a demó nagyságrendjében ez nem érzékelhető. A részletes táblázat és a
 válaszidők grafikonja az F. mellékletben található.
 
@@ -243,10 +241,11 @@ A kipróbálás után ezeket javítottam.
   ezt külön üzenet jelzi.
 - A CQL-motor neve mellett rövid magyarázat olvasható, és a grafikon
   egyetlen mérésnél is értelmezhető.
+- A felület kapcsolóval világos megjelenésre váltható, az alapértelmezés a
+  sötét maradt.
 
 A javított változat a nyilvános demón fut. Azt, hogy a javítások valóban
-segítenek-e, újabb kipróbálás mutatná meg, erre már nem került sor. A kért világos
-megjelenés még készül.
+segítenek-e, újabb kipróbálás mutatná meg, erre már nem került sor.
 
 ### A kipróbálás korlátai
 
