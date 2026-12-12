@@ -79,8 +79,8 @@ mérésjavítás (17–18.).
 # B. melléklet: Képernyőképek {-}
 
 A képek a futó alkalmazásról készültek, frissen betöltött, mesterséges
-demóadatokkal. Először a beteg, utána az orvos felületét mutatom be, a
-melléklet végén a Tidepool egy képernyőképe áll.
+demóadatokkal. Először a beteg, utána az orvos, végül az adminisztrátor
+felületét mutatom be, a melléklet végén a Tidepool egy képernyőképe áll.
 
 A belépőoldalon (@abra:kep_belepes) e-mail-címmel és jelszóval lehet
 belépni. A bemutató fiókok közül egyre kattintva a felület kitölti az
@@ -153,6 +153,13 @@ sáv két határa állítható, alatta a verziók listája áll. Változtatás n
 mentés nem lehetséges.
 
 ![A kérdőívszerkesztő a Közérzet kérdőívvel](images/kepernyo_12_kerdoivszerkeszto.png){#abra:kep_kerdoivszerk}
+
+Az adminisztrátor egyetlen oldalt lát, három füllel (@abra:kep_admin). A
+Felhasználók fülön fiókot hoz létre, szerkeszt és tilt le, az Összerendelések
+fülön az orvosokat és a betegeket rendeli egymáshoz, a Méréstípusok fülön a
+rögzíthető tartományokat állítja be. Mérést, kitöltést és riasztást ez a felület nem mutat.
+
+![Az adminisztrátor Felhasználók füle](images/kepernyo_13_admin_felhasznalok.png){#abra:kep_admin}
 
 A Tidepool webes felületén (saját kipróbálás, lásd az 1.2.2. szakaszt) a
 céltartományt a beteg a profiljában állítja be (@abra:tidepool). Az alsó és a
@@ -828,11 +835,13 @@ felhasználóval fut, és ha hibával kilép, a Docker újraindítja.
 **Telepítés**
 
 A kipróbáláshoz csak Docker kell (Windowson a Docker Desktop). A dolgozat a
-`develop` ág állapotát írja le, a `main` az utolsó lezárt munkaszakaszé. A
-letöltés és az indítás (a demófiókokat a repó README-je sorolja fel).
+`main` ág `m4` címkével jelölt állapotát írja le. A letöltés és az indítás
+parancsai a következők (a demófiókokat a repó README-je sorolja fel). A
+dolgozathoz csatolt zip kicsomagolása után a klónozás kihagyható, a többi
+parancs ugyanaz.
 
 ```bash
-git clone --branch develop https://github.com/szombatikoni/pulse.git
+git clone --branch m4 https://github.com/szombatikoni/pulse.git
 cd pulse
 docker compose up --build -d          # az image-ek építése és indítás
 docker compose exec api python -m seed  # mesterséges demóadatok
