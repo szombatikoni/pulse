@@ -76,7 +76,14 @@ A megoldási mód:
 :::
 
 ::: {custom-style="Behuzas nelkul"}
-[KÉSŐBB: a dolgozat véglegesítésekor]
+Háromrétegű webalkalmazást készítettem. A felület a böngészőben fut, a
+szabálykiértékelést és a jogosultságkezelést a szerver végzi, az adatokat
+relációs adatbázis tárolja. A szabályok és a kérdőívek minden módosítása új,
+megváltoztathatatlan verziót hoz létre, a riasztás pedig eltárolja, melyik
+szabályverzió és mely adatok váltották ki. A beteg státuszát a rendszer a
+nyitott riasztásokból és az elmaradt teendőkből számítja. Egy klinikai ajánlás
+(NICE NG136) vérnyomásátlagát szabványos CQL-motorral is kiszámítom, és a
+saját számításommal vetem össze.
 :::
 
 ::: {custom-style="Mezonev"}
@@ -84,7 +91,11 @@ Alkalmazott eszközök, módszerek:
 :::
 
 ::: {custom-style="Behuzas nelkul"}
-[KÉSŐBB: a dolgozat véglegesítésekor]
+React, TypeScript és Mantine a felületen, Python, FastAPI és SQLAlchemy a
+szerveren, PostgreSQL adatbázis, Docker. Az automatikus tesztek (pytest,
+Playwright) és a telepítés GitHub Actions folyamatban futnak. A szabványos
+adatcserét a HL7 FHIR R4, a klinikai szabály leírását a CQL adja. A
+fejlesztéshez MI-asszisztenst használtam, a használatot naplóztam.
 :::
 
 ::: {custom-style="Mezonev"}
@@ -92,7 +103,13 @@ Elért eredmények:
 :::
 
 ::: {custom-style="Behuzas nelkul"}
-*(A kiértékelés után készül el.)*
+A rendszer nyilvános demókörnyezetben fut, mesterséges adatokkal. Hat
+mesterséges forgatókönyvön vetettem össze az egyszerű küszöbfigyeléssel. A
+tartós eltérést egyetlen, magyarázattal ellátott riasztásban jelzi, felismeri
+az adathiányt és a határ alatt romló kérdőívet, cserébe a lassú romlásnál két
+nappal később jelez. A beteglista 1000 betegnél egy másodperc körül válaszol.
+Öt résztvevő kipróbálta a felületet, az észrevételeik alapján javítottam
+rajta.
 :::
 
 ::: {custom-style="Mezonev"}

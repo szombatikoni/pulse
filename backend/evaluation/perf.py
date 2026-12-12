@@ -924,9 +924,16 @@ class Perf:
         return out
 
 
+# A mért kódot meghatározó útvonalak (a backend mappához képest): az alkalmazás,
+# a demóadat, a migrációk és a függőségek. A dolgozat, az ábrák vagy a kiértékelő
+# eszközök szerkesztése így nem jelöli módosítottnak a mért kódot.
+MEASURED_PATHS = ["app", "seed", "alembic", "alembic.ini", "pyproject.toml", "uv.lock"]
+
+
 def git_state() -> dict[str, Any]:
-    """A mért kódállapot: a tároló commitja és hogy a munkapéldány módosított-e.
-    A régi kód mérésénél (--app-root) is a tárolóé; a mért kódot a --kod adja."""
+    """A mért kódállapot: a tároló commitja és hogy a mért kód (MEASURED_PATHS)
+    módosított-e a munkapéldányban. A régi kód mérésénél (--app-root) is a
+    tárolóé; a mért kódot a --kod adja."""
     import subprocess
 
     def git(*args: str) -> str:
@@ -939,7 +946,7 @@ def git_state() -> dict[str, Any]:
 
     return {
         "commit": git("rev-parse", "--short", "HEAD"),
-        "munkapeldany_modositott": bool(git("status", "--porcelain")),
+        "munkapeldany_modositott": bool(git("status", "--porcelain", "--", *MEASURED_PATHS)),
     }
 
 

@@ -2,8 +2,8 @@
   "kod": "munkapéldány",
   "kulso_app_mappa": false,
   "kornyezet": {
-    "commit": "e375f00",
-    "munkapeldany_modositott": true
+    "commit": "e586504",
+    "munkapeldany_modositott": false
   },
   "ismetles": 10,
   "lista": {
@@ -30,10 +30,10 @@
       },
       "ido": {
         "n": 10,
-        "median_ms": 32.17,
-        "p95_ms": 36.27,
-        "min_ms": 30.08,
-        "max_ms": 36.27
+        "median_ms": 31.77,
+        "p95_ms": 36.21,
+        "min_ms": 29.69,
+        "max_ms": 36.21
       }
     },
     "p100": {
@@ -59,10 +59,10 @@
       },
       "ido": {
         "n": 10,
-        "median_ms": 78.26,
-        "p95_ms": 92.99,
-        "min_ms": 69.4,
-        "max_ms": 92.99
+        "median_ms": 70.68,
+        "p95_ms": 91.93,
+        "min_ms": 67.8,
+        "max_ms": 91.93
       }
     },
     "p1000": {
@@ -90,10 +90,10 @@
       },
       "ido": {
         "n": 10,
-        "median_ms": 620.74,
-        "p95_ms": 673.78,
-        "min_ms": 602.66,
-        "max_ms": 673.78
+        "median_ms": 634.21,
+        "p95_ms": 671.72,
+        "min_ms": 604.44,
+        "max_ms": 671.72
       }
     },
     "v10": {
@@ -125,10 +125,10 @@
       },
       "ido": {
         "n": 10,
-        "median_ms": 43.39,
-        "p95_ms": 49.01,
-        "min_ms": 38.42,
-        "max_ms": 49.01
+        "median_ms": 39.87,
+        "p95_ms": 46.2,
+        "min_ms": 38.87,
+        "max_ms": 46.2
       }
     },
     "v100": {
@@ -160,10 +160,10 @@
       },
       "ido": {
         "n": 10,
-        "median_ms": 111.94,
-        "p95_ms": 140.35,
-        "min_ms": 103.0,
-        "max_ms": 140.35
+        "median_ms": 103.22,
+        "p95_ms": 127.35,
+        "min_ms": 99.78,
+        "max_ms": 127.35
       }
     },
     "v1000": {
@@ -197,10 +197,10 @@
       },
       "ido": {
         "n": 10,
-        "median_ms": 989.64,
-        "p95_ms": 1109.18,
-        "min_ms": 964.27,
-        "max_ms": 1109.18
+        "median_ms": 951.32,
+        "p95_ms": 979.05,
+        "min_ms": 932.81,
+        "max_ms": 979.05
       }
     }
   }

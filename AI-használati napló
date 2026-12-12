@@ -8,6 +8,151 @@ iteratív munka: a döntéseket (téma, scope, technológiák, ütemezés) én h
 az AI javaslatait átbeszéljük, én ellenőrzöm, és ahol szükséges, javítom.
 A hibák szűrése kétirányú — több esetben én azonosítottam az AI tévedését.
 
+## 2026-12-10, 11, 12 — M4: a dolgozat véglegesítése, friss mérések, a védési prezentáció első változata
+
+- Eszköz: Claude Code (a méréseket, az ábrákat és a képernyőképeket Opus
+  agentek készítették; a kiértékelő eszköz módosítását független
+  Fable-reviewer nézte át)
+
+- Az AI szerepe: a teljesítménymérés és a hat forgatókönyv megismétlése a
+  végleges kódon, a számok átvezetése a dolgozatba; a hat ábra frissítése a
+  végleges állapotra; a képernyőképek újrakészítése az új felülettel, köztük
+  egy kép az admin felületről; a Tartalmi összefoglaló és az MI-nyilatkozat
+  szövegtervezete; a mellékletek hivatkozásainak átírása a `main` ágra; a
+  védési prezentáció első változata előadói jegyzetekkel.
+
+- A saját munkám: a témavezetői levél kéréseit egyenként végigvettem, és
+  mindegyiknél én hagytam jóvá a megoldást; a témaválasztás okát, a
+  tanulságokat és a köszönetnyilvánítás tartalmát én fogalmaztam meg, az AI
+  ezt szerkesztette egységes szöveggé; az MI-nyilatkozatot átolvastam és egy
+  megfogalmazását átírattam; az élő demó forgatókönyvét a kipróbálás után én
+  választottam ki; az új képernyőképeket és a prezentáció diáit megnéztem.
+
+- Ellenőrzés:
+  - a megismételt mérés nem változtatott a dolgozat állításain; az 1000
+    beteges beteglista javítás előtti ideje 19,9 helyett 18,4 másodperc
+    lett, ezt a dolgozatban és a prezentációban is átírtuk;
+  - a mérés első futása kihagyta a javítás előtti és utáni állapot
+    összevetését; ugyanazon az adatbázison megismételtük, és az eszköz
+    most a mért kód állapotát is rögzíti;
+  - a demó kipróbálásakor kiderült, hogy egyetlen 152/94-es mérés egyik
+    demóbetegnél sem nyit új riasztást (az időablakos szabály három
+    határsértő mérést kér); a demó forgatókönyve ezért változott;
+  - a terjedelem a helykitöltők megírása után 51 oldalra nőtt; a szöveg
+    rövidítésével és az irodalomjegyzék tömörebb dátumjelölésével 49
+    számított oldal lett;
+  - a CI a commit után mind a négy feladatban sikeresen lefutott.
+
+## 2026-12-05, 06, 08 — M4: a hét fejezetes dolgozat, kapcsolható világos téma, kétvonalas vérnyomásgrafikon
+
+- Eszköz: Claude Code (a felület kódtervezetét Opus agent készítette,
+  független átnézéssel; a 7. fejezet összegzését független Fable-reviewer
+  ellenőrizte)
+
+- Az AI szerepe: a 7. fejezet összegzésének szövegtervezete; a dolgozat
+  elavult állításainak megkeresése és javítása; a dolgozatkészítő szkriptek
+  javítása (a hibás ábrasor és a feloldatlan ábrahivatkozás megállítja az
+  építést); kapcsolható világos téma; egyforma széles gombok és
+  státuszcímkék; a vérnyomás-űrlap perjeles elrendezése; kétvonalas
+  vérnyomásgrafikon; böngészős teszt a témaváltóra; levéltervezetek.
+
+- A saját munkám: az átszerkesztett dolgozatot átolvastam, két mondat
+  átírását kértem; a világos témát és az új grafikont a böngészőben
+  megnéztem; a commitokat és a `main` ágra kerülő változtatásokat egyenként
+  hagytam jóvá; a témavezetőnek szóló levelet átírtam és elküldtem.
+
+- Saját döntéseim:
+  - az alapértelmezés a sötét téma marad, a világos kapcsolóval érhető el,
+    a választást a böngésző megjegyzi;
+  - a vérnyomás két vonalként jelenik meg (felül a szisztolés, alul a
+    diasztolés érték);
+  - a grafikonon csak a legmagasabb súlyos mérés kap értékfeliratot, nem
+    mindegyik.
+
+- Visszakérdezéseim:
+  - megkérdeztem, hogyan nézne ki a két feliratozási változat; a döntés
+    előtt mintaképet kértem róluk.
+
+- Ellenőrzés:
+  - a független átnézés az összegzésben hét túl erős megfogalmazást talált,
+    a dolgozat más részein pedig négy elavult állítást arról, hogy nincs
+    nyilvános demó és automatikus telepítés; mind javítva;
+  - az összegzés megírása után a terjedelem 51 oldal lett, a szöveg
+    rövidítésével 50;
+  - a felület átnézése egy gyenge kontrasztú számlálót és egy hibás
+    súgószöveget talált az új grafikonon; javítva;
+  - a `main` ágon a CI és az automatikus telepítés sikeresen lefutott, a
+    világos téma a nyilvános demón is elérhető.
+
+## 2026-12-01, 02 — M4: felhasználói kipróbálás és az észrevételek alapján javított felület
+
+- Eszköz: Claude Code (a javítások kódtervezetét Opus agent készítette,
+  független átnézéssel)
+
+- Az AI szerepe: a kipróbálás feladatlapjának és visszajelző lapjának
+  tervezete; az észrevételek összesítése; a felület javításai (a vérnyomás
+  mezőinek közérthető felirata és a 152/94 alak kezelése, a jelzés okai az
+  adatlap tetején, az elmaradt teendők felsorolása a beteglistán, jól
+  látható kijelentkezés, kattintható teendőkártya, magyarázat a
+  CQL-motorhoz); a kiértékelés fejezetének szövegtervezete.
+
+- A saját munkám: az öt résztvevőt én kértem fel, és a kipróbálást 2026.
+  december 2-án én vezettem le a nyilvános demón; az észrevételeket és az
+  értékeléseket én rögzítettem; a javított felületet megnéztem.
+
+- Saját döntéseim:
+  - a feladatokat és a visszajelző lapot a kipróbálás előtt rögzítettem;
+  - a résztvevők nevét nem jegyeztem fel, a lapok nem kerülnek a nyilvános
+    repóba;
+  - én választottam ki, mely észrevételeket javítjuk még a leadás előtt.
+
+- Ellenőrzés:
+  - a javításokat böngészős teszt és független átnézés ellenőrizte;
+  - a dolgozat a kipróbálás korlátait is leírja (öt gyakorlott
+    számítógép-használó, egyikük sem orvos vagy krónikus beteg).
+
+## 2026-11-27, 29, 30 — M4: két kódjavítás, a kiértékelő eszközök, nyilvános demókörnyezet és automatikus telepítés
+
+- Eszköz: Claude Code (a kódtervezeteket Opus agentek készítették, mindegyiket
+  független Fable-reviewer nézte át; a szerver beállítását agent végezte)
+
+- Az AI szerepe: a témavezető által kért két kódjavítás (a hibás kérésre
+  adott válasz nem írja vissza a beküldött értéket; a beteglista és a
+  riasztáslista lekérdezéseinek összevonása); a hat mesterséges forgatókönyv
+  és a teljesítménymérés eszközei, az eredmények táblázatai és ábrái; a
+  dolgozat átszerkesztésének terve és első változata hét fejezetre; a
+  demószerver beállítása (tűzfal, HTTPS-előtét, külön telepítő felhasználó)
+  és a telepítő folyamat a GitHub Actionsben.
+
+- A saját munkám: a szervert én béreltem és én adtam hozzáférést; a
+  telepítéshez szükséges titkokat én töltöttem fel a GitHubra; a hét
+  fejezetcímet és az átszerkesztés tervét jóváhagytam; a nyilvános demót
+  orvosi és beteg fiókkal kipróbáltam.
+
+- Saját döntéseim:
+  - a dolgozat törzsébe három képernyőkép kerül, a többi mellékletbe;
+  - az összehasonlítás alapvonala a kérdőív pontszámhatárát is figyeli,
+    hogy az összevetés ne legyen egyoldalú;
+  - a demószerveren csak a 22-es, a 80-as és a 443-as port nyitott, a
+    fejlesztői postafiók kívülről nem érhető el;
+  - a telepítés csak a `main` ágon, sikeres CI után indul, hiba esetén a
+    szerver visszaáll az előző változatra.
+
+- Visszakérdezéseim:
+  - megkérdeztem, mit jelent pontosan a „kevesebb jelzés” állítás; a
+    mérések szerint ez a hat forgatókönyvből csak kettőben igaz, ezért a
+    dolgozat azt írja, hogy a rendszer a tartós eltérést egy riasztásba
+    fogja össze.
+
+- Ellenőrzés:
+  - a beteglista 1000 betegnél 23 172 helyett 238 SQL-utasítást futtat, a
+    riasztáslista lekérdezésszáma nem nő a riasztások számával; mindkettőt
+    teszt rögzíti;
+  - a mérés egy nem javított korlátot is megmutatott (hiányzó összetett
+    index a méréseken), ezt a dolgozat ismert korlátként írja le;
+  - a dolgozat átszerkesztése után szkript számolja a számított oldalakat,
+    és jelzi, ha egy ábra elszakad a feliratától.
+
 ## 2026-11-21, 22 — A8, A9, A1: megjegyzés, e-mail-értesítés, admin felület; K3: a FHIR-leképezés terve
 
 - Eszköz: Claude Code (a három modul kódtervezetét három Opus agent

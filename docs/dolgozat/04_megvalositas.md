@@ -147,14 +147,12 @@ ESLint és a Prettier.
 
 ### A tesztek száma és a lefedettség
 
-A backendben 848 tesztfüggvény van, a paraméterezett tesztek miatt a pytest
-futáskor 1170 esetet hajt végre. A CI legutóbbi futásán (2026. november 27.)
-ebből 1169 sikeres volt, 1 pedig várt bukás (lásd lent). Ugyanekkor a
-Playwright mind a 31 tesztje és a CQL-szolgáltatás mind a 38 tesztje sikeres
+A backendben 881 tesztfüggvény van, a paraméterezett tesztek miatt a pytest
+futáskor 1212 esetet hajt végre. A CI legutóbbi futásán (2026. december 8.) ebből 1211 sikeres volt, 1 pedig várt bukás (lásd lent). Ugyanekkor a
+Playwright mind a 34 tesztje és a CQL-szolgáltatás mind a 38 tesztje sikeres
 volt. A területenkénti számokat az F. melléklet táblázata mutatja.
 
-A backend utasítás-lefedettsége ugyanezen a futáson 99% volt, a 4213
-utasításból 40 nem futott le. A CI az `app` csomagot a demóadat-betöltővel
+A backend utasítás-lefedettsége ugyanezen a futáson 99% volt, a 4233 utasításból 31 nem futott le. A CI az `app` csomagot a demóadat-betöltővel
 együtt méri, és 70% alatt elbukik. A lefedettséget alsó korlátnak tekintem.
 Megmutatja, melyik kódrészhez nem nyúl teszt, azt viszont nem, hogy a tesztek
 a helyes viselkedést várják-e el. Erre

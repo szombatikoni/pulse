@@ -41,7 +41,7 @@ A felület oldalait és a köztük lévő átmeneteket szerepkörönként a
 A követelményeket a munka elején rögzítettem, és a témavezetői visszajelzés
 alapján pontosítottam. A funkcionális követelmények F1–F20, a nem
 funkcionálisak NF1–NF9 azonosítót kaptak, ezekre a tesztek és a
-dokumentáció is hivatkozik. A 2026. december 5-i állapot szerint a 20
+dokumentáció is hivatkozik. A 2026. december 10-i állapot szerint a 20
 funkcionális követelményből 18 bemutatható (elejétől végéig működik, és teszt
 ellenőrzi), 2 részben kész. A betegoldali grafikont (F5) teszt nem
 ellenőrzi, és a betegnek szóló e-mail-értesítés (F8) nem készült el. A 9 nem
@@ -209,7 +209,7 @@ szükség.
 
 Az adatbázis 23 táblából áll. Az adatmodellt két ábra mutatja. A
 @abra:adatmodell1 a felhasználókat, az összerendelést, a méréseket, a
-szabályokat, a riasztásokat és az értesítéseket, a @abra:adatmodell2 a
+szabályokat, a riasztásokat, az értesítéseket és a megjegyzéseket, a @abra:adatmodell2 a
 kérdőíveket, a követési tervet, az alkalmakat és a kitöltéseket. A két részt
 összekötő táblák mindkét ábrán szerepelnek.
 

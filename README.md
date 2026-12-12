@@ -38,8 +38,8 @@ konténerekben futnak.
 ### Indítás
 
 ```bash
-# A fejlesztés a develop ágon halad; a main az utolsó lezárt mérföldkő állapota
-git clone --branch develop https://github.com/szombatikoni/pulse.git
+# A szakdolgozat a main ág m4 címkével jelölt állapotát írja le
+git clone --branch m4 https://github.com/szombatikoni/pulse.git
 cd pulse
 
 # Az image-ek felépítése és a konténerek indítása a háttérben

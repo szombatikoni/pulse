@@ -89,4 +89,9 @@ ellenőrzéseket.
 
 ## Tanulságok
 
-[KÉSŐBB: a tanulságok a munka lezárása után]
+Az AI-eszköz gyorsan adott működő kódot, de ugyanilyen magabiztosan állított
+hibás tényeket is, ezért a tényeket forrásból, a kódot tesztekkel és
+kipróbálással ellenőriztem. A munka kis, egyenként átnézett
+lépésekben haladt jól. A szabályokat és a példákat előre le kellett írnom, mert
+a hézagokat az eszköz maga töltötte ki. A legtöbb hibát a független ellenőrzés
+fogta meg (másik modell, a követelményekből írt tesztek), nem a saját átnézésem.

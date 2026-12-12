@@ -8,12 +8,12 @@ Csak azt írja le, amit a számok mutatnak; az értelmezés a dolgozat dolga.
 """
 
 import json
-import subprocess
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from evaluation import charts
+from evaluation.perf import git_state
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 ROOT = BACKEND_DIR.parent
@@ -45,15 +45,6 @@ EVENT_HU = {
 WINDOW_DAYS = 7
 WINDOW_COUNT = 3
 CRITICAL = 180
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(
-            ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True
-        ).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "ismeretlen"
 
 
 def _when(value: str | None) -> str:
@@ -1005,12 +996,17 @@ def _before_after() -> list[str]:
     bdata = json.loads(before.read_text(encoding="utf-8"))
     adata = json.loads(after.read_text(encoding="utf-8"))
     b, a = bdata["lista"], adata["lista"]
+    # Az utána-mérés kódállapota abból, amit a mérés fájlja rögzített (nem a mostani HEAD).
+    state = adata.get("kornyezet", {})
+    after_state = state.get("commit", "ismeretlen") + (
+        " és a nem commitolt módosítások" if state.get("munkapeldany_modositott") else ""
+    )
     out = [
         "### A beteglista előtte és utána",
         "",
         f"Előtte: {bdata['kod']} (git archive, külön munkapéldányban, --app-root); utána: "
-        f"{adata['kod']} ({_git('rev-parse', '--short', 'HEAD')} és a nem commitolt "
-        "módosítások). Mindkettő ugyanazon, teljesen betöltött adatbázison fut, egymás után, "
+        f"{adata['kod']} ({after_state}). Mindkettő ugyanazon, teljesen betöltött "
+        "adatbázison fut, egymás után, "
         f"{adata['ismetles']} ismétléssel; az 1. hívás itt már nem nyit új alkalmat (a "
         "betöltés megnyitotta őket).",
         "",
@@ -1279,8 +1275,8 @@ def write_report() -> None:
     if results:
         charts.scenario_charts(results, FIG_DIR)
     perf_charts()
-    commit = _git("rev-parse", "--short", "HEAD")
-    dirty = bool(_git("status", "--porcelain"))
+    state = git_state()
+    commit, dirty = state["commit"], state["munkapeldany_modositott"]
     lines = [
         "# Kiértékelés: eredmények",
         "",
@@ -1301,7 +1297,7 @@ def write_report() -> None:
         'pulse_eval_perf" -c "CREATE DATABASE pulse_eval_perf"',
         "",
         "uv run python -m evaluation.run_scenarios   # forgatókönyvek (kb. 30 mp)",
-        "uv run python -m evaluation.perf            # teljesítmény (kb. 10 perc)",
+        "uv run python -m evaluation.perf            # teljesítmény (kb. 20 perc)",
         "uv run python -m evaluation.report          # csak ez a fájl és az ábrák",
         "",
         "# előtte-utána mérések (a perf után, ugyanazon az adatbázison)",
