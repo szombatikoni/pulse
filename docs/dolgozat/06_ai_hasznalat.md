@@ -48,7 +48,7 @@ meglévő teszteket nem látták, a kódból csak a hívási felületet nézték
 az alkalmazáskódot nem javíthatták, csak jelentettek. Ezek a tesztek az F.
 melléklet táblázatában külön sorban szerepelnek. Az eltéréseket közösen
 néztük át, hogy kódhiba, hibás tesztelvárás vagy kétértelmű követelmény volt-e.
-Az első körben az egyik független tesztkészlet négy specifikációs hézagot
+Az első körben az egyik független tesztkészlet több specifikációs hézagot
 tárt fel. Az e-mail-cím kisbetűsségét és az összerendelések
 átfedésmentességét addig csak a kód biztosította, a jelszóhossz pedig a
 létrehozásnál és a belépésnél eltért. Ezeket adatbázis- és szolgáltatásszintű
@@ -93,5 +93,5 @@ Az AI-eszköz gyorsan adott működő kódot, de ugyanilyen magabiztosan állít
 hibás tényeket is, ezért a tényeket forrásból, a kódot tesztekkel és
 kipróbálással ellenőriztem. A munka kis, egyenként átnézett
 lépésekben haladt jól. A szabályokat és a példákat előre le kellett írnom, mert
-a hézagokat az eszköz maga töltötte ki. A legtöbb hibát a független ellenőrzés
-fogta meg (másik modell, a követelményekből írt tesztek), nem a saját átnézésem.
+a hézagokat az eszköz maga töltötte ki. A legtöbb hibát az fogta meg, amikor ugyanazt több
+független agent is átnézte, vagy külön teszteket írt hozzá.

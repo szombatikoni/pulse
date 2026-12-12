@@ -95,7 +95,7 @@ React, TypeScript és Mantine a felületen, Python, FastAPI és SQLAlchemy a
 szerveren, PostgreSQL adatbázis, Docker. Az automatikus tesztek (pytest,
 Playwright) és a telepítés GitHub Actions folyamatban futnak. A szabványos
 adatcserét a HL7 FHIR R4, a klinikai szabály leírását a CQL adja. A
-fejlesztéshez MI-asszisztenst használtam, a használatot naplóztam.
+fejlesztéshez AI-asszisztenst használtam, a használatot naplóztam.
 :::
 
 ::: {custom-style="Mezonev"}
@@ -104,7 +104,7 @@ Elért eredmények:
 
 ::: {custom-style="Behuzas nelkul"}
 A rendszer nyilvános demókörnyezetben fut, mesterséges adatokkal. Hat
-mesterséges forgatókönyvön vetettem össze az egyszerű küszöbfigyeléssel. A
+mesterséges forgatókönyvön vetettem össze a rendszert az egyszerű küszöbfigyeléssel. A
 tartós eltérést egyetlen, magyarázattal ellátott riasztásban jelzi, felismeri
 az adathiányt és a határ alatt romló kérdőívet, cserébe a lassú romlásnál két
 nappal később jelez. A beteglista 1000 betegnél egy másodperc körül válaszol.

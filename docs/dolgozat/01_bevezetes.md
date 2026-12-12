@@ -91,9 +91,9 @@ kérni kell [@huma-workspace].
 
 A @abra:osszehasonlitas a négy vizsgált rendszert és a PULSE-t veti össze. A
 jelölések a fejezetben hivatkozott forrásokon [@smartbp-appstore;
-@smartbp-clinic; @mysugr-site; @mysugr-appstore; @tidepool-devices;
+@smartbp-clinic; @mysugr-site; @tidepool-devices;
 @tidepool-glycemic-targets; @tidepool-tide; @tidepool-plus-plans;
-@huma-hospital-at-home; @huma-workspace] és a mySugr, illetve a Tidepool saját
+@huma-hospital-at-home; @huma-workspace; @mysugr-appstore] és a mySugr, illetve a Tidepool saját
 kipróbálásán (2026. október 15.) alapulnak. Pipa és kereszt csak ott áll, ahol
 ezt forrás vagy saját megfigyelés alátámasztja. Ahol a nyilvános leírás nem
 szól egy funkcióról, azt külön jel mutatja.
@@ -106,8 +106,8 @@ indított, a Tidepool pedig automatikusan priorizálja a betegeket. Ez
 megerősíti, hogy az otthoni adat orvosi feldolgozása valós igény. A PULSE
 ezért nem azzal tér el, hogy van orvosi oldala, hanem a következőkkel.
 
-1. **Egy helyen a mérés, a kérdőív és a jelzés.** A SmartBP a vércukrot nem
-   kezeli, a mySugr a vérnyomást is rögzíti [@mysugr-manual], de a vércukorra
+1. **Egy helyen a mérés, a kérdőív és a jelzés.** A SmartBP leírása vércukorról
+   nem szól, a mySugr a vérnyomást is rögzíti [@mysugr-manual], de a vércukorra
    épül, és állapotkérdőívről egyik leírása sem szól. A PULSE a betegnek és
    az orvosnak egy felületen adja a több mérést, a kérdőíveket és a belőlük
    számított közös státuszt. A mérést és a kérdőívet együtt a vizsgált
@@ -120,7 +120,7 @@ ezért nem azzal tér el, hogy van orvosi oldala, hanem a következőkkel.
    nyilvános anyagai ilyet nem írnak le.
 4. **Az adathiány önálló jelzés.** Ha nincs friss adat, a státusz Adathiány,
    nem Rendben. A Tidepool szenzorviselési kategóriája hasonló gondolat, ami
-   igazolja az irányt.
+   alátámasztja az irányt.
 
 A PULSE demonstrációs rendszer, nem termék. Az összevetés célja nem az, hogy
 jobbnak mutassam a meglévőknél, hanem hogy megmutassam, melyik tervezési

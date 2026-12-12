@@ -20,7 +20,7 @@ feljebb álló érvényes, a felület a többi okot is kiírja. A státusz
 előállításának menetét a @abra:statusz mutatja.
 
 | Státusz | Mikor |
-|-------|-----------------------------------------------------|
+|-----------|-------------------------------------------------|
 | Súlyos | súlyos nyitott riasztás van |
 | Figyelem | közepes nyitott riasztás van |
 | Adathiány | egy előírás legutóbbi lejárt alkalma elmaradt, és nem pótolták, vagy nincs friss adat |
@@ -28,7 +28,7 @@ előállításának menetét a @abra:statusz mutatja.
 | Rendben | friss, rendben lévő adat van, és a fentiek egyike sem áll fenn |
 
 A legfontosabb elv, hogy sem a lezárás, sem az adat hiánya nem ad kedvező
-státuszt. Egy frissen felvett beteg, akinek még nincs mérése, Adathiány
+státuszt (egy ismert kivételt az F. melléklet ír le). Egy frissen felvett beteg, akinek még nincs mérése, Adathiány
 státuszú, nem Rendben. Előírás nélkül akkor friss az adat, ha a legutóbbi
 mérés vagy kitöltés legfeljebb 7 napos. Ugyanez érvényes addig, amíg az
 előírás első alkalma le nem zárult.
@@ -116,8 +116,8 @@ riasztás mellett ugyanarra a szabályra érkező újabb kiváltó adat nem nyit
 riasztást, hanem „ismételt aktiválódás" eseményt ad. A súlyosság ilyenkor
 emelkedhet, de nem csökkenhet. A demóadatokban Szabó Jánosnál ez látszik. A
 harmadik 140/90 Hgmm feletti mérés megnyitja az időablakos szabály riasztását,
-a negyedik ugyanahhoz kapcsolódik, így egy riasztás tartozik hozzá, két
-eseménnyel.
+a negyedik ugyanahhoz kapcsolódik, így egy riasztás tartozik hozzá, egy ismételt
+aktiválódással.
 
 Szabálymódosításkor ugyanaz a nyitott riasztás folytatódik, az új adatot
 viszont már az új verzió értékeli. Minden esemény tárolja az alkalmazott

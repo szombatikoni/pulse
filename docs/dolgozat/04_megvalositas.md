@@ -131,8 +131,7 @@ felhasználói folyamatokat, magyar nyelvi és budapesti időzóna-beállításs
 az nginxen és az API-n át egészen az adatbázisig. A lépések egymásra épülnek
 (a beteg rögzít, utána az orvos látja), ezért egyszerre csak egy teszt fut.
 Alternatívaként a Cypresst néztem meg. Mások tapasztalatai alapján a
-Playwright mellett döntöttem, mert több böngészőmotort kezel, gyorsabban
-futtatja a teszteket, és kevesebb kiegészítő kell hozzá. A verziója pontosan
+Playwright mellett döntöttem, mert több böngészőmotort kezel, és kevesebb kiegészítő kell hozzá. A verziója pontosan
 rögzített (1.64.1), hogy helyben és a CI-ban azonos legyen.
 
 **Láncpróba.** A pytest a CQL-szolgáltatást hamis klienssel helyettesíti. A
@@ -148,7 +147,7 @@ ESLint és a Prettier.
 ### A tesztek száma és a lefedettség
 
 A backendben 881 tesztfüggvény van, a paraméterezett tesztek miatt a pytest
-futáskor 1212 esetet hajt végre. A CI legutóbbi futásán (2026. december 8.) ebből 1211 sikeres volt, 1 pedig várt bukás (lásd lent). Ugyanekkor a
+futáskor 1212 esetet hajt végre. A CI 2026. december 12-i futásán ebből 1211 sikeres volt, 1 pedig várt bukás (lásd lent). Ugyanekkor a
 Playwright mind a 34 tesztje és a CQL-szolgáltatás mind a 38 tesztje sikeres
 volt. A területenkénti számokat az F. melléklet táblázata mutatja.
 

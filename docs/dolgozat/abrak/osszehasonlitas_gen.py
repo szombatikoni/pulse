@@ -47,8 +47,8 @@ for i, (name, cells) in enumerate(ROWS):
 h += "</table>"
 leg = (f'<div style="font-family:Times New Roman;font-size:12px;text-align:left;">{Y} megvan &nbsp;&nbsp; {P} részben &nbsp;&nbsp; '
        f'{N} nincs (dokumentáció vagy saját kipróbálás szerint) &nbsp;&nbsp; {D} a nyilvános leírásban nem szerepel'
-       '<br><span style="font-size:11px;color:#555;">* A PULSE oszlop a tervezett rendszert mutatja; a megvalósítás állapotát '
-       'a Funkcionális specifikáció táblázata adja meg.</span></div>')
+       '<br><span style="font-size:11px;color:#555;">* A PULSE oszlop az elkészült rendszert mutatja, a követelmények állapotát '
+       'az A. melléklet adja meg.</span></div>')
 
 
 def q(v):

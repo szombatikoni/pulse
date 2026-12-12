@@ -1,7 +1,7 @@
 # Kiértékelés mesterséges adatokon és kipróbálás
 
 Ez a fejezet azt írja le, hogyan vizsgáltam a kész rendszert. Hat mesterséges
-forgatókönyvön vetettem össze az egyszerű küszöbfigyeléssel, megmértem a
+forgatókönyvön vetettem össze a rendszert az egyszerű küszöbfigyeléssel, megmértem a
 futásidőt növekvő adatmennyiségnél, és öt fővel kipróbáltattam a felületet. A
 teljes eredmények, az összes ábra és az újrafuttatás lépései a repóban
 találhatók (`docs/kiertekeles`).
@@ -59,8 +59,8 @@ státuszt hasonlítom össze.
 
 ## Az összevetés eredményei
 
-| # | Forgatókönyv | Jelzés (alapvonal) | Riasztás és ismételt aktiválódás (szabálykiértékelés) | Első jelzés (alapvonal) | Első riasztás (szabálykiértékelés) |
-|---|--------------------|:-----:|:---------:|:----------:|:----------:|
+| # | Forgatókönyv | Alapvonal: jelzés | Szabály: riasztás (+ismételt) | Alapvonal: első jelzés | Szabály: első riasztás |
+|--|------------------|:---------:|:---------:|:---------:|:---------:|
 | 1 | stabil beteg | 0 | 0 | nincs | nincs |
 | 2 | egyszeri kiugrás | 1 | 0 | 10. nap | nincs |
 | 3 | lassú romlás | 15 | 1 (+12) | 16. nap | 18. nap |
@@ -86,16 +86,16 @@ Az eltérések oka forgatókönyvenként a következő.
   adódik, mert az alkalom a 48 órás pótlási idő végén zárul elmulasztottra, és
   a szabály két egymást követő elmulasztást kér.
 - **Romló kérdőív.** A pontszámok a határ alatt maradnak, ezért az alapvonal
-  nem jelez. A szabálykiértékelés a harmadik, egymás után romló kitöltésnél, a
-  21. napon riaszt.
+  nem jelez. A szabálykiértékelés a harmadik, egymás után romló kitöltésnél,
+  a 21. napon riaszt.
 - **Utólag javított mérés.** Mindkét módszer azonnal jelez az elírásra. A
   javítás után a riasztás története rögzíti, hogy a kiváltó adat módosult, és
   a riasztás felülvizsgálandó jelölést kap, de nyitva marad, amíg az orvos le
   nem zárja.
 
 Minden riasztás és minden ismételt aktiválódás tárolja a szabály verzióját és
-a kiváltó adatokat. A lassú romlás riasztásánál például ez a 2. szabály első
-verziója és a 16., 17. és 18. napi mérés (141, 141 és 143 Hgmm szisztolés).
+a kiváltó adatokat. A lassú romlás riasztásánál például ez az időablakos szabály
+első verziója és a 16., 17. és 18. napi mérés (141, 141 és 143 Hgmm szisztolés).
 
 ### Mit mutatnak a számok
 
@@ -126,7 +126,7 @@ tartozó mérések száma (100 és 100 000 között).
 A mérés egy gépen futott (Windows 11, 16 logikai magos processzor), az
 adatbázis (PostgreSQL 17) ugyanazon a gépen, Docker-konténerben. A kérések
 hálózat nélkül, folyamaton belül mentek, egyszerre egy. Minden értéket három
-bemelegítő hívás után 30 ismétlésből számoltam. A számok a 2026. december 10-i kódállapotra és erre a gépre vonatkoznak. Más környezetben az abszolút
+bemelegítő hívás után 20–50 ismétlésből számoltam. A számok a 2026. december 10-i kódállapotra és erre a gépre vonatkoznak. Más környezetben az abszolút
 értékek mások, a növekedés jellege a lényeges.
 
 **Betegek száma.** A táblázat a medián válaszidőt mutatja ezredmásodpercben
@@ -153,7 +153,7 @@ Ez nem felhasználói kérés, és óránként egyszer fut.
 **Mérések száma egy betegnél.** Egy mérés rögzítése és kiértékelése (24 és 41 ezredmásodperc között) gyakorlatilag nem függ attól, hány mérése van a
 betegnek. Az adatlap fejléce 100 000 mérésnél lassul. A legutóbbi adat
 időpontját kereső lekérdezés ilyenkor a beteg minden mérését beolvassa, mert a mérések
-tábláján csak a beteg azonosítójára van index, a beteg és a mérési idő
+tábláján a betegre csak egyoszlopos index van, a beteg és a mérési idő
 együttesére nincs (26,4 helyett 54,6 ezredmásodperc). Óránkénti mérésnél
 100 000 mérés több mint tíz évnyi adat, a demó nagyságrendjében ez nem érzékelhető. A részletes táblázat és a
 válaszidők grafikonja az F. mellékletben található.
